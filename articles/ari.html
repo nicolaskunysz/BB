@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ==================== EDIT PAGE TITLE HERE ==================== -->
+    <title>Carpenter Accused of Sexual Harassment Over 2020 Incident</title>
+    <!-- =============================================================== -->
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: DV-style Bold Tabloid Sans & Clean Editorial Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Roboto+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tabloid: {
+                            red: '#d60000',
+                            darkred: '#a80000',
+                            dark: '#141414',
+                            graybg: '#f2f2f2',
+                            border: '#e0e0e0',
+                            text: '#1a1a1a',
+                            muted: '#666666'
+                        }
+                    },
+                    fontFamily: {
+                        headline: ['"Roboto Condensed"', 'Oswald', 'Arial Narrow', 'sans-serif'],
+                        serif: ['"PT Serif"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f2f2f2;
+            color: #1a1a1a;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .most-read-num {
+            font-family: 'Oswald', sans-serif;
+            color: #d60000;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- TOP UTILITY BAR -->
+    <div class="bg-tabloid-dark text-white text-xs border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 h-9 flex items-center justify-between">
+            <div class="flex items-center space-x-4 text-stone-300">
+                <span><i class="fa-regular fa-calendar mr-1 text-tabloid-red"></i> Tuesday, 1 December 2026</span>
+                <span class="hidden sm:inline">|</span>
+                <span class="hidden sm:inline text-stone-400">Reykjavík 2°C</span>
+            </div>
+            <div class="flex items-center space-x-4 font-semibold">
+                <a href="#" class="hover:text-tabloid-red transition">Send us a tip</a>
+                <span>•</span>
+                <a href="#" class="hover:text-tabloid-red transition">Subscribe</a>
+                <span>•</span>
+                <a href="#" class="text-tabloid-red hover:underline"><i class="fa-solid fa-user mr-1"></i>Sign In</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION HEADER (NO LOGO) -->
+    <header class="bg-white border-b-4 border-tabloid-red sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            
+            <!-- Left: Section Navigation Links -->
+            <nav class="hidden lg:flex items-center space-x-6 font-headline uppercase text-lg font-bold tracking-wide text-stone-900">
+                <a href="#" class="text-tabloid-red border-b-2 border-tabloid-red pb-0.5">News</a>
+                <a href="#" class="hover:text-tabloid-red transition">Domestic</a>
+                <a href="#" class="hover:text-tabloid-red transition">World</a>
+                <a href="#" class="hover:text-tabloid-red transition">Focus</a>
+                <a href="#" class="hover:text-tabloid-red transition">Sports</a>
+                <a href="#" class="hover:text-tabloid-red transition">Business</a>
+                <a href="#" class="hover:text-tabloid-red transition">Opinion</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button class="lg:hidden text-stone-800 text-xl p-1">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Right: Search -->
+            <div class="flex items-center space-x-3">
+                <div class="relative">
+                    <input type="text" placeholder="Search news..." class="bg-stone-100 border border-stone-300 rounded-full py-1.5 pl-3 pr-8 text-xs focus:outline-none focus:border-tabloid-red w-44 sm:w-56">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3 top-2 text-stone-400 text-xs"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BREAKING NEWS BANNER -->
+    <div class="bg-tabloid-red text-white">
+        <div class="max-w-6xl mx-auto px-4 py-2 flex items-center space-x-3 text-xs sm:text-sm">
+            <span class="bg-black text-white font-headline font-bold uppercase px-2 py-0.5 text-xs tracking-wider shrink-0">
+                Latest
+            </span>
+            <!-- ==================== EDIT BREAKING TICKER TEXT HERE ==================== -->
+            <p class="font-bold truncate">
+                2020 sexual harassment allegation resurfaces involving Reykjavík carpenter
+            </p>
+            <!-- ======================================================================== -->
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- LEFT COLUMN: MAIN ARTICLE (8 cols) -->
+            <article class="lg:col-span-8 bg-white border border-tabloid-border p-5 sm:p-8 shadow-sm">
+                
+                <!-- Category Breadcrumb -->
+                <div class="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-wider mb-3">
+                    <!-- ==================== EDIT CATEGORY TAGS HERE ==================== -->
+                    <span class="bg-tabloid-red text-white px-2 py-0.5">Domestic</span>
+                    <span class="text-tabloid-red">Society & Investigation</span>
+                    <!-- ================================================================= -->
+                </div>
+
+                <!-- ==================== EDIT MAIN HEADLINE HERE ==================== -->
+                <h1 class="font-headline text-3xl sm:text-5xl font-extrabold uppercase text-stone-900 leading-[1.08] tracking-tight">
+                    Carpenter accused of sexual harassment – Incident from 2020 never reported to police
+                </h1>
+                <!-- ================================================================= -->
+
+                <!-- ==================== EDIT LEAD / SUBHEADLINE HERE ==================== -->
+                <p class="mt-4 text-lg sm:text-xl font-bold text-stone-700 leading-snug">
+                    Ari Helgason, a 26-year-old carpenter, has been accused of sexual harassment stemming from an incident in late November 2020. No formal report was ever filed with authorities.
+                </p>
+                <!-- ====================================================================== -->
+
+                <!-- Author & Timestamp Meta Bar -->
+                <div class="mt-5 pt-4 border-t border-b border-stone-200 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-stone-600">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-9 h-9 rounded-full bg-stone-200 flex items-center justify-center font-bold text-stone-600">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <div>
+                            <!-- ==================== EDIT AUTHOR & DATE HERE ==================== -->
+                            <span class="block font-bold text-stone-900 text-sm">News Desk</span>
+                            <span class="block text-stone-500">Published: 1 December 2026 at 10:15 • Updated 11:05</span>
+                            <!-- ================================================================= -->
+                        </div>
+                    </div>
+
+                    <!-- Social Share Buttons -->
+                    <div class="flex items-center space-x-2">
+                        <button class="bg-[#1877F2] text-white px-3 py-1.5 rounded text-xs font-bold hover:opacity-90 transition flex items-center gap-1.5">
+                            <i class="fa-brands fa-facebook-f"></i> Share
+                        </button>
+                        <button class="bg-stone-800 text-white px-3 py-1.5 rounded text-xs font-bold hover:opacity-90 transition flex items-center gap-1.5">
+                            <i class="fa-brands fa-x-twitter"></i> Post
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ========================================================================= -->
+                <!-- >>> EDIT MAIN ARTICLE IMAGE URL & CAPTION HERE <<< -->
+                <!-- Replace the "src" link below with your own image file path or URL -->
+                <!-- ========================================================================= -->
+                <figure class="my-6">
+                    <div class="relative bg-stone-900 overflow-hidden aspect-[16/10] border border-stone-300">
+                        <img 
+                            src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1200&q=80" 
+                            alt="Carpentry workshop" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <figcaption class="mt-2 text-xs text-stone-500 italic flex justify-between border-b border-stone-200 pb-2">
+                        <span>The alleged incident dates back to 28 November 2020.</span>
+                        <span class="not-italic font-semibold text-stone-600">Photo: File image</span>
+                    </figcaption>
+                </figure>
+                <!-- ========================================================================= -->
+
+                <!-- ==================== EDIT ARTICLE BODY TEXT HERE ==================== -->
+                <div class="space-y-5 text-stone-800 text-base sm:text-[17px] leading-relaxed font-sans">
+                    
+                    <p>
+                        An allegation of sexual harassment has surfaced involving <strong>Ari Helgason</strong>, born on 19 October 2000, who works as a carpenter. The accusation relates to an incident that allegedly occurred six years ago.
+                    </p>
+
+                    <p>
+                        According to available records, the alleged offence took place on <strong>28 November 2020</strong>. Unlike several other recent cases that have prompted active police inquiries, this incident was <strong>never reported to the police</strong>.
+                    </p>
+
+                    <!-- Tabloid-Style Fact Box -->
+                    <div class="my-7 bg-stone-100 border-l-4 border-tabloid-red p-5">
+                        <h3 class="font-headline uppercase text-lg font-bold text-stone-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-file-lines text-tabloid-red"></i>
+                            Case Details
+                        </h3>
+                        <ul class="space-y-1.5 text-sm text-stone-800">
+                            <li><strong>Name:</strong> Ari Helgason</li>
+                            <li><strong>Date of Birth / ID:</strong> 19.10.2000 (191000-3410)</li>
+                            <li><strong>Occupation:</strong> Carpenter</li>
+                            <li><strong>Accusation:</strong> Sexual Harassment</li>
+                            <li><strong>Date of Alleged Offence:</strong> 28 November 2020</li>
+                            <li><strong>Reported to Police:</strong> Not reported</li>
+                        </ul>
+                    </div>
+
+                    <p>
+                        Legal experts note that unreported historical allegations frequently remain outside the justice system for years, making independent verification difficult without a formal complaint or investigation.
+                    </p>
+
+                    <p>
+                        Efforts to reach Ari Helgason for comment regarding the allegation were unsuccessful prior to publication.
+                    </p>
+
+                </div>
+                <!-- ===================================================================== -->
+
+                <!-- Bottom Tags & Comments Trigger -->
+                <div class="mt-8 pt-5 border-t border-stone-200 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <span class="font-bold text-stone-700 uppercase">Tags:</span>
+                        <a href="#" class="bg-stone-100 hover:bg-tabloid-red hover:text-white px-2.5 py-1 font-semibold transition">Domestic</a>
+                        <a href="#" class="bg-stone-100 hover:bg-tabloid-red hover:text-white px-2.5 py-1 font-semibold transition">Investigation</a>
+                        <a href="#" class="bg-stone-100 hover:bg-tabloid-red hover:text-white px-2.5 py-1 font-semibold transition">Society</a>
+                    </div>
+                    <button class="bg-stone-900 hover:bg-tabloid-red text-white text-xs font-bold uppercase px-4 py-2 transition flex items-center gap-2">
+                        <i class="fa-regular fa-comments"></i> Comments (28)
+                    </button>
+                </div>
+
+            </article>
+
+            <!-- RIGHT SIDEBAR: MOST READ (4 cols) -->
+            <aside class="lg:col-span-4 space-y-6">
+
+                <!-- MOST READ BOX -->
+                <div class="bg-white border border-tabloid-border p-5 shadow-sm">
+                    <div class="border-b-4 border-tabloid-red pb-2 mb-4 flex items-center justify-between">
+                        <h2 class="font-headline text-2xl font-extrabold uppercase text-stone-900 tracking-tight">
+                            Most Read
+                        </h2>
+                        <span class="text-[11px] font-bold uppercase text-tabloid-red">Today</span>
+                    </div>
+
+                    <div class="divide-y divide-stone-200">
+                        <!-- ==================== EDIT SIDEBAR MOST READ ITEMS HERE ==================== -->
+                        <!-- Item 1 -->
+                        <div class="py-3 flex items-start space-x-3 group cursor-pointer">
+                            <span class="most-read-num text-3xl font-bold leading-none w-6 shrink-0">1</span>
+                            <h3 class="font-bold text-sm text-stone-900 group-hover:text-tabloid-red transition leading-snug">
+                                Carpenter accused of sexual harassment – Incident from 2020 never reported to police
+                            </h3>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="py-3 flex items-start space-x-3 group cursor-pointer">
+                            <span class="most-read-num text-3xl font-bold leading-none w-6 shrink-0">2</span>
+                            <h3 class="font-bold text-sm text-stone-900 group-hover:text-tabloid-red transition leading-snug">
+                                Taxi driver accused of sexual harassment – Case reported to police
+                            </h3>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="py-3 flex items-start space-x-3 group cursor-pointer">
+                            <span class="most-read-num text-3xl font-bold leading-none w-6 shrink-0">3</span>
+                            <h3 class="font-bold text-sm text-stone-900 group-hover:text-tabloid-red transition leading-snug">
+                                Why so many harassment cases never reach the police: Specialists weigh in
+                            </h3>
+                        </div>
+
+                        <!-- Item 4 -->
+                        <div class="py-3 flex items-start space-x-3 group cursor-pointer">
+                            <span class="most-read-num text-3xl font-bold leading-none w-6 shrink-0">4</span>
+                            <h3 class="font-bold text-sm text-stone-900 group-hover:text-tabloid-red transition leading-snug">
+                                Weekly weather forecast: Strong winds and sleet expected in the south
+                            </h3>
+                        </div>
+
+                        <!-- Item 5 -->
+                        <div class="pt-3 flex items-start space-x-3 group cursor-pointer">
+                            <span class="most-read-num text-3xl font-bold leading-none w-6 shrink-0">5</span>
+                            <h3 class="font-bold text-sm text-stone-900 group-hover:text-tabloid-red transition leading-snug">
+                                Surprise results in last night's domestic football fixtures
+                            </h3>
+                        </div>
+                        <!-- ========================================================================== -->
+                    </div>
+                </div>
+
+                <!-- RELATED NEWS CARD IN SIDEBAR -->
+                <div class="bg-white border border-tabloid-border p-5 shadow-sm">
+                    <div class="border-b-2 border-stone-900 pb-2 mb-4">
+                        <h3 class="font-headline text-lg font-bold uppercase text-stone-900">Related Stories</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="group cursor-pointer">
+                            <!-- ==================== EDIT SIDEBAR THUMBNAIL IMAGE HERE ==================== -->
+                            <div class="aspect-video bg-stone-200 overflow-hidden mb-2">
+                                <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80" alt="Courthouse" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            </div>
+                            <!-- =========================================================================== -->
+                            <span class="text-[11px] font-bold uppercase text-tabloid-red">Courts</span>
+                            <h4 class="font-bold text-sm text-stone-900 group-hover:text-tabloid-red transition leading-snug mt-0.5">
+                                Statute of limitations and historical allegations: What Icelandic law says
+                            </h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TIP LINE BOX -->
+                <div class="bg-tabloid-dark text-white p-5 border-t-4 border-tabloid-red">
+                    <h3 class="font-headline text-xl font-bold uppercase text-white mb-1">
+                        Have a news tip?
+                    </h3>
+                    <p class="text-xs text-stone-300 leading-relaxed mb-4">
+                        Our newsroom accepts tips 24 hours a day. Full confidentiality is guaranteed.
+                    </p>
+                    <a href="#" class="block text-center bg-tabloid-red hover:bg-tabloid-darkred text-white font-bold uppercase text-xs py-2.5 transition">
+                        Send a Tip
+                    </a>
+                </div>
+
+            </aside>
+        </div>
+
+    </main>
+
+    <!-- FOOTER (NO LOGO) -->
+    <footer class="bg-tabloid-dark text-white mt-12 border-t-4 border-tabloid-red">
+        <div class="max-w-6xl mx-auto px-4 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/10 pb-6 mb-6 gap-4">
+                <div class="flex flex-wrap gap-4 text-xs font-semibold text-stone-300">
+                    <a href="#" class="hover:text-white">About Us</a>
+                    <a href="#" class="hover:text-white">Advertising</a>
+                    <a href="#" class="hover:text-white">Subscriptions</a>
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="text-[11px] text-stone-500 flex flex-col sm:flex-row justify-between gap-2">
+                <span>© 2026 All rights reserved.</span>
+                <span>Editorial Desk</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
