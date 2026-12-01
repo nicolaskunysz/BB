@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ==================== EDIT PAGE TITLE HERE ==================== -->
+    <title>Visual Artist Accused of Sexual Assault Over 1989 Incident</title>
+    <!-- =============================================================== -->
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Clean Broadsheet Editorial Fonts (mbl.is style) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mbl: {
+                            blue: '#003a70',
+                            bluelight: '#0055a5',
+                            accent: '#0072ce',
+                            bg: '#f4f5f7',
+                            border: '#dfe3e8',
+                            text: '#1c1f23',
+                            muted: '#5c6670'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Newsreader', 'Georgia', 'serif'],
+                        sans: ['"Source Sans 3"', 'Helvetica Neue', 'Arial', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f4f5f7;
+            color: #1c1f23;
+            font-family: 'Source Sans 3', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- TOP NAVIGATION BAR (mbl.is clean blue bar, NO LOGO) -->
+    <header class="bg-mbl-blue text-white sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex items-center justify-between h-14">
+                <nav class="hidden md:flex items-center space-x-6 text-sm font-semibold tracking-wide">
+                    <a href="#" class="text-white border-b-2 border-white py-4">Front Page</a>
+                    <a href="#" class="text-blue-100 hover:text-white py-4 transition">Domestic</a>
+                    <a href="#" class="text-blue-100 hover:text-white py-4 transition">World</a>
+                    <a href="#" class="text-blue-100 hover:text-white py-4 transition">Business</a>
+                    <a href="#" class="text-blue-100 hover:text-white py-4 transition">Sports</a>
+                    <a href="#" class="text-blue-100 hover:text-white py-4 transition">Culture</a>
+                    <a href="#" class="text-blue-100 hover:text-white py-4 transition">Weather</a>
+                </nav>
+
+                <button class="md:hidden text-white text-xl p-1">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="flex items-center space-x-4">
+                    <div class="relative hidden sm:block">
+                        <input type="text" placeholder="Search..." class="bg-white/15 text-white placeholder-blue-200 text-xs rounded py-1.5 pl-3 pr-8 focus:outline-none focus:bg-white focus:text-stone-900 transition w-44">
+                        <i class="fa-solid fa-magnifying-glass absolute right-2.5 top-2 text-blue-200 text-xs"></i>
+                    </div>
+                    <a href="#" class="text-xs font-semibold text-blue-100 hover:text-white transition">Sign In</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white border-b border-mbl-border text-mbl-muted text-xs">
+            <div class="max-w-6xl mx-auto px-4 h-9 flex items-center justify-between overflow-x-auto">
+                <div class="flex items-center space-x-5 whitespace-nowrap font-medium">
+                    <a href="#" class="text-mbl-blue font-bold">Domestic News</a>
+                    <a href="#" class="hover:text-mbl-blue transition">Culture & Society</a>
+                    <a href="#" class="hover:text-mbl-blue transition">Police & Courts</a>
+                    <a href="#" class="hover:text-mbl-blue transition">Capital Area</a>
+                    <a href="#" class="hover:text-mbl-blue transition">Regions</a>
+                </div>
+                <div class="hidden sm:flex items-center space-x-2 text-mbl-muted shrink-0">
+                    <i class="fa-solid fa-cloud-sun text-mbl-accent"></i>
+                    <span>Reykjavík 2°C</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-7">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- LEFT COLUMN: MAIN ARTICLE (8 cols) -->
+            <article class="lg:col-span-8 bg-white border border-mbl-border rounded-sm p-6 sm:p-10 shadow-sm">
+                
+                <div class="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-mbl-accent mb-3">
+                    <!-- ==================== EDIT CATEGORY TAGS HERE ==================== -->
+                    <span>Domestic</span>
+                    <span class="text-stone-300">/</span>
+                    <span>Culture & Society</span>
+                    <!-- ================================================================= -->
+                </div>
+
+                <!-- ==================== EDIT MAIN HEADLINE HERE ==================== -->
+                <h1 class="font-serif text-3xl sm:text-4xl md:text-[42px] font-bold text-mbl-text leading-[1.15] tracking-tight">
+                    Visual artist accused of sexual assault – 1989 incident never reported to police
+                </h1>
+                <!-- ================================================================= -->
+
+                <!-- ==================== EDIT LEAD / SUBHEADLINE HERE ==================== -->
+                <p class="mt-4 text-lg sm:text-xl text-stone-600 leading-relaxed font-normal">
+                    Jón Jónsson, a visual artist born in 1954, has been accused of sexual assault in connection with an alleged incident in October 1989. No formal complaint was ever filed with authorities.
+                </p>
+                <!-- ====================================================================== -->
+
+                <!-- Author & Share Bar (No Publication Date) -->
+                <div class="mt-6 pt-4 pb-4 border-t border-b border-mbl-border flex flex-wrap items-center justify-between gap-3 text-xs text-mbl-muted">
+                    <div class="flex items-center space-x-2.5">
+                        <span class="w-7 h-7 rounded-full bg-mbl-blue/10 text-mbl-blue flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-user-pen text-[11px]"></i>
+                        </span>
+                        <!-- ==================== EDIT AUTHOR HERE ==================== -->
+                        <span class="font-semibold text-mbl-text text-sm">Domestic News Desk</span>
+                        <!-- ========================================================== -->
+                    </div>
+
+                    <div class="flex items-center space-x-2">
+                        <button class="border border-mbl-border hover:border-mbl-blue hover:text-mbl-blue px-2.5 py-1 rounded text-xs font-medium transition flex items-center gap-1.5">
+                            <i class="fa-brands fa-facebook-f"></i> Share
+                        </button>
+                        <button class="border border-mbl-border hover:border-mbl-blue hover:text-mbl-blue px-2.5 py-1 rounded text-xs font-medium transition flex items-center gap-1.5">
+                            <i class="fa-regular fa-envelope"></i> Email
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ========================================================================= -->
+                <!-- >>> EDIT MAIN ARTICLE IMAGE URL & CAPTION HERE <<< -->
+                <!-- Replace the "src" link below with your own image file path or URL -->
+                <!-- ========================================================================= -->
+                <figure class="my-7">
+                    <div class="relative bg-stone-200 overflow-hidden aspect-[16/10] border border-mbl-border">
+                        <img 
+                            src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80" 
+                            alt="Art studio" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <figcaption class="mt-2.5 text-xs text-mbl-muted flex justify-between items-start border-b border-mbl-border pb-3">
+                        <span>The alleged incident dates back to 18 October 1989.</span>
+                        <span class="font-medium text-stone-600 shrink-0 ml-4">Photo: File image</span>
+                    </figcaption>
+                </figure>
+                <!-- ========================================================================= -->
+
+                <!-- ==================== EDIT ARTICLE BODY TEXT HERE ==================== -->
+                <div class="space-y-5 text-mbl-text text-base sm:text-[18px] leading-[1.7] font-serif">
+                    
+                    <p>
+                        A historical allegation of sexual assault has surfaced involving <strong>Jón Jónsson</strong>, born on 11 October 1954, who works as a visual artist. The accusation stems from an incident said to have occurred in the autumn of 1989.
+                    </p>
+
+                    <p>
+                        According to case records, the alleged offence took place on <strong>18 October 1989</strong>. The incident was <strong>never reported to the police</strong>, and no criminal investigation has ever been conducted.
+                    </p>
+
+                    <!-- Clean mbl.is-Style Summary Fact Box -->
+                    <div class="my-7 bg-mbl-bg border-l-4 border-mbl-blue p-5 font-sans">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-mbl-blue mb-3">
+                            Case Summary
+                        </h3>
+                        <ul class="space-y-1.5 text-sm text-stone-800">
+                            <li><strong>Name:</strong> Jón Jónsson</li>
+                            <li><strong>Date of Birth / ID:</strong> 11.10.1954 (111054-3879)</li>
+                            <li><strong>Occupation:</strong> Visual Artist</li>
+                            <li><strong>Accusation:</strong> Sexual Assault</li>
+                            <li><strong>Date of Alleged Offence:</strong> 18 October 1989</li>
+                            <li><strong>Reported to Police:</strong> Not reported</li>
+                        </ul>
+                    </div>
+
+                    <p>
+                        Cultural institutions and arts organizations have faced increasing scrutiny in recent years over how to address historical allegations involving figures within the creative community.
+                    </p>
+
+                    <p>
+                        Efforts to reach Jón Jónsson for comment prior to publication were unsuccessful.
+                    </p>
+
+                </div>
+                <!-- ===================================================================== -->
+
+                <div class="mt-9 pt-5 border-t border-mbl-border flex flex-wrap items-center gap-2 text-xs">
+                    <span class="font-bold text-mbl-muted uppercase mr-1">Topics:</span>
+                    <a href="#" class="bg-mbl-bg hover:bg-mbl-blue hover:text-white text-mbl-blue px-3 py-1 rounded-sm font-semibold transition">Culture</a>
+                    <a href="#" class="bg-mbl-bg hover:bg-mbl-blue hover:text-white text-mbl-blue px-3 py-1 rounded-sm font-semibold transition">Society</a>
+                    <a href="#" class="bg-mbl-bg hover:bg-mbl-blue hover:text-white text-mbl-blue px-3 py-1 rounded-sm font-semibold transition">Domestic</a>
+                </div>
+
+            </article>
+
+            <!-- RIGHT SIDEBAR: MOST READ (4 cols) -->
+            <aside class="lg:col-span-4 space-y-6">
+
+                <div class="bg-white border border-mbl-border rounded-sm p-5 shadow-sm">
+                    <div class="border-b-2 border-mbl-blue pb-2.5 mb-4 flex items-center justify-between">
+                        <h2 class="text-base font-bold uppercase tracking-wide text-mbl-blue">Most Read</h2>
+                        <span class="text-[11px] font-semibold text-mbl-muted">24 Hours</span>
+                    </div>
+
+                    <ol class="divide-y divide-mbl-border">
+                        <!-- ==================== EDIT SIDEBAR MOST READ ITEMS HERE ==================== -->
+                        <li class="py-3 flex items-start space-x-3 group cursor-pointer">
+                            <span class="text-lg font-bold text-mbl-accent leading-snug w-5 shrink-0">1.</span>
+                            <h3 class="font-semibold text-sm text-mbl-text group-hover:text-mbl-blue transition leading-snug">
+                                Visual artist accused of sexual assault – 1989 incident never reported to police
+                            </h3>
+                        </li>
+                        <li class="py-3 flex items-start space-x-3 group cursor-pointer">
+                            <span class="text-lg font-bold text-mbl-accent leading-snug w-5 shrink-0">2.</span>
+                            <h3 class="font-semibold text-sm text-mbl-text group-hover:text-mbl-blue transition leading-snug">
+                                National Gallery announces major renovation project for main exhibition hall
+                            </h3>
+                        </li>
+                        <li class="py-3 flex items-start space-x-3 group cursor-pointer">
+                            <span class="text-lg font-bold text-mbl-accent leading-snug w-5 shrink-0">3.</span>
+                            <h3 class="font-semibold text-sm text-mbl-text group-hover:text-mbl-blue transition leading-snug">
+                                Fishing quotas for the upcoming season reviewed by Ministry of Food
+                            </h3>
+                        </li>
+                        <li class="py-3 flex items-start space-x-3 group cursor-pointer">
+                            <span class="text-lg font-bold text-mbl-accent leading-snug w-5 shrink-0">4.</span>
+                            <h3 class="font-semibold text-sm text-mbl-text group-hover:text-mbl-blue transition leading-snug">
+                                Municipal bus network expands electric fleet across Reykjavík
+                            </h3>
+                        </li>
+                        <li class="pt-3 flex items-start space-x-3 group cursor-pointer">
+                            <span class="text-lg font-bold text-mbl-accent leading-snug w-5 shrink-0">5.</span>
+                            <h3 class="font-semibold text-sm text-mbl-text group-hover:text-mbl-blue transition leading-snug">
+                                Clear skies forecast for northern regions over the weekend
+                            </h3>
+                        </li>
+                        <!-- ========================================================================== -->
+                    </ol>
+                </div>
+
+                <div class="bg-white border border-mbl-border rounded-sm p-5 shadow-sm">
+                    <div class="border-b border-mbl-border pb-2 mb-4">
+                        <h3 class="text-sm font-bold uppercase tracking-wide text-mbl-blue">Related Coverage</h3>
+                    </div>
+                    <div class="group cursor-pointer">
+                        <!-- ==================== EDIT SIDEBAR THUMBNAIL IMAGE HERE ==================== -->
+                        <div class="aspect-video bg-stone-200 overflow-hidden mb-3">
+                            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80" alt="Courthouse" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        </div>
+                        <!-- =========================================================================== -->
+                        <span class="text-[11px] font-bold uppercase text-mbl-accent">Society</span>
+                        <h4 class="font-serif font-bold text-base text-mbl-text group-hover:text-mbl-blue transition leading-snug mt-1">
+                            How Icelandic cultural institutions handle historical misconduct complaints
+                        </h4>
+                    </div>
+                </div>
+
+                <div class="bg-mbl-blue text-white rounded-sm p-5 shadow-sm">
+                    <h3 class="text-sm font-bold uppercase tracking-wider mb-1.5">Contact the Newsroom</h3>
+                    <p class="text-xs text-blue-100 leading-relaxed mb-4">
+                        Do you have information or a news tip? Reach out to our editorial desk confidentially.
+                    </p>
+                    <a href="#" class="block text-center bg-white text-mbl-blue hover:bg-blue-50 font-bold text-xs uppercase py-2 rounded-sm transition">
+                        Send a Tip
+                    </a>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+
+    <!-- FOOTER (NO LOGO, YEAR 2027) -->
+    <footer class="bg-mbl-blue text-white mt-12 border-t-4 border-mbl-accent">
+        <div class="max-w-6xl mx-auto px-4 py-10">
+            <div class="flex flex-wrap gap-6 text-xs font-semibold text-blue-100 border-b border-white/15 pb-6 mb-6">
+                <a href="#" class="hover:text-white transition">About</a>
+                <a href="#" class="hover:text-white transition">Advertising</a>
+                <a href="#" class="hover:text-white transition">Subscriptions</a>
+                <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition">Terms of Use</a>
+            </div>
+            <div class="text-xs text-blue-200 flex flex-col sm:flex-row justify-between gap-2">
+                <span>© 2027 All rights reserved.</span>
+                <span>Domestic News & Editorial Desk</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
