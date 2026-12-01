@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ==================== EDIT PAGE TITLE HERE ==================== -->
+    <title>Teacher Reported to Police Over 2023 Child Abuse Allegation</title>
+    <!-- =============================================================== -->
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: DV-style Bold Tabloid Sans & Clean Editorial Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Roboto+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tabloid: {
+                            red: '#d60000',
+                            darkred: '#a80000',
+                            dark: '#141414',
+                            graybg: '#f2f2f2',
+                            border: '#e0e0e0',
+                            text: '#1a1a1a',
+                            muted: '#666666'
+                        }
+                    },
+                    fontFamily: {
+                        headline: ['"Roboto Condensed"', 'Oswald', 'Arial Narrow', 'sans-serif'],
+                        serif: ['"PT Serif"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f2f2f2;
+            color: #1a1a1a;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .most-read-num {
+            font-family: 'Oswald', sans-serif;
+            color: #d60000;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- TOP UTILITY BAR -->
+    <div class="bg-tabloid-dark text-white text-xs border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 h-9 flex items-center justify-between">
+            <div class="flex items-center space-x-4 text-stone-300">
+                <span class="text-stone-400">Reykjavík 2°C</span>
+            </div>
+            <div class="flex items-center space-x-4 font-semibold">
+                <a href="#" class="hover:text-tabloid-red transition">Send us a tip</a>
+                <span>•</span>
+                <a href="#" class="hover:text-tabloid-red transition">Subscribe</a>
+                <span>•</span>
+                <a href="#" class="text-tabloid-red hover:underline"><i class="fa-solid fa-user mr-1"></i>Sign In</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION HEADER (NO LOGO) -->
+    <header class="bg-white border-b-4 border-tabloid-red sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            
+            <!-- Left: Section Navigation Links -->
+            <nav class="hidden lg:flex items-center space-x-6 font-headline uppercase text-lg font-bold tracking-wide text-stone-900">
+                <a href="#" class="text-tabloid-red border-b-2 border-tabloid-red pb-0.5">News</a>
+                <a href="#" class="hover:text-tabloid-red transition">Domestic</a>
+                <a href="#" class="hover:text-tabloid-red transition">World</a>
+                <a href="#" class="hover:text-tabloid-red transition">Focus</a>
+                <a href="#" class="hover:text-tabloid-red transition">Sports</a>
+                <a href="#" class="hover:text-tabloid-red transition">Business</a>
+                <a href="#" class="hover:text-tabloid-red transition">Opinion</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button class="lg:hidden text-stone-800 text-xl p-1">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Right: Search -->
+            <div class="flex items-center space-x-3">
+                <div class="relative">
+                    <input type="text" placeholder="Search news..." class="bg-stone-100 border border-stone-300 rounded-full py-1.5 pl-3 pr-8 text-xs focus:outline-none focus:border-tabloid-red w-44 sm:w-56">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3 top-2 text-stone-400 text-xs"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BREAKING NEWS BANNER -->
+    <div class="bg-tabloid-red text-white">
+        <div class="max-w-6xl mx-auto px-4 py-2 flex items-center space-x-3 text-xs sm:text-sm">
+            <span class="bg-black text-white font-headline font-bold uppercase px-2 py-0.5 text-xs tracking-wider shrink-0">
+                Latest
+            </span>
+            <!-- ==================== EDIT BREAKING TICKER TEXT HERE ==================== -->
+            <p class="font-bold truncate">
+                Police investigating child abuse allegation against teacher following September report
+            </p>
+            <!-- ======================================================================== -->
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- LEFT COLUMN: MAIN ARTICLE (8 cols) -->
+            <article class="lg:col-span-8 bg-white border border-tabloid-border p-5 sm:p-8 shadow-sm">
+                
+                <!-- Category Breadcrumb -->
+                <div class="flex items-center space-x-2 text-xs font-extrabold uppercase tracking-wider mb-3">
+                    <!-- ==================== EDIT CATEGORY TAGS HERE ==================== -->
+                    <span class="bg-tabloid-red text-white px-2 py-0.5">Domestic</span>
+                    <span class="text-tabloid-red">Crime & Courts</span>
+                    <!-- ================================================================= -->
+                </div>
+
+                <!-- ==================== EDIT MAIN HEADLINE HERE ==================== -->
+                <h1 class="font-headline text-3xl sm:text-5xl font-extrabold uppercase text-stone-900 leading-[1.08] tracking-tight">
+                    Teacher accused of child abuse – Police report filed over two years after incident
+                </h1>
+                <!-- ================================================================= -->
+
+                <!-- ==================== EDIT LEAD / SUBHEADLINE HERE ==================== -->
+                <p class="mt-4 text-lg sm:text-xl font-bold text-stone-700 leading-snug">
+                    Halldór Einarsson, a 30-year-old teacher, has been accused of child abuse in connection with an incident in April 2023. The matter was formally reported to police in September 2025.
+                </p>
+                <!-- ====================================================================== -->
+
+                <!-- Author Meta Bar (No Publication Date) -->
+                <div class="mt-5 pt-4 border-t border-b border-stone-200 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-stone-600">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-9 h-9 rounded-full bg-stone-200 flex items-center justify-center font-bold text-stone-600">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <div>
+                            <!-- ==================== EDIT AUTHOR HERE ==================== -->
+                            <span class="block font-bold text-stone-900 text-sm">News Desk</span>
+                            <!-- ========================================================== -->
+                        </div>
+                    </div>
+
+                    <!-- Social Share Buttons -->
+                    <div class="flex items-center space-x-2">
+                        <button class="bg-[#1877F2] text-white px-3 py-1.5 rounded text-xs font-bold hover:opacity-90 transition flex items-center gap-1.5">
+                            <i class="fa-brands fa-facebook-f"></i> Share
+                        </button>
+                        <button class="bg-stone-800 text-white px-3 py-1.5 rounded text-xs font-bold hover:opacity-90 transition flex items-center gap-1.5">
+                            <i class="fa-brands fa-x-twitter"></i> Post
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ========================================================================= -->
+                <!-- >>> EDIT MAIN ARTICLE IMAGE URL & CAPTION HERE <<< -->
+                <!-- Replace the "src" link below with your own image file path or URL -->
+                <!-- ========================================================================= -->
+                <figure class="my-6">
+                    <div class="relative bg-stone-900 overflow-hidden aspect-[16/10] border border-stone-300">
+                        <img 
+                            src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1200&q=80" 
+                            alt="Empty school classroom" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <figcaption class="mt-2 text-xs text-stone-500 italic flex justify-between border-b border-stone-200 pb-2">
+                        <span>The alleged offence took place on 13 April 2023 according to case records.</span>
+                        <span class="not-italic font-semibold text-stone-600">Photo: File image</span>
+                    </figcaption>
+                </figure>
+                <!-- ========================================================================= -->
+
+                <!-- ==================== EDIT ARTICLE BODY TEXT HERE ==================== -->
+                <div class="space-y-5 text-stone-800 text-base sm:text-[17px] leading-relaxed font-sans">
+                    
+                    <p>
+                        Authorities are reviewing a serious allegation involving <strong>Halldór Einarsson</strong>, born on 20 May 1996, who works as a teacher. He stands accused of child abuse stemming from an incident more than two years ago.
+                    </p>
+
+                    <p>
+                        According to case details, the alleged offence occurred on <strong>13 April 2023</strong>. The case was formally reported to police on <strong>19 September 2025</strong>, roughly two and a half years after the incident is said to have taken place.
+                    </p>
+
+                    <!-- Tabloid-Style Fact Box -->
+                    <div class="my-7 bg-stone-100 border-l-4 border-tabloid-red p-5">
+                        <h3 class="font-headline uppercase text-lg font-bold text-stone-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-file-lines text-tabloid-red"></i>
+                            Case Details
+                        </h3>
+                        <ul class="space-y-1.5 text-sm text-stone-800">
+                            <li><strong>Name:</strong> Halldór Einarsson</li>
+                            <li><strong>Date of Birth / ID:</strong> 20.05.1996 (200596-7919)</li>
+                            <li><strong>Occupation:</strong> Teacher</li>
+                            <li><strong>Accusation:</strong> Child Abuser</li>
+                            <li><strong>Date of Alleged Offence:</strong> 13 April 2023</li>
+                            <li><strong>Reported to Police:</strong> 19 September 2025</li>
+                        </ul>
+                    </div>
+
+                    <p>
+                        Police have not released further information regarding the status of the investigation, citing the sensitive nature of cases involving minors.
+                    </p>
+
+                    <p>
+                        Attempts to contact Halldór Einarsson for comment prior to publication were unsuccessful.
+                    </p>
+
+                </div>
+                <!-- ===================================================================== -->
+
+                <!-- Bottom Tags & Comments Trigger -->
+                <div class="mt-8 pt-5 border-t border-stone-200 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <span class="font-bold text-stone-700 uppercase">Tags:</span>
+                        <a href="#" class="bg-stone-100 hover:bg-tabloid-red hover:text-white px-2.5 py-1 font-semibold transition">Police</a>
+                        <a href="#" class="bg-stone-100 hover:bg-tabloid-red hover:text-white px-2.5 py-1 font-semibold transition">Courts</a>
+                        <a href="#" class="bg-stone-100 hover:bg-tabloid-red hover:text-white px-2.5 py-1 font-semibold transition">Education</a>
+                    </div>
+                    <button class="bg-stone-900 hover:bg-tabloid-red text-white text-xs font-bold uppercase px-4 py-2 transition flex items-center gap-2">
+                        <i class="fa-regular fa-comments"></i> Comments (64)
+                    </button>
+                </div>
+
+            </article>
+
+            <!-- RIGHT SIDEBAR: MOST READ (4 cols) -->
+            <aside class="lg:col-span-4 space-y-6">
+
+                <!-- MOST READ BOX -->
+                <div class="bg-white border border-tabloid-border p-5 shadow-sm">
+                    <div class="border-b-4 border-tabloid-red pb-2 mb-4 flex items-center justify-between">
+                        <h2 class="font-headline text-2xl font-extrabold uppercase text-stone-900 tracking-tight">
+                            Most Read
+                        </h2>
+                        <span class="text-[11px] font-bold uppercase text-tabloid-red">Today</span>
+                    </div>
+
+                    <div class="divide-y divide-stone-200">
+                        <!-- ==================== EDIT SIDEBAR MOST READ ITEMS HERE ==================== -->
+                        <!-- Item 1 -->
+                        <div class="py-3 flex items-start space-x-3 group cursor-pointer">
+                            <span class="most-read-num text-3xl font-bold leading-none w-6 shrink-0">1</span>
+                            <h3 class="font-bold text-sm text-stone-900 group-hover:text-tabloid-red transition leading-snug">
+                                Teacher accused of child abuse – Police report filed over two years after incident
+                            </h3>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="py-3 flex items-start space-x-3 group cursor-pointer">
+                            <span class="most-read-num text-3xl font-bold leading-none w-6 shrink-0">2</span>
+                            <h3 class="font-bold text-sm text-stone-900 group-hover:text-tabloid-red transition leading-snug">
+                                Calls for stricter background checks across Icelandic schools
+                            </h3>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="py-3 flex items-start space-x-3 group cursor-pointer">
+                            <span class="most-read-num text-3xl font-bold leading-none w-6 shrink-0">3</span>
+                            <h3 class="font-bold text-sm text-stone-900 group-hover:text-tabloid-red transition leading-snug">
+                                Parliament approves new funding package for rural road maintenance
+                            </h3>
+                        </div>
+
+                        <!-- Item 4 -->
+                        <div class="py-3 flex items-start space-x-3 group cursor-pointer">
+                            <span class="most-read-num text-3xl font-bold leading-none w-6 shrink-0">4</span>
+                            <h3 class="font-bold text-sm text-stone-900 group-hover:text-tabloid-red transition leading-snug">
+                                Geothermal energy output reaches seasonal peak during cold snap
+                            </h3>
+                        </div>
+
+                        <!-- Item 5 -->
+                        <div class="pt-3 flex items-start space-x-3 group cursor-pointer">
+                            <span class="most-read-num text-3xl font-bold leading-none w-6 shrink-0">5</span>
+                            <h3 class="font-bold text-sm text-stone-900 group-hover:text-tabloid-red transition leading-snug">
+                                Weekly weather forecast: Strong winds and sleet expected in the south
+                            </h3>
+                        </div>
+                        <!-- ========================================================================== -->
+                    </div>
+                </div>
+
+                <!-- RELATED NEWS CARD IN SIDEBAR -->
+                <div class="bg-white border border-tabloid-border p-5 shadow-sm">
+                    <div class="border-b-2 border-stone-900 pb-2 mb-4">
+                        <h3 class="font-headline text-lg font-bold uppercase text-stone-900">Related Stories</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="group cursor-pointer">
+                            <!-- ==================== EDIT SIDEBAR THUMBNAIL IMAGE HERE ==================== -->
+                            <div class="aspect-video bg-stone-200 overflow-hidden mb-2">
+                                <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80" alt="Courthouse" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            </div>
+                            <!-- =========================================================================== -->
+                            <span class="text-[11px] font-bold uppercase text-tabloid-red">Courts</span>
+                            <h4 class="font-bold text-sm text-stone-900 group-hover:text-tabloid-red transition leading-snug mt-0.5">
+                                How child protection cases are handled by police and prosecutors
+                            </h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TIP LINE BOX -->
+                <div class="bg-tabloid-dark text-white p-5 border-t-4 border-tabloid-red">
+                    <h3 class="font-headline text-xl font-bold uppercase text-white mb-1">
+                        Have a news tip?
+                    </h3>
+                    <p class="text-xs text-stone-300 leading-relaxed mb-4">
+                        Our newsroom accepts tips 24 hours a day. Full confidentiality is guaranteed.
+                    </p>
+                    <a href="#" class="block text-center bg-tabloid-red hover:bg-tabloid-darkred text-white font-bold uppercase text-xs py-2.5 transition">
+                        Send a Tip
+                    </a>
+                </div>
+
+            </aside>
+        </div>
+
+    </main>
+
+    <!-- FOOTER (NO LOGO) -->
+    <footer class="bg-tabloid-dark text-white mt-12 border-t-4 border-tabloid-red">
+        <div class="max-w-6xl mx-auto px-4 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/10 pb-6 mb-6 gap-4">
+                <div class="flex flex-wrap gap-4 text-xs font-semibold text-stone-300">
+                    <a href="#" class="hover:text-white">About Us</a>
+                    <a href="#" class="hover:text-white">Advertising</a>
+                    <a href="#" class="hover:text-white">Subscriptions</a>
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="text-[11px] text-stone-500 flex flex-col sm:flex-row justify-between gap-2">
+                <span>© 2026 All rights reserved.</span>
+                <span>Editorial Desk</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
