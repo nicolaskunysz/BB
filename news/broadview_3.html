@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ==================== EDIT PAGE TITLE HERE ==================== -->
+    <title>Lisbon Unveils Plan to Convert Historic Tram Depots Into Public Libraries | Culture | The Broadview</title>
+    <!-- =============================================================== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bv: {
+                            navy: '#052962',
+                            navydark: '#021838',
+                            blue: '#005689',
+                            yellow: '#ffe500',
+                            yellowdark: '#e6cc00',
+                            red: '#c70000',
+                            opinionbg: '#fef9e7',
+                            cardbg: '#ffffff',
+                            pagebg: '#f6f6f6',
+                            border: '#dcdcdc',
+                            text: '#121212',
+                            muted: '#666666'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'Georgia', 'serif'],
+                        sans: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f6f6f6; color: #121212; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        @keyframes tickerScroll { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-50%, 0, 0); } }
+        .animate-ticker { display: inline-flex; white-space: nowrap; animation: tickerScroll 48s linear infinite; }
+        .animate-ticker:hover { animation-play-state: paused; }
+        @keyframes livePulse { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.15); } 100% { opacity: 1; transform: scale(1); } }
+        .pulse-live { animation: livePulse 1.6s infinite ease-in-out; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <header class="bg-bv-navy text-white sticky top-0 z-40 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-white/10">
+            <div class="flex items-center justify-between h-12 text-xs">
+                <div class="flex items-center space-x-3">
+                    <span class="font-semibold text-bv-yellow uppercase tracking-wider text-[11px]">Edition:</span>
+                    <select class="bg-bv-navydark text-white font-medium px-2 py-1 rounded border border-white/20 outline-none cursor-pointer">
+                        <option value="international" selected>International</option>
+                        <option value="uk">UK & Europe</option>
+                        <option value="us">US Edition</option>
+                        <option value="asia">Asia-Pacific</option>
+                    </select>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <input type="text" placeholder="Search news & analysis..." class="bg-white/10 text-white placeholder-white/60 text-xs rounded-full py-1 pl-7 pr-3 w-36 sm:w-56 focus:outline-none focus:ring-2 focus:ring-bv-yellow focus:bg-bv-navydark transition-all">
+                        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2 text-[10px] text-white/70"></i>
+                    </div>
+                    <button class="bg-bv-yellow text-bv-navy font-extrabold px-3 py-1 rounded text-xs hover:bg-bv-yellowdark transition">Support Us</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between border-b border-white/10">
+            <div>
+                <a href="#" class="group inline-block">
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-black font-serif tracking-tight text-white group-hover:text-bv-yellow transition">The Broadview</h1>
+                </a>
+                <p class="text-xs text-white/70 mt-1 font-sans tracking-wide uppercase">Independent Journalism • International Edition</p>
+            </div>
+            <div class="hidden md:flex items-center space-x-4 bg-white/5 border border-white/15 px-4 py-2.5 rounded-lg">
+                <div class="text-right">
+                    <span class="block text-xs font-bold text-bv-yellow uppercase">Global Investigative Journalism</span>
+                    <span class="block text-[11px] text-white/80">Reader-funded • No paywall</span>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-bv-yellow text-bv-navy flex items-center justify-center font-bold text-lg">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex items-center space-x-1 overflow-x-auto py-1 scrollbar-none text-sm font-semibold tracking-tight">
+                <a href="#" class="text-white hover:bg-white/10 px-4 py-2 rounded-t transition whitespace-nowrap">News</a>
+                <a href="#" class="text-white hover:bg-white/10 px-4 py-2 rounded-t transition whitespace-nowrap">World</a>
+                <a href="#" class="text-white hover:bg-white/10 px-4 py-2 rounded-t transition whitespace-nowrap">Politics</a>
+                <a href="#" class="text-white hover:bg-white/10 px-4 py-2 rounded-t transition whitespace-nowrap">Climate</a>
+                <a href="#" class="text-white hover:bg-white/10 px-4 py-2 rounded-t transition whitespace-nowrap">Science</a>
+                <a href="#" class="text-white hover:bg-white/10 px-4 py-2 rounded-t transition whitespace-nowrap">Business</a>
+                <a href="#" class="text-bv-navy bg-bv-yellow px-4 py-2 rounded-t font-bold transition whitespace-nowrap">Culture</a>
+                <a href="#" class="text-white hover:bg-white/10 px-4 py-2 rounded-t transition whitespace-nowrap text-bv-yellow">Opinion</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="bg-bv-navydark text-white border-b border-bv-blue/40 overflow-hidden flex items-stretch h-10 shadow-md">
+        <div class="bg-bv-red px-4 flex items-center shrink-0 z-10 font-black text-xs uppercase tracking-wider text-white">
+            <span class="w-2.5 h-2.5 bg-white rounded-full mr-2 pulse-live inline-block"></span>
+            Live Updates
+        </div>
+        <div class="flex-1 overflow-hidden relative flex items-center">
+            <div class="animate-ticker space-x-12 text-xs font-medium text-stone-200">
+                <span class="inline-flex items-center"><strong class="text-bv-yellow mr-1.5">[ARCHITECTURE]:</strong> Lisbon approves adaptive reuse of three historic tram depots as civic libraries.</span>
+                <span class="inline-flex items-center"><strong class="text-bv-yellow mr-1.5">[CINEMA]:</strong> Restored silent film archive from Vienna debuts with live orchestral score.</span>
+                <span class="inline-flex items-center"><strong class="text-bv-yellow mr-1.5">[DESIGN]:</strong> Kyoto craft Biennale highlights timber joinery techniques for modern housing.</span>
+            </div>
+        </div>
+        <div class="bg-bv-navy px-3 hidden lg:flex items-center text-[11px] text-stone-300 border-l border-white/10 shrink-0 font-mono">
+            <i class="fa-solid fa-palette text-bv-yellow mr-2"></i> CULTURE DESK
+        </div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+            <article class="lg:col-span-8 bg-white border border-bv-border rounded-lg shadow-sm p-6 sm:p-10">
+                <div class="flex items-center gap-2 mb-4 border-b border-stone-200 pb-3">
+                    <!-- ==================== EDIT CATEGORY TAGS HERE ==================== -->
+                    <span class="text-xs font-black uppercase tracking-widest text-bv-red">Culture</span>
+                    <span class="text-stone-300 font-bold">•</span>
+                    <span class="text-xs font-black uppercase tracking-widest text-bv-navy">Architecture & Cities</span>
+                    <!-- ================================================================= -->
+                </div>
+
+                <!-- ==================== EDIT MAIN HEADLINE HERE ==================== -->
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-serif text-stone-900 leading-[1.15] tracking-tight">
+                    Lisbon unveils plan to convert historic tram depots into public libraries and studios
+                </h1>
+                <!-- ================================================================= -->
+
+                <!-- ==================== EDIT STANDFIRST / SUBHEADLINE HERE ==================== -->
+                <p class="mt-4 text-lg sm:text-xl font-serif text-stone-700 leading-relaxed font-normal border-l-4 border-bv-yellow pl-4 bg-stone-50 py-2">
+                    Municipal architects aim to preserve century-old ironwork and brick facades while opening quiet reading rooms and community workshops in dense neighborhoods.
+                </p>
+                <!-- ============================================================================ -->
+
+                <div class="mt-6 pt-4 border-t border-stone-200 flex flex-wrap items-center justify-between text-xs text-stone-600 gap-3 font-sans">
+                    <div>
+                        <!-- ==================== EDIT AUTHOR HERE ==================== -->
+                        <div class="text-stone-900 font-bold text-sm">By Sofia Mendes in Lisbon</div>
+                        <div class="text-stone-500">Architecture & Urban Design Critic</div>
+                        <!-- ========================================================== -->
+                    </div>
+                    <div class="flex items-center space-x-2 text-stone-600">
+                        <button class="w-8 h-8 rounded-full border border-stone-300 hover:bg-stone-100 flex items-center justify-center transition"><i class="fa-brands fa-x-twitter text-xs"></i></button>
+                        <button class="w-8 h-8 rounded-full border border-stone-300 hover:bg-stone-100 flex items-center justify-center transition"><i class="fa-brands fa-facebook-f text-xs"></i></button>
+                        <button class="w-8 h-8 rounded-full border border-stone-300 hover:bg-stone-100 flex items-center justify-center transition"><i class="fa-regular fa-envelope text-xs"></i></button>
+                    </div>
+                </div>
+
+                <!-- ========================================================================= -->
+                <!-- >>> EDIT MAIN ARTICLE IMAGE URL & CAPTION HERE <<< -->
+                <!-- Replace the "src" link below with your own image file path or URL -->
+                <!-- ========================================================================= -->
+                <figure class="my-8">
+                    <div class="relative overflow-hidden rounded-lg bg-stone-900 aspect-[16/10] sm:aspect-[16/9] border border-stone-200 shadow-inner">
+                        <img 
+                            src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=1200&q=80" 
+                            alt="Historic tramway street in Lisbon" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <figcaption class="mt-2.5 text-xs text-stone-500 font-sans flex items-start justify-between border-b border-stone-200 pb-3">
+                        <span><i class="fa-solid fa-camera mr-1.5 text-stone-400"></i>Three disused maintenance halls along Lisbon's historic tram lines will be adapted for public use.</span>
+                        <span class="font-medium text-stone-600">Photo: The Broadview</span>
+                    </figcaption>
+                </figure>
+                <!-- ========================================================================= -->
+
+                <!-- ==================== EDIT ARTICLE BODY TEXT HERE ==================== -->
+                <div class="prose max-w-none text-stone-800 font-sans text-base sm:text-lg leading-relaxed space-y-5">
+                    <p class="font-semibold text-stone-900 text-lg sm:text-xl font-serif leading-relaxed">
+                        LISBON — Three disused industrial tram depots scattered across Lisbon's older districts are set to be transformed into neighborhood libraries, exhibition halls, and subsidized artist studios under a new civic renewal program.
+                    </p>
+
+                    <p>
+                        Designed around high-ceilinged iron trusses and broad skylights originally built to illuminate overnight mechanical repairs, the depots will retain their recessed steel rails as architectural features within the reading rooms. Planners say the adaptive reuse approach avoids the heavy carbon footprint of demolition while protecting industrial heritage from commercial conversion.
+                    </p>
+
+                    <blockquote class="my-7 border-l-4 border-bv-yellow bg-bv-opinionbg p-5 rounded-r-lg">
+                        <p class="font-serif italic text-lg sm:text-xl text-stone-900 leading-snug">
+                            "Cities need generous, non-commercial rooms where residents can read, study, and meet without buying a ticket or a coffee."
+                        </p>
+                        <footer class="mt-2 text-xs font-sans text-stone-600 font-medium">
+                            — Inês Carvalho, Chief Municipal Architect
+                        </footer>
+                    </blockquote>
+
+                    <p>
+                        Each site will feature a shaded courtyard planted with native cork oaks and olive trees, offering cool public seating during hot summer afternoons. Local residents' associations have been invited to co-curate the workshop spaces, which will include printmaking presses, bookbinding benches, and acoustic rehearsal rooms.
+                    </p>
+
+                    <p>
+                        Urban planners in several Mediterranean cities are already studying the Lisbon model as a blueprint for repurposing aging transit infrastructure into accessible cultural commons.
+                    </p>
+                </div>
+                <!-- ===================================================================== -->
+
+                <div class="mt-10 pt-6 border-t border-stone-200 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-600">
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-stone-900">Filed under:</span>
+                        <span class="bg-stone-100 hover:bg-stone-200 px-2.5 py-1 rounded cursor-pointer transition">Architecture</span>
+                        <span class="bg-stone-100 hover:bg-stone-200 px-2.5 py-1 rounded cursor-pointer transition">Libraries</span>
+                        <span class="bg-stone-100 hover:bg-stone-200 px-2.5 py-1 rounded cursor-pointer transition">Portugal</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-stone-700">
+                        <button class="hover:text-bv-blue flex items-center gap-1"><i class="fa-regular fa-comment"></i> 96 comments</button>
+                    </div>
+                </div>
+            </article>
+
+            <aside class="lg:col-span-4 space-y-8">
+                <div class="bg-white rounded-lg p-5 border border-bv-border shadow-sm">
+                    <div class="flex items-center justify-between border-b-2 border-bv-navy pb-3 mb-4">
+                        <h3 class="font-serif font-bold text-base text-bv-navy tracking-tight flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 bg-bv-yellow inline-block rounded-full"></span>
+                            Most Read in Culture
+                        </h3>
+                        <span class="text-[10px] text-bv-muted font-mono uppercase">Live</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3 group cursor-pointer">
+                            <span class="text-3xl font-black text-bv-yellow font-serif leading-none w-6">1</span>
+                            <div class="border-b border-stone-100 pb-3 w-full">
+                                <h4 class="font-serif font-bold text-sm text-stone-900 group-hover:text-bv-blue transition leading-snug">Lisbon unveils plan to convert historic tram depots into public libraries</h4>
+                                <span class="text-[11px] text-bv-muted mt-1 block">Culture • 104k readers</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 group cursor-pointer">
+                            <span class="text-3xl font-black text-bv-yellow font-serif leading-none w-6">2</span>
+                            <div class="border-b border-stone-100 pb-3 w-full">
+                                <h4 class="font-serif font-bold text-sm text-stone-900 group-hover:text-bv-blue transition leading-snug">How independent bookshops in Seoul are reinventing evening reading clubs</h4>
+                                <span class="text-[11px] text-bv-muted mt-1 block">Books • 79k readers</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 group cursor-pointer">
+                            <span class="text-3xl font-black text-bv-yellow font-serif leading-none w-6">3</span>
+                            <div class="border-b border-stone-100 pb-3 w-full">
+                                <h4 class="font-serif font-bold text-sm text-stone-900 group-hover:text-bv-blue transition leading-snug">Inside the restoration of a forgotten modernist concert hall in Helsinki</h4>
+                                <span class="text-[11px] text-bv-muted mt-1 block">Architecture • 65k readers</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 group cursor-pointer">
+                            <span class="text-3xl font-black text-bv-yellow font-serif leading-none w-6">4</span>
+                            <div class="w-full">
+                                <h4 class="font-serif font-bold text-sm text-stone-900 group-hover:text-bv-blue transition leading-snug">Why tactile vinyl and analog photography are drawing a new generation of collectors</h4>
+                                <span class="text-[11px] text-bv-muted mt-1 block">Arts • 51k readers</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-bv-navy text-white rounded-lg p-5 border border-bv-navydark shadow-md">
+                    <span class="text-[10px] font-mono uppercase tracking-wider text-bv-yellow block mb-2">
+                        <i class="fa-solid fa-building-columns mr-1"></i> Urban Design Dispatch
+                    </span>
+                    <h4 class="font-serif font-bold text-base text-white">Adaptive Reuse</h4>
+                    <p class="text-xs text-stone-300 mt-2 leading-relaxed font-sans">
+                        Repurposing industrial transit buildings preserves neighborhood character while cutting construction emissions dramatically.
+                    </p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="bg-bv-navydark text-white mt-16 border-t-4 border-bv-yellow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/10 pb-8 mb-8 gap-4">
+                <div>
+                    <h2 class="text-3xl font-serif font-black text-white">The Broadview</h2>
+                    <p class="text-xs text-stone-400 mt-1">Global Coverage • Uncompromising Analysis • Independent Voice</p>
+                </div>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-white/10 hover:bg-white/20 text-xs font-bold px-4 py-2 rounded text-stone-200 border border-white/20 transition flex items-center gap-2">
+                    <span>Back to top</span>
+                    <i class="fa-solid fa-arrow-up text-[10px]"></i>
+                </button>
+            </div>
+            <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center text-[11px] text-stone-400 gap-4">
+                <div>© The Broadview Publishing Group. All rights reserved.</div>
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="hover:underline">Privacy Policy</a>
+                    <span>•</span>
+                    <a href="#" class="hover:underline">Terms of Service</a>
+                    <span>•</span>
+                    <a href="#" class="hover:underline">Editorial Guidelines</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
