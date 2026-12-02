@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MWN - Meridian World News | Breaking News, World Analysis & Multimedia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mwn: {
+                            red: '#bb1919',
+                            darkred: '#901010',
+                            brightred: '#d92525',
+                            dark: '#121212',
+                            graybg: '#f6f6f6',
+                            border: '#e2e2e2',
+                            text: '#222222',
+                            muted: '#5a5a5a'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['IBM Plex Sans', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                        serif: ['IBM Plex Serif', 'Georgia', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f6f6f6; color: #222222; font-family: 'IBM Plex Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+        @keyframes ticker { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-50%, 0, 0); } }
+        .animate-ticker { display: inline-flex; white-space: nowrap; animation: ticker 45s linear infinite; }
+        .animate-ticker:hover { animation-play-state: paused; }
+        @keyframes pulse-ring { 0% { transform: scale(0.95); opacity: 0.8; } 50% { transform: scale(1.2); opacity: 0.4; } 100% { transform: scale(0.95); opacity: 0.8; } }
+        .pulse-live { animation: pulse-ring 1.8s infinite ease-in-out; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #bbb; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #888; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <header class="bg-mwn-red text-white sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 border-b border-mwn-darkred/40">
+                <div class="flex items-center space-x-4">
+                    <a href="#" onclick="filterCategory('All')" class="flex items-center space-x-3 group">
+                        <div class="flex space-x-1">
+                            <span class="bg-white text-mwn-red font-black text-2xl px-2.5 py-1 rounded-sm shadow-sm tracking-tighter select-none">M</span>
+                            <span class="bg-white text-mwn-red font-black text-2xl px-2.5 py-1 rounded-sm shadow-sm tracking-tighter select-none">W</span>
+                            <span class="bg-white text-mwn-red font-black text-2xl px-2.5 py-1 rounded-sm shadow-sm tracking-tighter select-none">N</span>
+                        </div>
+                        <div class="hidden sm:block border-l border-white/30 pl-3">
+                            <span class="block text-xs font-bold tracking-widest leading-none text-red-100">MERIDIAN</span>
+                            <span class="block text-sm font-extrabold tracking-tight leading-tight">WORLD NEWS</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="flex items-center space-x-4 text-sm">
+                    <div class="hidden md:flex items-center space-x-1 text-xs bg-mwn-darkred/60 hover:bg-mwn-darkred px-3 py-1.5 rounded transition cursor-pointer border border-white/10">
+                        <i class="fa-solid fa-globe text-red-200"></i>
+                        <span class="font-medium text-white">Edition:</span>
+                        <select class="bg-transparent text-white font-semibold outline-none cursor-pointer">
+                            <option value="global" class="text-black">International (Global)</option>
+                            <option value="uk" class="text-black">Europe & UK</option>
+                            <option value="us" class="text-black">Americas</option>
+                            <option value="asia" class="text-black">Asia-Pacific</option>
+                            <option value="me" class="text-black">Middle East</option>
+                        </select>
+                    </div>
+                    <div class="relative">
+                        <input type="text" id="searchInput" onkeyup="handleSearch()" placeholder="Search news..." 
+                            class="bg-mwn-darkred/80 text-white placeholder-red-200/70 text-xs rounded-full py-1.5 pl-8 pr-4 w-32 sm:w-48 focus:outline-none focus:ring-2 focus:ring-white focus:bg-mwn-darkred transition-all">
+                        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2 text-xs text-red-200"></i>
+                    </div>
+                    <button class="bg-white/10 hover:bg-white/20 p-2 rounded text-white transition md:hidden" title="Menu">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="flex items-center space-x-1 overflow-x-auto py-1 scrollbar-none text-sm font-semibold tracking-wide">
+                <button onclick="filterCategory('All')" class="nav-tab active-tab text-white bg-mwn-darkred/90 px-3.5 py-2 rounded-t transition whitespace-nowrap font-bold">Home</button>
+                <button onclick="filterCategory('World')" class="nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap">World</button>
+                <button onclick="filterCategory('Business')" class="nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap">Business</button>
+                <button onclick="filterCategory('Tech')" class="nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap">Tech</button>
+                <button onclick="filterCategory('Science')" class="nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap">Science</button>
+                <button onclick="filterCategory('Climate')" class="nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap">Climate</button>
+                <button onclick="filterCategory('Culture')" class="nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap">Culture</button>
+                <button onclick="filterCategory('Sport')" class="nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap">Sport</button>
+                <button onclick="filterCategory('Opinion')" class="nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap">Opinion</button>
+                <button onclick="filterCategory('Video')" class="nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap flex items-center gap-1.5"><i class="fa-solid fa-circle-play text-red-300"></i>Watch</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- BREAKING NEWS TICKER -->
+    <div class="bg-black text-white border-b border-stone-800 overflow-hidden flex items-stretch h-10 shadow-inner">
+        <div class="bg-mwn-red px-4 flex items-center shrink-0 z-10 font-bold text-xs uppercase tracking-wider text-white shadow-md">
+            <span class="w-2.5 h-2.5 bg-white rounded-full mr-2 pulse-live inline-block"></span>
+            Breaking
+        </div>
+        <div class="flex-1 overflow-hidden relative flex items-center">
+            <div class="animate-ticker space-x-12 text-xs font-medium text-stone-200">
+                <span class="inline-flex items-center cursor-pointer hover:text-red-400 transition" onclick="openArticle('hero')"><strong class="text-mwn-red mr-1.5">[WATER]:</strong> Solar-powered desalination hub opens in Morocco, supplying freshwater to 2 million residents.</span>
+                <span class="inline-flex items-center cursor-pointer hover:text-red-400 transition" onclick="openArticle('tech-1')"><strong class="text-mwn-red mr-1.5">[WILDFIRE]:</strong> Thermal satellite network cuts early wildfire detection times to under four minutes.</span>
+                <span class="inline-flex items-center cursor-pointer hover:text-red-400 transition" onclick="openArticle('biz-1')"><strong class="text-mwn-red mr-1.5">[FINANCE]:</strong> African Development Bank launches cross-border green bond exchange in Nairobi.</span>
+                <span class="inline-flex items-center cursor-pointer hover:text-red-400 transition" onclick="openArticle('science-1')"><strong class="text-mwn-red mr-1.5">[MEDICINE]:</strong> Universal seasonal flu vaccine clears late-stage international clinical trial.</span>
+            </div>
+        </div>
+        <div class="bg-stone-900 px-3 hidden md:flex items-center text-[11px] text-stone-400 border-l border-stone-800 shrink-0">
+            <i class="fa-solid fa-rss text-mwn-red mr-2"></i> BULLETIN LIVE
+        </div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8" id="mainContent">
+
+        <div id="filterBanner" class="hidden bg-stone-200 border-l-4 border-mwn-red p-3 rounded flex justify-between items-center text-sm">
+            <div>Showing results for section: <strong id="filterCategoryName" class="text-mwn-red uppercase">World</strong></div>
+            <button onclick="filterCategory('All')" class="text-xs bg-white hover:bg-stone-100 text-stone-700 px-3 py-1 rounded border border-stone-300 transition">Clear Filter</button>
+        </div>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <div class="lg:col-span-8 space-y-8">
+                
+                <!-- HERO FEATURED STORY CARD -->
+                <article class="bg-white rounded-lg overflow-hidden border border-mwn-border shadow-sm hover:shadow-md transition cursor-pointer group story-card" onclick="openArticle('hero')" data-category="World">
+                    <div class="relative overflow-hidden aspect-[16/9] bg-stone-900">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent z-10"></div>
+                        
+                        <!-- ==================== REPLACE IMAGE HERE: MAIN HERO STORY ==================== -->
+                        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80" 
+                             alt="Solar Desalination Facility" 
+                             class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
+                        <!-- ============================================================================= -->
+
+                        <div class="absolute top-4 left-4 z-20 flex items-center space-x-2">
+                            <span class="bg-mwn-red text-white text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-xs shadow">MIDDLE EAST & AFRICA</span>
+                            <span class="bg-black/60 backdrop-blur-sm text-white text-xs px-2 py-1 rounded flex items-center gap-1">
+                                <i class="fa-regular fa-clock text-stone-300"></i> 4 min read
+                            </span>
+                        </div>
+
+                        <div class="absolute bottom-0 left-0 right-0 p-6 z-20 text-white">
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold font-sans tracking-tight leading-tight group-hover:text-red-200 transition">
+                                Solar-Powered Desalination Hub Opens in Morocco, Securing Freshwater for Coastal Agriculture
+                            </h2>
+                            <p class="mt-2 text-stone-300 text-sm sm:text-base line-clamp-2 story-excerpt font-serif">
+                                Powered entirely by concentrated solar arrays, the Agadir plant converts Atlantic seawater into drinking water and irrigation supply without fossil fuel backup.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-3 bg-stone-50 border-t border-stone-100 flex items-center justify-between text-xs text-mwn-muted">
+                        <div class="flex items-center space-x-3">
+                            <span class="font-semibold text-stone-800">By Tariq Benali in Casablanca</span>
+                            <span>•</span>
+                            <span>North Africa Bureau</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-stone-500">
+                            <span class="hover:text-mwn-red"><i class="fa-regular fa-comment mr-1"></i>164</span>
+                            <span class="hover:text-mwn-red"><i class="fa-solid fa-share-nodes"></i></span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- SECONDARY NEWS GRID -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6" id="secondaryGrid">
+
+                    <!-- CARD 1: Tech -->
+                    <article class="bg-white rounded-lg border border-mwn-border overflow-hidden hover:shadow-md transition cursor-pointer flex flex-col justify-between group story-card" onclick="openArticle('tech-1')" data-category="Tech">
+                        <div>
+                            <div class="relative aspect-[16/10] bg-stone-800 overflow-hidden">
+                                <!-- ==================== REPLACE IMAGE HERE: TECH ARTICLE ==================== -->
+                                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80" 
+                                     alt="Orbital Thermal Satellites" 
+                                     class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                                <!-- ============================================================================== -->
+                                <span class="absolute top-3 left-3 bg-stone-900/90 text-purple-400 text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded border border-purple-500/30">TECHNOLOGY</span>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-lg leading-snug group-hover:text-mwn-red transition text-stone-900">
+                                    Thermal Satellite Constellation Cuts Early Wildfire Detection Times to Four Minutes
+                                </h3>
+                                <p class="mt-2 text-xs text-mwn-muted line-clamp-2 story-excerpt font-serif">
+                                    Low-orbit infrared sensors alert forestry crews across Greece, California, and Australia before brushfires can spread.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-4 py-2.5 bg-stone-50 border-t border-stone-100 flex items-center justify-between text-[11px] text-mwn-muted">
+                            <span>Earth Observation</span>
+                            <span>4 min read</span>
+                        </div>
+                    </article>
+
+                    <!-- CARD 2: Business -->
+                    <article class="bg-white rounded-lg border border-mwn-border overflow-hidden hover:shadow-md transition cursor-pointer flex flex-col justify-between group story-card" onclick="openArticle('biz-1')" data-category="Business">
+                        <div>
+                            <div class="relative aspect-[16/10] bg-stone-800 overflow-hidden">
+                                <!-- ==================== REPLACE IMAGE HERE: BUSINESS ARTICLE ==================== -->
+                                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" 
+                                     alt="Financial District Skyline" 
+                                     class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                                <!-- =========================================================================== -->
+                                <span class="absolute top-3 left-3 bg-stone-900/90 text-emerald-400 text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded border border-emerald-500/30">BUSINESS</span>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-lg leading-snug group-hover:text-mwn-red transition text-stone-900">
+                                    Nairobi Launches Pan-African Green Bond Exchange for Clean Infrastructure
+                                </h3>
+                                <p class="mt-2 text-xs text-mwn-muted line-clamp-2 story-excerpt font-serif">
+                                    Unified listing platform aims to channel domestic pension capital into geothermal, solar, and water projects across the continent.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-4 py-2.5 bg-stone-50 border-t border-stone-100 flex items-center justify-between text-[11px] text-mwn-muted">
+                            <span>Global Finance</span>
+                            <span>3 min read</span>
+                        </div>
+                    </article>
+
+                    <!-- CARD 3: Science -->
+                    <article class="bg-white rounded-lg border border-mwn-border overflow-hidden hover:shadow-md transition cursor-pointer flex flex-col justify-between group story-card" onclick="openArticle('science-1')" data-category="Science">
+                        <div>
+                            <div class="relative aspect-[16/10] bg-stone-800 overflow-hidden">
+                                <!-- ==================== REPLACE IMAGE HERE: SCIENCE ARTICLE ==================== -->
+                                <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=600&q=80" 
+                                     alt="Medical Research Lab" 
+                                     class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                                <!-- ============================================================================== -->
+                                <span class="absolute top-3 left-3 bg-stone-900/90 text-sky-400 text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded border border-sky-500/30">SCIENCE</span>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-lg leading-snug group-hover:text-mwn-red transition text-stone-900">
+                                    Broad-Spectrum Seasonal Flu Vaccine Clears Late-Stage International Trial
+                                </h3>
+                                <p class="mt-2 text-xs text-mwn-muted line-clamp-2 story-excerpt font-serif">
+                                    Researchers say the nanoparticle formulation provides multi-year protection against shifting influenza strains.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-4 py-2.5 bg-stone-50 border-t border-stone-100 flex items-center justify-between text-[11px] text-mwn-muted">
+                            <span>Public Health</span>
+                            <span>5 min read</span>
+                        </div>
+                    </article>
+
+                    <!-- CARD 4: Climate -->
+                    <article class="bg-white rounded-lg border border-mwn-border overflow-hidden hover:shadow-md transition cursor-pointer flex flex-col justify-between group story-card" onclick="openArticle('climate-1')" data-category="Climate">
+                        <div>
+                            <div class="relative aspect-[16/10] bg-stone-800 overflow-hidden">
+                                <!-- ==================== REPLACE IMAGE HERE: CLIMATE ARTICLE ==================== -->
+                                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=80" 
+                                     alt="Temperate Rainforest" 
+                                     class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                                <!-- ============================================================================ -->
+                                <span class="absolute top-3 left-3 bg-stone-900/90 text-emerald-300 text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded border border-emerald-500/30">CLIMATE</span>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-lg leading-snug group-hover:text-mwn-red transition text-stone-900">
+                                    Urban Cooling Corridors Cut Summer Peak Temperatures by 3°C in Mediterranean Cities
+                                </h3>
+                                <p class="mt-2 text-xs text-mwn-muted line-clamp-2 story-excerpt font-serif">
+                                    Tree-lined shaded avenues and permeable pavements prove effective in lowering nighttime heat retention across Athens and Seville.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-4 py-2.5 bg-stone-50 border-t border-stone-100 flex items-center justify-between text-[11px] text-mwn-muted">
+                            <span>Urban Climate</span>
+                            <span>4 min read</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- RIGHT SIDEBAR (4 cols) -->
+            <aside class="lg:col-span-4 space-y-8">
+
+                <div class="bg-stone-900 text-white rounded-lg p-5 border-t-4 border-mwn-red shadow-md">
+                    <div class="flex items-center justify-between border-b border-stone-800 pb-3 mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 bg-mwn-red rounded-full pulse-live"></span>
+                            <h3 class="font-bold text-sm tracking-wide text-white uppercase">LIVE COVERAGE</h3>
+                        </div>
+                        <span class="text-[10px] bg-stone-800 text-stone-400 px-2 py-0.5 rounded font-mono">UPDATED</span>
+                    </div>
+
+                    <h4 class="font-bold text-base text-red-100 leading-snug hover:text-white cursor-pointer transition" onclick="openArticle('hero')">
+                        North Africa Water Security Summit: Desalination Expansion
+                    </h4>
+
+                    <div class="mt-4 space-y-3 relative before:absolute before:inset-0 before:left-2 before:w-0.5 before:bg-stone-800">
+                        <div class="relative pl-6 text-xs">
+                            <span class="absolute left-0 top-1.5 w-2 h-2 rounded-full bg-mwn-red"></span>
+                            <p class="text-stone-200 mt-0.5 font-medium">Agadir solar desalination hub reaches full 400,000 cubic meter daily output.</p>
+                        </div>
+                        <div class="relative pl-6 text-xs">
+                            <span class="absolute left-0 top-1.5 w-2 h-2 rounded-full bg-stone-600"></span>
+                            <p class="text-stone-300 mt-0.5">Regional water ministers announce brine-recovery initiative to extract industrial minerals.</p>
+                        </div>
+                        <div class="relative pl-6 text-xs">
+                            <span class="absolute left-0 top-1.5 w-2 h-2 rounded-full bg-stone-600"></span>
+                            <p class="text-stone-400 mt-0.5">Agricultural cooperatives report stabilized citrus and olive harvests along the coast.</p>
+                        </div>
+                    </div>
+
+                    <button onclick="openArticle('hero')" class="mt-5 w-full bg-mwn-red hover:bg-mwn-brightred text-white text-xs font-bold py-2 rounded transition flex items-center justify-center gap-2">
+                        <span>Follow Live Stream & Text Updates</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-lg p-5 border border-mwn-border shadow-sm">
+                    <div class="flex items-center justify-between border-b border-stone-200 pb-3 mb-4">
+                        <h3 class="font-bold text-base text-stone-900 tracking-tight flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-mwn-red"></i>
+                            Most Read Stories
+                        </h3>
+                        <span class="text-xs text-stone-400">Trending</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3 group cursor-pointer" onclick="openArticle('hero')">
+                            <span class="text-3xl font-black text-stone-300 group-hover:text-mwn-red transition font-sans leading-none w-6">1</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-800 group-hover:text-mwn-red transition leading-snug">Solar-Powered Desalination Hub Opens in Morocco</h4>
+                                <span class="text-[11px] text-stone-500 mt-1 block">World • 118k views</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 group cursor-pointer" onclick="openArticle('science-1')">
+                            <span class="text-3xl font-black text-stone-300 group-hover:text-mwn-red transition font-sans leading-none w-6">2</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-800 group-hover:text-mwn-red transition leading-snug">Broad-Spectrum Flu Vaccine Clears Late-Stage Clinical Trial</h4>
+                                <span class="text-[11px] text-stone-500 mt-1 block">Science • 96k views</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 group cursor-pointer" onclick="openArticle('tech-1')">
+                            <span class="text-3xl font-black text-stone-300 group-hover:text-mwn-red transition font-sans leading-none w-6">3</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-800 group-hover:text-mwn-red transition leading-snug">Thermal Satellites Cut Wildfire Detection to Four Minutes</h4>
+                                <span class="text-[11px] text-stone-500 mt-1 block">Tech • 82k views</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 group cursor-pointer" onclick="openArticle('climate-1')">
+                            <span class="text-3xl font-black text-stone-300 group-hover:text-mwn-red transition font-sans leading-none w-6">4</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-800 group-hover:text-mwn-red transition leading-snug">Urban Cooling Corridors Lower Peak Summer Heat in Southern Europe</h4>
+                                <span class="text-[11px] text-stone-500 mt-1 block">Climate • 64k views</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 group cursor-pointer" onclick="openArticle('biz-1')">
+                            <span class="text-3xl font-black text-stone-300 group-hover:text-mwn-red transition font-sans leading-none w-6">5</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-800 group-hover:text-mwn-red transition leading-snug">Nairobi Launches Pan-African Green Bond Exchange</h4>
+                                <span class="text-[11px] text-stone-500 mt-1 block">Business • 49k views</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-stone-900 text-white rounded-lg p-5 border border-stone-800">
+                    <div class="flex items-center justify-between border-b border-stone-800 pb-3 mb-4">
+                        <h3 class="font-bold text-sm uppercase tracking-wider text-white flex items-center gap-2">
+                            <i class="fa-solid fa-play text-mwn-red"></i>
+                            MWN Video Reports
+                        </h3>
+                        <span class="text-xs text-mwn-red font-semibold cursor-pointer hover:underline" onclick="filterCategory('Video')">View All</span>
+                    </div>
+
+                    <div class="relative aspect-video bg-black rounded overflow-hidden group cursor-pointer border border-stone-700" onclick="openArticle('climate-1')">
+                        <!-- ==================== REPLACE IMAGE HERE: VIDEO SPOTLIGHT THUMBNAIL ==================== -->
+                        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=600&q=80" 
+                             alt="Urban Architecture" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90">
+                        <!-- ======================================================================================= -->
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition flex items-center justify-center">
+                            <div class="w-12 h-12 bg-mwn-red text-white rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play text-lg ml-1"></i>
+                            </div>
+                        </div>
+                        <span class="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-mono px-1.5 py-0.5 rounded">04:55</span>
+                    </div>
+                    <h4 class="font-bold text-sm text-stone-100 mt-3 hover:text-red-300 cursor-pointer transition" onclick="openArticle('climate-1')">
+                        Redesigning the City for Heat: Inside Athens' Green Corridor Network
+                    </h4>
+                    <p class="text-xs text-stone-400 mt-1 font-serif">MWN Urban Affairs Reporter Elena Papadopoulos explores passive cooling design.</p>
+                </div>
+
+            </aside>
+        </section>
+
+        <!-- HORIZONTAL SECTION: BUSINESS & MARKETS HUB -->
+        <section class="bg-white rounded-lg p-6 border border-mwn-border shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+                <div class="flex items-center space-x-3">
+                    <span class="bg-mwn-red w-3 h-6 rounded-xs inline-block"></span>
+                    <h2 class="text-xl font-bold text-stone-900 tracking-tight">Business & Global Markets</h2>
+                </div>
+                <button onclick="filterCategory('Business')" class="text-xs font-semibold text-mwn-red hover:underline">Explore Business Hub &rarr;</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-4 bg-stone-50 rounded border border-stone-200/60 hover:border-mwn-red/40 transition cursor-pointer" onclick="openArticle('biz-1')">
+                    <span class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Capital Markets</span>
+                    <h3 class="font-bold text-base text-stone-900 mt-1 hover:text-mwn-red">Green Bond Liquidity</h3>
+                    <p class="text-xs text-stone-600 mt-2 font-serif line-clamp-2">Regional pension funds allocate record tranches to sovereign renewable infrastructure listings.</p>
+                </div>
+
+                <div class="p-4 bg-stone-50 rounded border border-stone-200/60 hover:border-mwn-red/40 transition cursor-pointer" onclick="openArticle('hero')">
+                    <span class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Water Tech</span>
+                    <h3 class="font-bold text-base text-stone-900 mt-1 hover:text-mwn-red">Solar Desalination Exports</h3>
+                    <p class="text-xs text-stone-600 mt-2 font-serif line-clamp-2">Engineering firms report rising demand for modular off-grid reverse osmosis plants across arid coastlines.</p>
+                </div>
+
+                <div class="p-4 bg-stone-50 rounded border border-stone-200/60 hover:border-mwn-red/40 transition cursor-pointer" onclick="openArticle('science-1')">
+                    <span class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Biopharma</span>
+                    <h3 class="font-bold text-base text-stone-900 mt-1 hover:text-mwn-red">Vaccine Production Scale</h3>
+                    <p class="text-xs text-stone-600 mt-2 font-serif line-clamp-2">Global health agencies negotiate advance manufacturing agreements for next-generation flu shots.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HORIZONTAL SECTION: OPINION & ANALYSIS -->
+        <section class="bg-stone-900 text-white rounded-lg p-6 shadow-md space-y-4">
+            <div class="flex items-center justify-between border-b border-stone-800 pb-3">
+                <div class="flex items-center space-x-3">
+                    <span class="bg-red-500 w-3 h-6 rounded-xs inline-block"></span>
+                    <h2 class="text-xl font-bold tracking-tight">Opinion & Global Perspectives</h2>
+                </div>
+                <button onclick="filterCategory('Opinion')" class="text-xs font-semibold text-red-400 hover:underline">Read All Opinion Pieces &rarr;</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-stone-800/60 p-5 rounded border border-stone-700/60 hover:border-stone-500 transition cursor-pointer flex flex-col justify-between" onclick="openArticle('opinion-1')" data-category="Opinion">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-3">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Leila Mansour" class="w-10 h-10 rounded-full object-cover border border-stone-500">
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-100">Leila Mansour</h4>
+                                <span class="text-[11px] text-stone-400">Water Policy Analyst</span>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-base text-red-200 font-serif leading-snug">
+                            "Pairing solar power with desalination turns sunshine into drought resilience."
+                        </h3>
+                    </div>
+                    <span class="text-[11px] text-stone-400 mt-4 block">5 min read</span>
+                </div>
+
+                <div class="bg-stone-800/60 p-5 rounded border border-stone-700/60 hover:border-stone-500 transition cursor-pointer flex flex-col justify-between" onclick="openArticle('opinion-1')" data-category="Opinion">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-3">
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80" alt="Samuel Osei" class="w-10 h-10 rounded-full object-cover border border-stone-500">
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-100">Samuel Osei</h4>
+                                <span class="text-[11px] text-stone-400">Development Economist</span>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-base text-red-200 font-serif leading-snug">
+                            "Local currency green bonds are key to unlocking Africa's clean energy decade."
+                        </h3>
+                    </div>
+                    <span class="text-[11px] text-stone-400 mt-4 block">6 min read</span>
+                </div>
+
+                <div class="bg-stone-800/60 p-5 rounded border border-stone-700/60 hover:border-stone-500 transition cursor-pointer flex flex-col justify-between" onclick="openArticle('opinion-1')" data-category="Opinion">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-3">
+                            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=100&q=80" alt="Dr. Sofia Lind" class="w-10 h-10 rounded-full object-cover border border-stone-500">
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-100">Dr. Sofia Lind</h4>
+                                <span class="text-[11px] text-stone-400">Epidemiology Fellow</span>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-base text-red-200 font-serif leading-snug">
+                            "A multi-year flu vaccine could transform winter hospital preparedness worldwide."
+                        </h3>
+                    </div>
+                    <span class="text-[11px] text-stone-400 mt-4 block">4 min read</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL -->
+    <div id="articleModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden overflow-y-auto flex justify-center p-2 sm:p-4 md:p-6">
+        <div class="bg-white w-full max-w-4xl rounded-lg shadow-2xl overflow-hidden my-auto flex flex-col max-h-[92vh]">
+            <div class="bg-mwn-red text-white px-6 py-3 flex justify-between items-center shrink-0 border-b border-mwn-darkred">
+                <div class="flex items-center space-x-3">
+                    <span class="bg-white text-mwn-red font-black text-xs px-2 py-0.5 rounded">MWN ARTICLE</span>
+                    <span id="modalCategory" class="text-xs font-bold uppercase tracking-wider text-red-100">MIDDLE EAST & AFRICA</span>
+                </div>
+                <button onclick="closeModal()" class="text-white hover:text-stone-200 p-1 rounded-full transition focus:outline-none"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="p-6 sm:p-10 overflow-y-auto space-y-6 flex-1 font-sans text-stone-800" id="modalBody"></div>
+            <div class="bg-stone-100 px-6 py-3 border-t border-stone-200 flex justify-between items-center text-xs text-stone-500 shrink-0">
+                <span>Meridian World News Broadcast Feed • Property of MWN Network</span>
+                <button onclick="closeModal()" class="bg-stone-800 hover:bg-stone-900 text-white font-bold px-4 py-1.5 rounded transition">Close Article</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-stone-900 text-stone-300 mt-12 border-t-4 border-mwn-red">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-8 text-xs">
+                <div>
+                    <h4 class="font-bold text-white uppercase tracking-wider mb-3 border-b border-stone-800 pb-2">News Categories</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="filterCategory('World')" class="hover:text-white transition">World News</a></li>
+                        <li><a href="#" onclick="filterCategory('Business')" class="hover:text-white transition">Business & Finance</a></li>
+                        <li><a href="#" onclick="filterCategory('Tech')" class="hover:text-white transition">Technology & AI</a></li>
+                        <li><a href="#" onclick="filterCategory('Science')" class="hover:text-white transition">Science & Space</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white uppercase tracking-wider mb-3 border-b border-stone-800 pb-2">Regional Hubs</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Europe Desk</a></li>
+                        <li><a href="#" class="hover:text-white transition">Americas Bureau</a></li>
+                        <li><a href="#" class="hover:text-white transition">Asia-Pacific HQ</a></li>
+                        <li><a href="#" class="hover:text-white transition">Middle East & Africa</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white uppercase tracking-wider mb-3 border-b border-stone-800 pb-2">Multimedia & Features</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="filterCategory('Video')" class="hover:text-white transition">MWN Live Video Stream</a></li>
+                        <li><a href="#" class="hover:text-white transition">Audio Bulletins / Podcasts</a></li>
+                        <li><a href="#" onclick="filterCategory('Opinion')" class="hover:text-white transition">Opinion & Editorials</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white uppercase tracking-wider mb-3 border-b border-stone-800 pb-2">Broadcast Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">MWN World Service Radio</a></li>
+                        <li><a href="#" class="hover:text-white transition">Syndication & Licensing</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <h4 class="font-bold text-white uppercase tracking-wider mb-3 border-b border-stone-800 pb-2">Network Info</h4>
+                    <p class="text-stone-400 text-[11px] leading-relaxed mb-3">Meridian World News is an international news organization operating from Europe, Asia, Africa and America.</p>
+                </div>
+            </div>
+            <div class="border-t border-stone-800 pt-6 flex flex-col md:flex-row justify-between items-center text-[11px] text-stone-500 gap-4">
+                <div class="flex items-center space-x-4">
+                    <span class="font-bold text-stone-300">MWN © MERIDIAN WORLD NEWS NETWORK</span>
+                    <span>•</span>
+                    <a href="#" class="hover:underline">Terms of Use</a>
+                    <a href="#" class="hover:underline">Privacy Charter</a>
+                </div>
+                <div class="text-stone-400 font-mono text-[10px]">MWN-ONSET-9942</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const articlesDB = {
+            'hero': {
+                category: 'MIDDLE EAST & AFRICA',
+                title: 'Solar-Powered Desalination Hub Opens in Morocco, Securing Freshwater for Coastal Agriculture',
+                author: 'By Tariq Benali in Casablanca',
+                readTime: '4 min read',
+                image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
+                imageCaption: 'Solar arrays powering the coastal reverse-osmosis plant near Agadir.',
+                lead: 'CASABLANCA — A large-scale desalination facility running entirely on solar electricity has begun supplying freshwater to two million residents and surrounding agricultural valleys.',
+                body: `<p class="mb-4">Water authorities say the project relieves pressure on depleted inland aquifers while demonstrating how renewable energy can make desalination economically viable.</p>`
+            },
+            'tech-1': {
+                category: 'TECHNOLOGY',
+                title: 'Thermal Satellite Constellation Cuts Early Wildfire Detection Times to Four Minutes',
+                author: 'By Chloe Bennett, Tech Reporter',
+                readTime: '4 min read',
+                image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80',
+                imageCaption: 'Orbital thermal imaging monitoring forested regions.',
+                lead: 'ATHENS — Forestry agencies across the Mediterranean and Pacific Rim have integrated a new network of infrared microsatellites capable of spotting ignition points within minutes.',
+                body: `<p class="mb-4">Automated alerts transmit GPS coordinates and wind-vector forecasts directly to regional firefighting aircraft.</p>`
+            },
+            'biz-1': {
+                category: 'BUSINESS',
+                title: 'Nairobi Launches Pan-African Green Bond Exchange for Clean Infrastructure',
+                author: 'By Samuel Osei, Finance Correspondent',
+                readTime: '3 min read',
+                image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
+                imageCaption: 'Financial district towers in Nairobi.',
+                lead: 'NAIROBI — A new cross-border exchange dedicated to green infrastructure bonds has opened for trading, aiming to mobilize domestic institutional savings.',
+                body: `<p class="mb-4">Initial listings include geothermal expansion projects in the Rift Valley and municipal water upgrades.</p>`
+            },
+            'science-1': {
+                category: 'SCIENCE',
+                title: 'Broad-Spectrum Seasonal Flu Vaccine Clears Late-Stage International Trial',
+                author: 'By Dr. Sofia Lind, Health Correspondent',
+                readTime: '5 min read',
+                image: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1200&q=80',
+                imageCaption: 'Immunology researchers reviewing clinical trial data.',
+                lead: 'GENEVA — An international clinical study has confirmed high efficacy for a nanoparticle influenza vaccine engineered to target conserved viral proteins.',
+                body: `<p class="mb-4">Public health officials note that durable multi-season immunity could significantly reduce annual winter hospital admissions.</p>`
+            },
+            'climate-1': {
+                category: 'CLIMATE',
+                title: 'Urban Cooling Corridors Cut Summer Peak Temperatures by 3°C in Mediterranean Cities',
+                author: 'By Elena Papadopoulos, Urban Affairs',
+                readTime: '4 min read',
+                image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80',
+                imageCaption: 'Shaded green canopy corridors designed to cool dense urban streets.',
+                lead: 'ATHENS — Municipal climate sensors confirm that newly planted urban forest corridors and reflective pavements have measurably lowered peak afternoon heat.',
+                body: `<p class="mb-4">City planners are expanding the network to link public squares, schools, and transit hubs.</p>`
+            },
+            'opinion-1': {
+                category: 'OPINION',
+                title: 'Pairing solar power with desalination turns sunshine into drought resilience',
+                author: 'By Leila Mansour',
+                readTime: '5 min read',
+                image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80',
+                imageCaption: 'Leila Mansour, Water Policy Analyst.',
+                lead: 'CASABLANCA — For arid coastal nations, water security and energy independence are now two sides of the same coin.',
+                body: `<p class="mb-4">As solar costs continue to fall, clean desalination is shifting from an emergency measure to a permanent pillar of regional food security.</p>`
+            }
+        };
+
+        function openArticle(articleId) {
+            const article = articlesDB[articleId] || articlesDB['hero'];
+            document.getElementById('modalCategory').innerText = article.category;
+            document.getElementById('modalBody').innerHTML = `
+                <div class="border-b border-stone-200 pb-4 mb-4">
+                    <h1 class="text-2xl sm:text-3xl font-bold font-sans text-stone-900 leading-tight">${article.title}</h1>
+                    <div class="mt-3 flex flex-wrap items-center justify-between text-xs text-stone-500 gap-2">
+                        <span class="font-semibold text-stone-800">${article.author}</span>
+                        <span>${article.readTime}</span>
+                    </div>
+                </div>
+                <div class="relative rounded-lg overflow-hidden bg-stone-900 aspect-[16/9]">
+                    <img src="${article.image}" alt="${article.title}" class="w-full h-full object-cover">
+                </div>
+                <p class="text-xs text-stone-500 italic border-b border-stone-200 pb-3">${article.imageCaption}</p>
+                <div class="text-base sm:text-lg font-semibold text-stone-800 font-serif leading-relaxed">${article.lead}</div>
+                <div class="text-stone-700 text-sm sm:text-base leading-relaxed space-y-4">${article.body}</div>
+            `;
+            document.getElementById('articleModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            document.getElementById('articleModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+        function filterCategory(category) {
+            const banner = document.getElementById('filterBanner');
+            const bannerName = document.getElementById('filterCategoryName');
+            const tabs = document.querySelectorAll('.nav-tab');
+            const storyCards = document.querySelectorAll('.story-card');
+            tabs.forEach(tab => {
+                if (tab.innerText.toLowerCase() === category.toLowerCase() || (category === 'All' && tab.innerText === 'Home')) {
+                    tab.className = 'nav-tab active-tab text-white bg-mwn-darkred/90 px-3.5 py-2 rounded-t transition whitespace-nowrap font-bold';
+                } else {
+                    tab.className = 'nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap';
+                }
+            });
+            if (category === 'All') {
+                banner.classList.add('hidden');
+                storyCards.forEach(card => card.style.display = '');
+            } else {
+                banner.classList.remove('hidden');
+                bannerName.innerText = category;
+                storyCards.forEach(card => {
+                    const cardCat = card.getAttribute('data-category');
+                    card.style.display = (cardCat && cardCat.toLowerCase() === category.toLowerCase()) ? '' : 'none';
+                });
+            }
+        }
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('.story-card').forEach(card => {
+                card.style.display = card.innerText.toLowerCase().includes(query) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
