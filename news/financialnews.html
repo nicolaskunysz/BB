@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ==================== EDIT PAGE TITLE HERE ==================== -->
+    <title>Capital Wire | Global Markets, Finance & Economic Analysis</title>
+    <!-- =============================================================== -->
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for Animated Financial Graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cw: {
+                            obsidian: '#0b0e14',
+                            slate: '#141923',
+                            amber: '#f59e0b',
+                            green: '#10b981',
+                            red: '#ef4444',
+                            paper: '#f7f6f2',
+                            border: '#e2e0d8',
+                            ink: '#111827',
+                            muted: '#5b6270'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"IBM Plex Sans"', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                        mono: ['"IBM Plex Mono"', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f7f6f2;
+            color: #111827;
+            font-family: 'IBM Plex Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Continuous Market Ticker Animation */
+        @keyframes marketTicker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .animate-market-ticker {
+            display: inline-flex;
+            white-space: nowrap;
+            animation: marketTicker 38s linear infinite;
+        }
+        .animate-market-ticker:hover {
+            animation-play-state: paused;
+        }
+
+        /* Live Pulse Dot */
+        @keyframes livePulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .pulse-dot {
+            animation: livePulse 1.5s infinite ease-in-out;
+        }
+
+        /* Flash animations for live price updates */
+        @keyframes flashGreen {
+            0% { background-color: rgba(16, 185, 129, 0.35); }
+            100% { background-color: transparent; }
+        }
+        @keyframes flashRed {
+            0% { background-color: rgba(239, 68, 68, 0.35); }
+            100% { background-color: transparent; }
+        }
+        .tick-up { animation: flashGreen 0.8s ease-out; }
+        .tick-down { animation: flashRed 0.8s ease-out; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- LIVE SCROLLING MARKET TICKER BAR -->
+    <div class="bg-cw-obsidian text-white border-b border-white/10 h-10 flex items-center overflow-hidden sticky top-0 z-50">
+        <div class="bg-cw-slate px-4 h-full flex items-center shrink-0 border-r border-white/10 z-10">
+            <span class="w-2 h-2 rounded-full bg-cw-green pulse-dot mr-2"></span>
+            <span class="font-mono text-[11px] font-bold tracking-wider uppercase text-cw-amber">Markets Live</span>
+        </div>
+        <div class="flex-1 overflow-hidden relative flex items-center">
+            <div class="animate-market-ticker font-mono text-xs space-x-8 px-4" id="scrollingTicker">
+                <!-- Populated & duplicated via JS for seamless loop -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="bg-cw-slate text-white border-b-2 border-cw-amber shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-5 border-b border-white/10">
+                <div>
+                    <a href="#" class="inline-flex items-baseline space-x-2 group">
+                        <h1 class="font-serif text-3xl sm:text-4xl font-extrabold tracking-tight text-white group-hover:text-cw-amber transition">
+                            CAPITAL WIRE
+                        </h1>
+                        <span class="font-mono text-[11px] uppercase tracking-widest text-cw-amber border border-cw-amber/40 px-1.5 py-0.5 rounded">Global</span>
+                    </a>
+                    <p class="text-[11px] text-slate-400 tracking-wide uppercase mt-0.5">Markets • Equities • Commodities • Central Banking</p>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <div class="relative hidden sm:block">
+                        <input type="text" id="searchInput" onkeyup="handleSearch()" placeholder="Search tickers, news..." 
+                            class="bg-cw-obsidian text-white placeholder-slate-400 text-xs rounded py-1.5 pl-8 pr-3 w-52 border border-white/15 focus:outline-none focus:border-cw-amber transition">
+                        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2 text-slate-400 text-xs"></i>
+                    </div>
+                    <button class="bg-cw-amber hover:bg-amber-400 text-cw-obsidian font-bold text-xs px-4 py-2 rounded transition">
+                        Subscribe
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Bar -->
+            <nav class="flex items-center space-x-6 overflow-x-auto py-3 text-xs font-semibold uppercase tracking-wider text-slate-300">
+                <a href="#" class="text-cw-amber border-b-2 border-cw-amber pb-1 whitespace-nowrap">Markets</a>
+                <a href="#" class="hover:text-white transition whitespace-nowrap">Equities</a>
+                <a href="#" class="hover:text-white transition whitespace-nowrap">Bonds & Rates</a>
+                <a href="#" class="hover:text-white transition whitespace-nowrap">Commodities</a>
+                <a href="#" class="hover:text-white transition whitespace-nowrap">Currencies</a>
+                <a href="#" class="hover:text-white transition whitespace-nowrap">Tech & Venture</a>
+                <a href="#" class="hover:text-white transition whitespace-nowrap">Central Banks</a>
+                <a href="#" class="hover:text-white transition whitespace-nowrap">Opinion</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- TOP ANIMATED MARKET CHART & INDEX STRIP -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Live Animated Index Chart (8 cols) -->
+            <div class="lg:col-span-8 bg-cw-obsidian text-white rounded-lg border border-slate-800 p-5 shadow-md flex flex-col justify-between">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4 mb-4">
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span class="font-mono text-xs font-bold text-cw-amber uppercase tracking-wider">GCX • Global Composite Index</span>
+                            <span class="w-2 h-2 rounded-full bg-cw-green pulse-dot"></span>
+                        </div>
+                        <div class="flex items-baseline space-x-3 mt-1">
+                            <span id="mainIndexPrice" class="font-mono text-3xl font-bold tracking-tight">5,842.65</span>
+                            <span id="mainIndexChange" class="font-mono text-sm font-semibold text-cw-green">+41.20 (+0.71%)</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-1 font-mono text-[11px]">
+                        <button onclick="switchChartRange('1D', this)" class="range-btn bg-cw-amber text-cw-obsidian font-bold px-2.5 py-1 rounded">1D</button>
+                        <button onclick="switchChartRange('1W', this)" class="range-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded">1W</button>
+                        <button onclick="switchChartRange('1M', this)" class="range-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded">1M</button>
+                        <button onclick="switchChartRange('1Y', this)" class="range-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded">1Y</button>
+                    </div>
+                </div>
+
+                <!-- Animated Chart Canvas -->
+                <div class="relative h-56 w-full">
+                    <canvas id="liveMarketChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Live Watchlist Panel (4 cols) -->
+            <div class="lg:col-span-4 bg-white rounded-lg border border-cw-border p-5 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between border-b-2 border-cw-obsidian pb-2.5 mb-3">
+                        <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-cw-obsidian">Global Benchmarks</h2>
+                        <span class="font-mono text-[10px] text-cw-green font-semibold uppercase flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cw-green pulse-dot"></span> Streaming
+                        </span>
+                    </div>
+
+                    <div class="divide-y divide-cw-border font-mono text-xs" id="watchlistContainer">
+                        <!-- Populated & live-updated via JS -->
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-cw-border flex items-center justify-between text-[11px] text-cw-muted font-sans">
+                    <span>Volatility Index (VIX)</span>
+                    <span id="vixValue" class="font-mono font-bold text-cw-ink">14.28 <span class="text-cw-red">(-2.1%)</span></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEWS & ANALYSIS GRID -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- LEFT & CENTER: LEAD & SECONDARY STORIES (8 cols) -->
+            <div class="lg:col-span-8 space-y-8">
+
+                <!-- LEAD STORY CARD -->
+                <article class="bg-white rounded-lg border border-cw-border overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer group story-card" onclick="openArticle('lead')">
+                    <div class="grid grid-cols-1 md:grid-cols-12">
+                        <div class="md:col-span-7 relative bg-stone-900 min-h-[260px] overflow-hidden">
+                            <!-- ==================== REPLACE IMAGE HERE: LEAD FINANCIAL STORY ==================== -->
+                            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Global equity trading floor" 
+                                 class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
+                            <!-- ================================================================================== -->
+                            <span class="absolute top-3 left-3 bg-cw-obsidian/90 text-cw-amber font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">Lead Analysis</span>
+                        </div>
+                        <div class="md:col-span-5 p-6 flex flex-col justify-between">
+                            <div>
+                                <!-- ==================== EDIT LEAD HEADLINE & SUMMARY HERE ==================== -->
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-cw-amber">Central Banks</span>
+                                <h2 class="font-serif text-2xl font-bold text-cw-ink leading-snug mt-1 group-hover:text-amber-700 transition">
+                                    Sovereign Bond Yields Steady as Major Central Banks Signal Synchronized Rate Pause
+                                </h2>
+                                <p class="mt-3 text-sm text-cw-muted leading-relaxed">
+                                    Institutional investors rotate back into industrial equities and long-duration treasury notes following coordinated forward guidance from Frankfurt, London, and Tokyo.
+                                </p>
+                                <!-- =========================================================================== -->
+                            </div>
+                            <div class="mt-5 pt-3 border-t border-cw-border flex items-center justify-between text-xs text-cw-muted">
+                                <span class="font-semibold text-cw-ink">By Arthur Pendelton</span>
+                                <span>5 min read</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- SECONDARY STORIES (2x2 GRID) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+                    <!-- Card 1 -->
+                    <article class="bg-white rounded-lg border border-cw-border overflow-hidden hover:shadow-md transition cursor-pointer flex flex-col justify-between group story-card" onclick="openArticle('story-1')">
+                        <div>
+                            <div class="aspect-[16/10] bg-stone-800 overflow-hidden relative">
+                                <!-- ==================== REPLACE IMAGE HERE: STORY 1 ==================== -->
+                                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" 
+                                     alt="Corporate towers" 
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <!-- ===================================================================== -->
+                                <span class="absolute top-2.5 left-2.5 bg-cw-obsidian/85 text-white font-mono text-[10px] uppercase px-2 py-0.5 rounded">M&amp;A</span>
+                            </div>
+                            <div class="p-5">
+                                <!-- ==================== EDIT STORY 1 HEADLINE & TEXT ==================== -->
+                                <h3 class="font-serif font-bold text-lg text-cw-ink leading-snug group-hover:text-amber-700 transition">
+                                    Nordic Energy Utilities Unveil $14bn Cross-Border Grid Merger
+                                </h3>
+                                <p class="mt-2 text-xs text-cw-muted leading-relaxed line-clamp-2">
+                                    Combined hydro and offshore wind portfolio aims to lower wholesale industrial power contracts across northern Europe.
+                                </p>
+                                <!-- ====================================================================== -->
+                            </div>
+                        </div>
+                        <div class="px-5 py-2.5 bg-cw-paper border-t border-cw-border flex justify-between text-[11px] text-cw-muted">
+                            <span>Energy &amp; Utilities</span>
+                            <span>4 min read</span>
+                        </div>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="bg-white rounded-lg border border-cw-border overflow-hidden hover:shadow-md transition cursor-pointer flex flex-col justify-between group story-card" onclick="openArticle('story-2')">
+                        <div>
+                            <div class="aspect-[16/10] bg-stone-800 overflow-hidden relative">
+                                <!-- ==================== REPLACE IMAGE HERE: STORY 2 ==================== -->
+                                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" 
+                                     alt="Semiconductor circuit" 
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <!-- ===================================================================== -->
+                                <span class="absolute top-2.5 left-2.5 bg-cw-obsidian/85 text-white font-mono text-[10px] uppercase px-2 py-0.5 rounded">Tech</span>
+                            </div>
+                            <div class="p-5">
+                                <!-- ==================== EDIT STORY 2 HEADLINE & TEXT ==================== -->
+                                <h3 class="font-serif font-bold text-lg text-cw-ink leading-snug group-hover:text-amber-700 transition">
+                                    Semiconductor Equipment Orders Surge on Next-Generation Foundry Spending
+                                </h3>
+                                <p class="mt-2 text-xs text-cw-muted leading-relaxed line-clamp-2">
+                                    Lithography suppliers beat revenue forecasts as data center operators expand custom silicon capacity.
+                                </p>
+                                <!-- ====================================================================== -->
+                            </div>
+                        </div>
+                        <div class="px-5 py-2.5 bg-cw-paper border-t border-cw-border flex justify-between text-[11px] text-cw-muted">
+                            <span>Semiconductors</span>
+                            <span>3 min read</span>
+                        </div>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="bg-white rounded-lg border border-cw-border overflow-hidden hover:shadow-md transition cursor-pointer flex flex-col justify-between group story-card" onclick="openArticle('story-3')">
+                        <div>
+                            <div class="aspect-[16/10] bg-stone-800 overflow-hidden relative">
+                                <!-- ==================== REPLACE IMAGE HERE: STORY 3 ==================== -->
+                                <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=600&q=80" 
+                                     alt="Container shipping" 
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <!-- ===================================================================== -->
+                                <span class="absolute top-2.5 left-2.5 bg-cw-obsidian/85 text-white font-mono text-[10px] uppercase px-2 py-0.5 rounded">Trade</span>
+                            </div>
+                            <div class="p-5">
+                                <!-- ==================== EDIT STORY 3 HEADLINE & TEXT ==================== -->
+                                <h3 class="font-serif font-bold text-lg text-cw-ink leading-snug group-hover:text-amber-700 transition">
+                                    Global Freight Rates Stabilize as Automated Port Terminals Clear Backlogs
+                                </h3>
+                                <p class="mt-2 text-xs text-cw-muted leading-relaxed line-clamp-2">
+                                    Spot container benchmarks ease across trans-Pacific routes, offering relief to retail importers.
+                                </p>
+                                <!-- ====================================================================== -->
+                            </div>
+                        </div>
+                        <div class="px-5 py-2.5 bg-cw-paper border-t border-cw-border flex justify-between text-[11px] text-cw-muted">
+                            <span>Global Logistics</span>
+                            <span>4 min read</span>
+                        </div>
+                    </article>
+
+                    <!-- Card 4 -->
+                    <article class="bg-white rounded-lg border border-cw-border overflow-hidden hover:shadow-md transition cursor-pointer flex flex-col justify-between group story-card" onclick="openArticle('story-4')">
+                        <div>
+                            <div class="aspect-[16/10] bg-stone-800 overflow-hidden relative">
+                                <!-- ==================== REPLACE IMAGE HERE: STORY 4 ==================== -->
+                                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80" 
+                                     alt="Financial balance sheet" 
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <!-- ===================================================================== -->
+                                <span class="absolute top-2.5 left-2.5 bg-cw-obsidian/85 text-white font-mono text-[10px] uppercase px-2 py-0.5 rounded">Commodities</span>
+                            </div>
+                            <div class="p-5">
+                                <!-- ==================== EDIT STORY 4 HEADLINE & TEXT ==================== -->
+                                <h3 class="font-serif font-bold text-lg text-cw-ink leading-snug group-hover:text-amber-700 transition">
+                                    Copper Futures Climb as Grid Electrification Outpaces Mine Output
+                                </h3>
+                                <p class="mt-2 text-xs text-cw-muted leading-relaxed line-clamp-2">
+                                    Commodity strategists forecast tight physical inventories across London and Shanghai warehouses.
+                                </p>
+                                <!-- ====================================================================== -->
+                            </div>
+                        </div>
+                        <div class="px-5 py-2.5 bg-cw-paper border-t border-cw-border flex justify-between text-[11px] text-cw-muted">
+                            <span>Metals &amp; Mining</span>
+                            <span>3 min read</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- RIGHT SIDEBAR: SECTOR PERFORMANCE & MOST READ (4 cols) -->
+            <aside class="lg:col-span-4 space-y-6">
+
+                <!-- ANIMATED SECTOR PERFORMANCE BAR CHART -->
+                <div class="bg-white rounded-lg border border-cw-border p-5 shadow-sm">
+                    <div class="flex items-center justify-between border-b-2 border-cw-obsidian pb-2.5 mb-4">
+                        <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-cw-obsidian">Sector Performance</h3>
+                        <span class="font-mono text-[10px] text-cw-muted">Intraday %</span>
+                    </div>
+                    <div class="relative h-52 w-full">
+                        <canvas id="sectorBarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- MOST READ IN FINANCE -->
+                <div class="bg-white rounded-lg border border-cw-border p-5 shadow-sm">
+                    <div class="flex items-center justify-between border-b-2 border-cw-obsidian pb-2.5 mb-4">
+                        <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-cw-obsidian">Most Read</h3>
+                        <i class="fa-solid fa-arrow-trend-up text-cw-amber text-xs"></i>
+                    </div>
+                    <ol class="divide-y divide-cw-border space-y-3">
+                        <li class="pt-1 flex items-start space-x-3 group cursor-pointer" onclick="openArticle('lead')">
+                            <span class="font-mono text-lg font-bold text-cw-amber leading-none w-5 shrink-0">01</span>
+                            <h4 class="font-serif font-bold text-sm text-cw-ink group-hover:text-amber-700 transition leading-snug">
+                                Sovereign Bond Yields Steady as Central Banks Signal Rate Pause
+                            </h4>
+                        </li>
+                        <li class="pt-3 flex items-start space-x-3 group cursor-pointer" onclick="openArticle('story-1')">
+                            <span class="font-mono text-lg font-bold text-cw-amber leading-none w-5 shrink-0">02</span>
+                            <h4 class="font-serif font-bold text-sm text-cw-ink group-hover:text-amber-700 transition leading-snug">
+                                Nordic Energy Utilities Unveil $14bn Cross-Border Grid Merger
+                            </h4>
+                        </li>
+                        <li class="pt-3 flex items-start space-x-3 group cursor-pointer" onclick="openArticle('story-2')">
+                            <span class="font-mono text-lg font-bold text-cw-amber leading-none w-5 shrink-0">03</span>
+                            <h4 class="font-serif font-bold text-sm text-cw-ink group-hover:text-amber-700 transition leading-snug">
+                                Semiconductor Equipment Orders Surge on Foundry Spending
+                            </h4>
+                        </li>
+                        <li class="pt-3 flex items-start space-x-3 group cursor-pointer" onclick="openArticle('story-4')">
+                            <span class="font-mono text-lg font-bold text-cw-amber leading-none w-5 shrink-0">04</span>
+                            <h4 class="font-serif font-bold text-sm text-cw-ink group-hover:text-amber-700 transition leading-snug">
+                                Copper Futures Climb as Grid Electrification Outpaces Output
+                            </h4>
+                        </li>
+                    </ol>
+                </div>
+
+            </aside>
+        </section>
+
+    </main>
+
+    <!-- ARTICLE READER MODAL -->
+    <div id="articleModal" class="fixed inset-0 bg-cw-obsidian/80 backdrop-blur-sm z-50 hidden overflow-y-auto flex justify-center p-3 sm:p-6">
+        <div class="bg-white w-full max-w-3xl rounded-lg shadow-2xl overflow-hidden my-auto flex flex-col max-h-[90vh]">
+            <div class="bg-cw-slate text-white px-6 py-3.5 flex justify-between items-center border-b-2 border-cw-amber">
+                <span id="modalCategory" class="font-mono text-xs font-bold uppercase tracking-wider text-cw-amber">Markets</span>
+                <button onclick="closeModal()" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div id="modalBody" class="p-6 sm:p-8 overflow-y-auto space-y-5 flex-1"></div>
+            <div class="bg-cw-paper px-6 py-3 border-t border-cw-border flex justify-between items-center text-xs text-cw-muted">
+                <span>Capital Wire Global Markets</span>
+                <button onclick="closeModal()" class="bg-cw-obsidian text-white font-bold px-4 py-1.5 rounded hover:bg-cw-slate transition">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER (NO DATES) -->
+    <footer class="bg-cw-obsidian text-slate-400 mt-12 border-t-2 border-cw-amber">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/10 pb-6 mb-6 gap-4">
+                <div>
+                    <span class="font-serif text-2xl font-extrabold text-white tracking-tight">CAPITAL WIRE</span>
+                    <p class="text-xs text-slate-400 mt-1">Global Financial Intelligence • Real-Time Market Data</p>
+                </div>
+                <div class="flex flex-wrap gap-5 text-xs font-semibold text-slate-300">
+                    <a href="#" class="hover:text-cw-amber transition">Markets</a>
+                    <a href="#" class="hover:text-cw-amber transition">Data Feeds</a>
+                    <a href="#" class="hover:text-cw-amber transition">Editorial Standards</a>
+                    <a href="#" class="hover:text-cw-amber transition">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="text-[11px] text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
+                <span>Capital Wire Financial Media Group. All rights reserved.</span>
+                <span>Market data delayed where applicable.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIVE TICKERS, ANIMATED GRAPHS & MODAL LOGIC -->
+    <script>
+        // 1. Live Market Data State
+        const marketAssets = [
+            { symbol: 'GCX', name: 'Global Comp.', price: 5842.65, change: 0.71 },
+            { symbol: 'FTSE', name: 'FTSE 100', price: 8412.30, change: 0.44 },
+            { symbol: 'DAX', name: 'DAX 40', price: 19685.10, change: 0.89 },
+            { symbol: 'NKY', name: 'Nikkei 225', price: 39420.50, change: -0.22 },
+            { symbol: 'BRENT', name: 'Brent Crude', price: 76.45, change: -0.65 },
+            { symbol: 'GOLD', name: 'Gold Spot', price: 2684.80, change: 0.52 },
+            { symbol: 'EUR/USD', name: 'Euro / USD', price: 1.0842, change: 0.14 },
+            { symbol: 'US10Y', name: 'US 10Y Yield', price: 4.18, change: -0.04 }
+        ];
+
+        function formatPrice(symbol, val) {
+            if (symbol === 'EUR/USD') return val.toFixed(4);
+            if (symbol === 'US10Y') return val.toFixed(2) + '%';
+            return val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function renderScrollingTicker() {
+            const container = document.getElementById('scrollingTicker');
+            const itemsHtml = marketAssets.map(a => {
+                const isUp = a.change >= 0;
+                const color = isUp ? 'text-cw-green' : 'text-cw-red';
+                const arrow = isUp ? '▲' : '▼';
+                return `
+                    <span class="inline-flex items-center space-x-2">
+                        <span class="font-bold text-white">${a.symbol}</span>
+                        <span class="text-slate-300">${formatPrice(a.symbol, a.price)}</span>
+                        <span class="${color} font-semibold">${arrow} ${Math.abs(a.change).toFixed(2)}%</span>
+                    </span>
+                `;
+            }).join('');
+            // Duplicate for seamless infinite marquee
+            container.innerHTML = itemsHtml + itemsHtml;
+        }
+
+        function renderWatchlist(changedIdx = -1, direction = 0) {
+            const container = document.getElementById('watchlistContainer');
+            container.innerHTML = marketAssets.slice(0, 6).map((a, idx) => {
+                const isUp = a.change >= 0;
+                const color = isUp ? 'text-cw-green' : 'text-cw-red';
+                const sign = isUp ? '+' : '';
+                const flashClass = idx === changedIdx ? (direction > 0 ? 'tick-up' : 'tick-down') : '';
+                return `
+                    <div class="py-2.5 flex items-center justify-between px-1 rounded ${flashClass}">
+                        <div>
+                            <span class="font-bold text-cw-ink block">${a.symbol}</span>
+                            <span class="text-[10px] text-cw-muted font-sans">${a.name}</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-bold text-cw-ink block">${formatPrice(a.symbol, a.price)}</span>
+                            <span class="${color} text-[11px] font-semibold">${sign}${a.change.toFixed(2)}%</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 2. Animated Live Line Chart (Chart.js)
+        const ctxLine = document.getElementById('liveMarketChart').getContext('2d');
+        const gradient = ctxLine.createLinearGradient(0, 0, 0, 220);
+        gradient.addColorStop(0, 'rgba(16, 185, 129, 0.35)');
+        gradient.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+
+        const initialPoints = [5798, 5804, 5801, 5810, 5816, 5812, 5821, 5825, 5819, 5828, 5834, 5831, 5838, 5842.65];
+        const initialLabels = initialPoints.map((_, i) => `T-${initialPoints.length - i}`);
+
+        const liveChart = new Chart(ctxLine, {
+            type: 'line',
+            data: {
+                labels: initialLabels,
+                datasets: [{
+                    label: 'GCX',
+                    data: [...initialPoints],
+                    borderColor: '#10b981',
+                    backgroundColor: gradient,
+                    borderWidth: 2.5,
+                    fill: true,
+                    tension: 0.35,
+                    pointRadius: 0,
+                    pointHoverRadius: 5,
+                    pointHoverBackgroundColor: '#f59e0b'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 750, easing: 'easeOutQuart' },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#141923',
+                        titleFont: { family: 'IBM Plex Mono' },
+                        bodyFont: { family: 'IBM Plex Mono' },
+                        borderColor: '#334155',
+                        borderWidth: 1
+                    }
+                },
+                scales: {
+                    x: { display: false },
+                    y: {
+                        position: 'right',
+                        grid: { color: 'rgba(255,255,255,0.06)' },
+                        ticks: { color: '#94a3b8', font: { family: 'IBM Plex Mono', size: 10 } }
+                    }
+                }
+            }
+        });
+
+        function switchChartRange(range, btn) {
+            document.querySelectorAll('.range-btn').forEach(b => {
+                b.className = 'range-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded';
+            });
+            btn.className = 'range-btn bg-cw-amber text-cw-obsidian font-bold px-2.5 py-1 rounded';
+
+            const base = range === '1D' ? 5800 : range === '1W' ? 5720 : range === '1M' ? 5610 : 5150;
+            const newData = Array.from({ length: 14 }, (_, i) => +(base + (i * (5842 - base) / 13) + (Math.random() - 0.45) * 28).toFixed(2));
+            newData[newData.length - 1] = marketAssets[0].price;
+            liveChart.data.datasets[0].data = newData;
+            liveChart.update();
+        }
+
+        // 3. Animated Sector Bar Chart
+        const ctxBar = document.getElementById('sectorBarChart').getContext('2d');
+        const sectorData = [1.45, 0.92, 0.64, 0.28, -0.35, -0.78];
+        const sectorChart = new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: ['Tech', 'Energy', 'Industrials', 'Finance', 'Health', 'Real Estate'],
+                datasets: [{
+                    data: sectorData,
+                    backgroundColor: sectorData.map(v => v >= 0 ? '#10b981' : '#ef4444'),
+                    borderRadius: 3
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 1000 },
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: {
+                        grid: { color: '#f1f5f9' },
+                        ticks: { color: '#64748b', font: { family: 'IBM Plex Mono', size: 10 }, callback: v => v + '%' }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { color: '#111827', font: { family: 'IBM Plex Sans', size: 11, weight: '600' } }
+                    }
+                }
+            }
+        });
+
+        // 4. Live Simulated Market Ticks (every 2.5 seconds)
+        renderScrollingTicker();
+        renderWatchlist();
+
+        setInterval(() => {
+            // Update GCX main index & chart
+            const delta = (Math.random() - 0.48) * 6.5;
+            marketAssets[0].price = +(marketAssets[0].price + delta).toFixed(2);
+            marketAssets[0].change = +(marketAssets[0].change + (delta / 58)).toFixed(2);
+
+            const ds = liveChart.data.datasets[0].data;
+            ds.shift();
+            ds.push(marketAssets[0].price);
+            liveChart.update();
+
+            document.getElementById('mainIndexPrice').innerText = formatPrice('GCX', marketAssets[0].price);
+            const chEl = document.getElementById('mainIndexChange');
+            const isUp = marketAssets[0].change >= 0;
+            chEl.className = `font-mono text-sm font-semibold ${isUp ? 'text-cw-green' : 'text-cw-red'}`;
+            chEl.innerText = `${isUp ? '+' : ''}${(marketAssets[0].price - 5801.45).toFixed(2)} (${isUp ? '+' : ''}${marketAssets[0].change.toFixed(2)}%)`;
+
+            // Randomly tick one other watchlist asset
+            const idx = Math.floor(Math.random() * 5) + 1;
+            const asset = marketAssets[idx];
+            const pctMove = (Math.random() - 0.49) * 0.18;
+            asset.price = +(asset.price * (1 + pctMove / 100)).toFixed(asset.symbol === 'EUR/USD' ? 4 : 2);
+            asset.change = +(asset.change + pctMove).toFixed(2);
+
+            renderWatchlist(idx, pctMove);
+        }, 2500);
+
+        // 5. Article Modal Reader
+        const articlesDB = {
+            'lead': {
+                category: 'CENTRAL BANKS',
+                title: 'Sovereign Bond Yields Steady as Major Central Banks Signal Synchronized Rate Pause',
+                author: 'By Arthur Pendelton',
+                image: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1000&q=80',
+                lead: 'LONDON — Government bond markets stabilized across Europe and Asia as policymakers signaled a coordinated pause in benchmark interest rate adjustments.',
+                body: '<p>Institutional asset managers increased allocations toward industrial equities and investment-grade corporate credit, citing clearer inflation trajectories and resilient manufacturing output.</p>'
+            },
+            'story-1': {
+                category: 'M&A • ENERGY',
+                title: 'Nordic Energy Utilities Unveil $14bn Cross-Border Grid Merger',
+                author: 'By Ingrid Solberg',
+                image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80',
+                lead: 'STOCKHOLM — Two major northern European power producers have agreed to merge their hydroelectric and offshore wind transmission assets in a $14 billion transaction.',
+                body: '<p>Executives stated that pooling regional balancing capacity will lower wholesale electricity costs for heavy industry and data center operators.</p>'
+            },
+            'story-2': {
+                category: 'TECHNOLOGY',
+                title: 'Semiconductor Equipment Orders Surge on Next-Generation Foundry Spending',
+                author: 'By Kenji Watanabe',
+                image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80',
+                lead: 'TOKYO — Leading lithography and wafer-inspection manufacturers reported stronger-than-expected quarterly bookings as global foundries accelerate capacity expansion.',
+                body: '<p>Analysts noted that enterprise demand for energy-efficient data center accelerators continues to drive multi-year capital expenditure cycles.</p>'
+            },
+            'story-3': {
+                category: 'GLOBAL TRADE',
+                title: 'Global Freight Rates Stabilize as Automated Port Terminals Clear Backlogs',
+                author: 'By Marcus Sterling',
+                image: 'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1000&q=80',
+                lead: 'ROTTERDAM — Benchmark container shipping indices eased for a fourth consecutive week as newly upgraded automated terminals accelerated vessel turnaround times.',
+                body: '<p>Retailers and industrial suppliers welcomed the moderation in freight surcharges ahead of seasonal inventory restocking.</p>'
+            },
+            'story-4': {
+                category: 'COMMODITIES',
+                title: 'Copper Futures Climb as Grid Electrification Outpaces Mine Output',
+                author: 'By Elena Rostova',
+                image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=80',
+                lead: 'LONDON — Three-month copper contracts rose on the London Metal Exchange amid tightening warehouse inventories and rising demand from grid expansion projects.',
+                body: '<p>Commodity desks expect physical supply constraints to persist as high-voltage transmission upgrades accelerate across Europe, Asia, and North America.</p>'
+            }
+        };
+
+        function openArticle(id) {
+            const a = articlesDB[id] || articlesDB['lead'];
+            document.getElementById('modalCategory').innerText = a.category;
+            document.getElementById('modalBody').innerHTML = `
+                <h1 class="font-serif text-2xl sm:text-3xl font-bold text-cw-ink leading-tight">${a.title}</h1>
+                <div class="text-xs font-semibold text-cw-muted border-b border-cw-border pb-3">${a.author}</div>
+                <div class="aspect-[16/9] rounded overflow-hidden bg-stone-900">
+                    <img src="${a.image}" alt="${a.title}" class="w-full h-full object-cover">
+                </div>
+                <p class="font-serif font-semibold text-lg text-cw-ink leading-relaxed">${a.lead}</p>
+                <div class="text-sm sm:text-base text-cw-muted leading-relaxed space-y-4">${a.body}</div>
+            `;
+            document.getElementById('articleModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            document.getElementById('articleModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+        function handleSearch() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('.story-card').forEach(c => {
+                c.style.display = c.innerText.toLowerCase().includes(q) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
