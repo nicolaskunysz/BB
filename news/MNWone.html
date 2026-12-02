@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MWN - Meridian World News | Breaking News, World Analysis & Multimedia</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mwn: {
+                            red: '#bb1919',
+                            darkred: '#901010',
+                            brightred: '#d92525',
+                            dark: '#121212',
+                            graybg: '#f6f6f6',
+                            border: '#e2e2e2',
+                            text: '#222222',
+                            muted: '#5a5a5a'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['IBM Plex Sans', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                        serif: ['IBM Plex Serif', 'Georgia', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f6f6f6; color: #222222; font-family: 'IBM Plex Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+        @keyframes ticker { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-50%, 0, 0); } }
+        .animate-ticker { display: inline-flex; white-space: nowrap; animation: ticker 45s linear infinite; }
+        .animate-ticker:hover { animation-play-state: paused; }
+        @keyframes pulse-ring { 0% { transform: scale(0.95); opacity: 0.8; } 50% { transform: scale(1.2); opacity: 0.4; } 100% { transform: scale(0.95); opacity: 0.8; } }
+        .pulse-live { animation: pulse-ring 1.8s infinite ease-in-out; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #bbb; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #888; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- MAIN MWN RED HEADER -->
+    <header class="bg-mwn-red text-white sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 border-b border-mwn-darkred/40">
+                <div class="flex items-center space-x-4">
+                    <a href="#" onclick="filterCategory('All')" class="flex items-center space-x-3 group">
+                        <div class="flex space-x-1">
+                            <span class="bg-white text-mwn-red font-black text-2xl px-2.5 py-1 rounded-sm shadow-sm tracking-tighter select-none">M</span>
+                            <span class="bg-white text-mwn-red font-black text-2xl px-2.5 py-1 rounded-sm shadow-sm tracking-tighter select-none">W</span>
+                            <span class="bg-white text-mwn-red font-black text-2xl px-2.5 py-1 rounded-sm shadow-sm tracking-tighter select-none">N</span>
+                        </div>
+                        <div class="hidden sm:block border-l border-white/30 pl-3">
+                            <span class="block text-xs font-bold tracking-widest leading-none text-red-100">MERIDIAN</span>
+                            <span class="block text-sm font-extrabold tracking-tight leading-tight">WORLD NEWS</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="flex items-center space-x-4 text-sm">
+                    <div class="hidden md:flex items-center space-x-1 text-xs bg-mwn-darkred/60 hover:bg-mwn-darkred px-3 py-1.5 rounded transition cursor-pointer border border-white/10">
+                        <i class="fa-solid fa-globe text-red-200"></i>
+                        <span class="font-medium text-white">Edition:</span>
+                        <select id="editionSelect" class="bg-transparent text-white font-semibold outline-none cursor-pointer">
+                            <option value="global" class="text-black">International (Global)</option>
+                            <option value="uk" class="text-black">Europe & UK</option>
+                            <option value="us" class="text-black">Americas</option>
+                            <option value="asia" class="text-black">Asia-Pacific</option>
+                            <option value="me" class="text-black">Middle East</option>
+                        </select>
+                    </div>
+                    <div class="relative">
+                        <input type="text" id="searchInput" onkeyup="handleSearch()" placeholder="Search news..." 
+                            class="bg-mwn-darkred/80 text-white placeholder-red-200/70 text-xs rounded-full py-1.5 pl-8 pr-4 w-32 sm:w-48 focus:outline-none focus:ring-2 focus:ring-white focus:bg-mwn-darkred transition-all">
+                        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2 text-xs text-red-200"></i>
+                    </div>
+                    <button class="bg-white/10 hover:bg-white/20 p-2 rounded text-white transition md:hidden" title="Menu">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="flex items-center space-x-1 overflow-x-auto py-1 scrollbar-none text-sm font-semibold tracking-wide">
+                <button onclick="filterCategory('All')" class="nav-tab active-tab text-white bg-mwn-darkred/90 px-3.5 py-2 rounded-t transition whitespace-nowrap font-bold">Home</button>
+                <button onclick="filterCategory('World')" class="nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap">World</button>
+                <button onclick="filterCategory('Business')" class="nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap">Business</button>
+                <button onclick="filterCategory('Tech')" class="nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap">Tech</button>
+                <button onclick="filterCategory('Science')" class="nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap">Science</button>
+                <button onclick="filterCategory('Climate')" class="nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap">Climate</button>
+                <button onclick="filterCategory('Culture')" class="nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap">Culture</button>
+                <button onclick="filterCategory('Sport')" class="nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap">Sport</button>
+                <button onclick="filterCategory('Opinion')" class="nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap">Opinion</button>
+                <button onclick="filterCategory('Video')" class="nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap flex items-center gap-1.5"><i class="fa-solid fa-circle-play text-red-300"></i>Watch</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- BREAKING NEWS TICKER -->
+    <div class="bg-black text-white border-b border-stone-800 overflow-hidden flex items-stretch h-10 shadow-inner">
+        <div class="bg-mwn-red px-4 flex items-center shrink-0 z-10 font-bold text-xs uppercase tracking-wider text-white shadow-md">
+            <span class="w-2.5 h-2.5 bg-white rounded-full mr-2 pulse-live inline-block"></span>
+            Breaking
+        </div>
+        <div class="flex-1 overflow-hidden relative flex items-center">
+            <div class="animate-ticker space-x-12 text-xs font-medium text-stone-200">
+                <span class="inline-flex items-center cursor-pointer hover:text-red-400 transition" onclick="openArticle('hero')"><strong class="text-mwn-red mr-1.5">[SINGAPORE]:</strong> Pacific Maritime Alliance approves automated zero-emission port corridor.</span>
+                <span class="inline-flex items-center cursor-pointer hover:text-red-400 transition" onclick="openArticle('tech-1')"><strong class="text-mwn-red mr-1.5">[AVIATION]:</strong> Hydrogen-electric regional airliner completes maiden 1,200km commercial route.</span>
+                <span class="inline-flex items-center cursor-pointer hover:text-red-400 transition" onclick="openArticle('biz-1')"><strong class="text-mwn-red mr-1.5">[TRADE]:</strong> European and Asian semiconductor consortia sign supply chain resilience pact.</span>
+                <span class="inline-flex items-center cursor-pointer hover:text-red-400 transition" onclick="openArticle('climate-1')"><strong class="text-mwn-red mr-1.5">[CLIMATE]:</strong> Coral restoration project off Queensland reports 60% juvenile reef survival.</span>
+            </div>
+        </div>
+        <div class="bg-stone-900 px-3 hidden md:flex items-center text-[11px] text-stone-400 border-l border-stone-800 shrink-0">
+            <i class="fa-solid fa-rss text-mwn-red mr-2"></i> BULLETIN LIVE
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8" id="mainContent">
+
+        <div id="filterBanner" class="hidden bg-stone-200 border-l-4 border-mwn-red p-3 rounded flex justify-between items-center text-sm">
+            <div>Showing results for section: <strong id="filterCategoryName" class="text-mwn-red uppercase">World</strong></div>
+            <button onclick="filterCategory('All')" class="text-xs bg-white hover:bg-stone-100 text-stone-700 px-3 py-1 rounded border border-stone-300 transition">Clear Filter</button>
+        </div>
+
+        <!-- HERO & TOP NEWS GRID -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- LEFT & CENTER COLUMNS (8 cols) -->
+            <div class="lg:col-span-8 space-y-8">
+                
+                <!-- HERO FEATURED STORY CARD -->
+                <article class="bg-white rounded-lg overflow-hidden border border-mwn-border shadow-sm hover:shadow-md transition cursor-pointer group story-card" onclick="openArticle('hero')" data-category="World">
+                    <div class="relative overflow-hidden aspect-[16/9] bg-stone-900">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent z-10"></div>
+                        
+                        <!-- ==================== REPLACE IMAGE HERE: MAIN HERO STORY ==================== -->
+                        <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80" 
+                             alt="Automated Container Port in Singapore" 
+                             class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
+                        <!-- ============================================================================= -->
+
+                        <div class="absolute top-4 left-4 z-20 flex items-center space-x-2">
+                            <span class="bg-mwn-red text-white text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-xs shadow">GLOBAL TRADE</span>
+                            <span class="bg-black/60 backdrop-blur-sm text-white text-xs px-2 py-1 rounded flex items-center gap-1">
+                                <i class="fa-regular fa-clock text-stone-300"></i> 5 min read
+                            </span>
+                        </div>
+
+                        <div class="absolute bottom-0 left-0 right-0 p-6 z-20 text-white">
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold font-sans tracking-tight leading-tight group-hover:text-red-200 transition">
+                                Pacific Maritime Alliance Launches World's First Zero-Emission Automated Shipping Corridor
+                            </h2>
+                            <p class="mt-2 text-stone-300 text-sm sm:text-base line-clamp-2 story-excerpt font-serif">
+                                Major container hubs from Singapore to Busan and Los Angeles agree to standardize green methanol refueling and autonomous crane logistics.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-3 bg-stone-50 border-t border-stone-100 flex items-center justify-between text-xs text-mwn-muted">
+                        <div class="flex items-center space-x-3">
+                            <span class="font-semibold text-stone-800">By Mei-Ling Tan in Singapore</span>
+                            <span>•</span>
+                            <span>Asia-Pacific Desk</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-stone-500">
+                            <span class="hover:text-mwn-red"><i class="fa-regular fa-comment mr-1"></i>218</span>
+                            <span class="hover:text-mwn-red"><i class="fa-solid fa-share-nodes"></i></span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- SECONDARY NEWS GRID -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6" id="secondaryGrid">
+
+                    <!-- CARD 1: Business -->
+                    <article class="bg-white rounded-lg border border-mwn-border overflow-hidden hover:shadow-md transition cursor-pointer flex flex-col justify-between group story-card" onclick="openArticle('biz-1')" data-category="Business">
+                        <div>
+                            <div class="relative aspect-[16/10] bg-stone-800 overflow-hidden">
+                                <!-- ==================== REPLACE IMAGE HERE: BUSINESS ARTICLE ==================== -->
+                                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" 
+                                     alt="Semiconductor Manufacturing Facility" 
+                                     class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                                <!-- ============================================================================== -->
+                                <span class="absolute top-3 left-3 bg-stone-900/90 text-emerald-400 text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded border border-emerald-500/30">BUSINESS</span>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-lg leading-snug group-hover:text-mwn-red transition text-stone-900">
+                                    European and Asian Chipmakers Sign Joint Wafer Supply Resilience Pact
+                                </h3>
+                                <p class="mt-2 text-xs text-mwn-muted line-clamp-2 story-excerpt font-serif">
+                                    Cross-continental alliance establishes shared emergency stockpiles and dual-sourcing guarantees for automotive and medical electronics.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-4 py-2.5 bg-stone-50 border-t border-stone-100 flex items-center justify-between text-[11px] text-mwn-muted">
+                            <span>Global Industry</span>
+                            <span>4 min read</span>
+                        </div>
+                    </article>
+
+                    <!-- CARD 2: Technology -->
+                    <article class="bg-white rounded-lg border border-mwn-border overflow-hidden hover:shadow-md transition cursor-pointer flex flex-col justify-between group story-card" onclick="openArticle('tech-1')" data-category="Tech">
+                        <div>
+                            <div class="relative aspect-[16/10] bg-stone-800 overflow-hidden">
+                                <!-- ==================== REPLACE IMAGE HERE: TECH ARTICLE ==================== -->
+                                <img src="https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=600&q=80" 
+                                     alt="Regional Aircraft on Runway" 
+                                     class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                                <!-- =========================================================================== -->
+                                <span class="absolute top-3 left-3 bg-stone-900/90 text-purple-400 text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded border border-purple-500/30">TECHNOLOGY</span>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-lg leading-snug group-hover:text-mwn-red transition text-stone-900">
+                                    Hydrogen-Electric Regional Airliner Completes Maiden 1,200km Passenger Flight
+                                </h3>
+                                <p class="mt-2 text-xs text-mwn-muted line-clamp-2 story-excerpt font-serif">
+                                    The 48-seat turboprop flew between Oslo and Edinburgh emitting only water vapor, marking a milestone for short-haul aviation.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-4 py-2.5 bg-stone-50 border-t border-stone-100 flex items-center justify-between text-[11px] text-mwn-muted">
+                            <span>Clean Aviation</span>
+                            <span>5 min read</span>
+                        </div>
+                    </article>
+
+                    <!-- CARD 3: Climate -->
+                    <article class="bg-white rounded-lg border border-mwn-border overflow-hidden hover:shadow-md transition cursor-pointer flex flex-col justify-between group story-card" onclick="openArticle('climate-1')" data-category="Climate">
+                        <div>
+                            <div class="relative aspect-[16/10] bg-stone-800 overflow-hidden">
+                                <!-- ==================== REPLACE IMAGE HERE: CLIMATE ARTICLE ==================== -->
+                                <img src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=600&q=80" 
+                                     alt="Coral Reef Ecosystem" 
+                                     class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                                <!-- ============================================================================== -->
+                                <span class="absolute top-3 left-3 bg-stone-900/90 text-emerald-300 text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded border border-emerald-500/30">CLIMATE</span>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-lg leading-snug group-hover:text-mwn-red transition text-stone-900">
+                                    Heat-Tolerant Coral Nurseries Report Record Reef Recovery Off Queensland
+                                </h3>
+                                <p class="mt-2 text-xs text-mwn-muted line-clamp-2 story-excerpt font-serif">
+                                    Marine biologists using acoustic reef-seeding robots document dense new colonies thriving across previously bleached shoals.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-4 py-2.5 bg-stone-50 border-t border-stone-100 flex items-center justify-between text-[11px] text-mwn-muted">
+                            <span>Marine Ecology</span>
+                            <span>4 min read</span>
+                        </div>
+                    </article>
+
+                    <!-- CARD 4: Science -->
+                    <article class="bg-white rounded-lg border border-mwn-border overflow-hidden hover:shadow-md transition cursor-pointer flex flex-col justify-between group story-card" onclick="openArticle('science-1')" data-category="Science">
+                        <div>
+                            <div class="relative aspect-[16/10] bg-stone-800 overflow-hidden">
+                                <!-- ==================== REPLACE IMAGE HERE: SCIENCE ARTICLE ==================== -->
+                                <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=600&q=80" 
+                                     alt="Biotech Laboratory" 
+                                     class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                                <!-- ============================================================================ -->
+                                <span class="absolute top-3 left-3 bg-stone-900/90 text-sky-400 text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded border border-sky-500/30">SCIENCE</span>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-lg leading-snug group-hover:text-mwn-red transition text-stone-900">
+                                    Enzyme-Based Recycling Plant Breaks Down Mixed Plastics in Under Six Hours
+                                </h3>
+                                <p class="mt-2 text-xs text-mwn-muted line-clamp-2 story-excerpt font-serif">
+                                    Commercial-scale bioreactor in Lyon converts multi-layer packaging into food-grade resin without thermal degradation.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-4 py-2.5 bg-stone-50 border-t border-stone-100 flex items-center justify-between text-[11px] text-mwn-muted">
+                            <span>Materials Science</span>
+                            <span>3 min read</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- RIGHT SIDEBAR (4 cols) -->
+            <aside class="lg:col-span-4 space-y-8">
+
+                <!-- LIVE DEVELOPING STORY BOX -->
+                <div class="bg-stone-900 text-white rounded-lg p-5 border-t-4 border-mwn-red shadow-md">
+                    <div class="flex items-center justify-between border-b border-stone-800 pb-3 mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 bg-mwn-red rounded-full pulse-live"></span>
+                            <h3 class="font-bold text-sm tracking-wide text-white uppercase">LIVE COVERAGE</h3>
+                        </div>
+                        <span class="text-[10px] bg-stone-800 text-stone-400 px-2 py-0.5 rounded font-mono">UPDATED</span>
+                    </div>
+
+                    <h4 class="font-bold text-base text-red-100 leading-snug hover:text-white cursor-pointer transition" onclick="openArticle('hero')">
+                        Singapore Maritime Summit: Green Corridor Commitments
+                    </h4>
+
+                    <div class="mt-4 space-y-3 relative before:absolute before:inset-0 before:left-2 before:w-0.5 before:bg-stone-800">
+                        <div class="relative pl-6 text-xs">
+                            <span class="absolute left-0 top-1.5 w-2 h-2 rounded-full bg-mwn-red"></span>
+                            <p class="text-stone-200 mt-0.5 font-medium">Port authorities from 11 nations sign joint methanol bunkering safety charter.</p>
+                        </div>
+                        <div class="relative pl-6 text-xs">
+                            <span class="absolute left-0 top-1.5 w-2 h-2 rounded-full bg-stone-600"></span>
+                            <p class="text-stone-300 mt-0.5">Shipping lines pledge 40% reduction in berth turnaround wait times via AI scheduling.</p>
+                        </div>
+                        <div class="relative pl-6 text-xs">
+                            <span class="absolute left-0 top-1.5 w-2 h-2 rounded-full bg-stone-600"></span>
+                            <p class="text-stone-400 mt-0.5">Maritime insurers announce lower premiums for vessels fitted with shore-power links.</p>
+                        </div>
+                    </div>
+
+                    <button onclick="openArticle('hero')" class="mt-5 w-full bg-mwn-red hover:bg-mwn-brightred text-white text-xs font-bold py-2 rounded transition flex items-center justify-center gap-2">
+                        <span>Follow Live Stream & Text Updates</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+
+                <!-- MOST READ RANKED LIST -->
+                <div class="bg-white rounded-lg p-5 border border-mwn-border shadow-sm">
+                    <div class="flex items-center justify-between border-b border-stone-200 pb-3 mb-4">
+                        <h3 class="font-bold text-base text-stone-900 tracking-tight flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-mwn-red"></i>
+                            Most Read Stories
+                        </h3>
+                        <span class="text-xs text-stone-400">Trending</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3 group cursor-pointer" onclick="openArticle('hero')">
+                            <span class="text-3xl font-black text-stone-300 group-hover:text-mwn-red transition font-sans leading-none w-6">1</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-800 group-hover:text-mwn-red transition leading-snug">Pacific Maritime Alliance Launches Zero-Emission Shipping Corridor</h4>
+                                <span class="text-[11px] text-stone-500 mt-1 block">World • 134k views</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 group cursor-pointer" onclick="openArticle('tech-1')">
+                            <span class="text-3xl font-black text-stone-300 group-hover:text-mwn-red transition font-sans leading-none w-6">2</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-800 group-hover:text-mwn-red transition leading-snug">Hydrogen-Electric Airliner Completes Maiden Commercial Crossing</h4>
+                                <span class="text-[11px] text-stone-500 mt-1 block">Tech • 91k views</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 group cursor-pointer" onclick="openArticle('climate-1')">
+                            <span class="text-3xl font-black text-stone-300 group-hover:text-mwn-red transition font-sans leading-none w-6">3</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-800 group-hover:text-mwn-red transition leading-snug">Heat-Tolerant Coral Nurseries Show Record Survival Off Queensland</h4>
+                                <span class="text-[11px] text-stone-500 mt-1 block">Climate • 78k views</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 group cursor-pointer" onclick="openArticle('science-1')">
+                            <span class="text-3xl font-black text-stone-300 group-hover:text-mwn-red transition font-sans leading-none w-6">4</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-800 group-hover:text-mwn-red transition leading-snug">Enzyme Recycling Plant Breaks Down Mixed Plastics in Six Hours</h4>
+                                <span class="text-[11px] text-stone-500 mt-1 block">Science • 62k views</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 group cursor-pointer" onclick="openArticle('biz-1')">
+                            <span class="text-3xl font-black text-stone-300 group-hover:text-mwn-red transition font-sans leading-none w-6">5</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-800 group-hover:text-mwn-red transition leading-snug">European and Asian Chipmakers Sign Supply Resilience Pact</h4>
+                                <span class="text-[11px] text-stone-500 mt-1 block">Business • 51k views</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MWN VIDEO & WATCH SECTION -->
+                <div class="bg-stone-900 text-white rounded-lg p-5 border border-stone-800">
+                    <div class="flex items-center justify-between border-b border-stone-800 pb-3 mb-4">
+                        <h3 class="font-bold text-sm uppercase tracking-wider text-white flex items-center gap-2">
+                            <i class="fa-solid fa-play text-mwn-red"></i>
+                            MWN Video Reports
+                        </h3>
+                        <span class="text-xs text-mwn-red font-semibold cursor-pointer hover:underline" onclick="filterCategory('Video')">View All</span>
+                    </div>
+
+                    <div class="relative aspect-video bg-black rounded overflow-hidden group cursor-pointer border border-stone-700" onclick="openArticle('tech-1')">
+                        <!-- ==================== REPLACE IMAGE HERE: VIDEO SPOTLIGHT THUMBNAIL ==================== -->
+                        <img src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=600&q=80" 
+                             alt="Aviation Hangar Test" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90">
+                        <!-- ======================================================================================= -->
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition flex items-center justify-center">
+                            <div class="w-12 h-12 bg-mwn-red text-white rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play text-lg ml-1"></i>
+                            </div>
+                        </div>
+                        <span class="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-mono px-1.5 py-0.5 rounded">06:18</span>
+                    </div>
+                    <h4 class="font-bold text-sm text-stone-100 mt-3 hover:text-red-300 cursor-pointer transition" onclick="openArticle('tech-1')">
+                        Inside the Cockpit: Flying Europe's First Hydrogen-Electric Commercial Route
+                    </h4>
+                    <p class="text-xs text-stone-400 mt-1 font-serif">MWN Aviation Correspondent Liam O'Connor boards the inaugural North Sea crossing.</p>
+                </div>
+
+            </aside>
+        </section>
+
+        <!-- HORIZONTAL SECTION: BUSINESS & MARKETS HUB -->
+        <section class="bg-white rounded-lg p-6 border border-mwn-border shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+                <div class="flex items-center space-x-3">
+                    <span class="bg-mwn-red w-3 h-6 rounded-xs inline-block"></span>
+                    <h2 class="text-xl font-bold text-stone-900 tracking-tight">Business & Global Markets</h2>
+                </div>
+                <button onclick="filterCategory('Business')" class="text-xs font-semibold text-mwn-red hover:underline">Explore Business Hub &rarr;</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-4 bg-stone-50 rounded border border-stone-200/60 hover:border-mwn-red/40 transition cursor-pointer" onclick="openArticle('biz-1')">
+                    <span class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Semiconductors</span>
+                    <h3 class="font-bold text-base text-stone-900 mt-1 hover:text-mwn-red">Dual-Sourcing Standards</h3>
+                    <p class="text-xs text-stone-600 mt-2 font-serif line-clamp-2">Foundries in Dresden and Osaka align lithography specifications to prevent future automotive supply shocks.</p>
+                </div>
+
+                <div class="p-4 bg-stone-50 rounded border border-stone-200/60 hover:border-mwn-red/40 transition cursor-pointer" onclick="openArticle('hero')">
+                    <span class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Maritime Trade</span>
+                    <h3 class="font-bold text-base text-stone-900 mt-1 hover:text-mwn-red">Green Methanol Futures</h3>
+                    <p class="text-xs text-stone-600 mt-2 font-serif line-clamp-2">Long-term fuel contracts surge as container fleets retrofit engines for low-carbon trans-Pacific routes.</p>
+                </div>
+
+                <div class="p-4 bg-stone-50 rounded border border-stone-200/60 hover:border-mwn-red/40 transition cursor-pointer" onclick="openArticle('science-1')">
+                    <span class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Circular Economy</span>
+                    <h3 class="font-bold text-base text-stone-900 mt-1 hover:text-mwn-red">Packaging Compliance</h3>
+                    <p class="text-xs text-stone-600 mt-2 font-serif line-clamp-2">Consumer goods manufacturers sign multi-year offtake agreements with enzymatic recycling facilities.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HORIZONTAL SECTION: OPINION & ANALYSIS -->
+        <section class="bg-stone-900 text-white rounded-lg p-6 shadow-md space-y-4">
+            <div class="flex items-center justify-between border-b border-stone-800 pb-3">
+                <div class="flex items-center space-x-3">
+                    <span class="bg-red-500 w-3 h-6 rounded-xs inline-block"></span>
+                    <h2 class="text-xl font-bold tracking-tight">Opinion & Global Perspectives</h2>
+                </div>
+                <button onclick="filterCategory('Opinion')" class="text-xs font-semibold text-red-400 hover:underline">Read All Opinion Pieces &rarr;</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-stone-800/60 p-5 rounded border border-stone-700/60 hover:border-stone-500 transition cursor-pointer flex flex-col justify-between" onclick="openArticle('opinion-1')" data-category="Opinion">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-3">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=100&q=80" alt="Claire Beaumont" class="w-10 h-10 rounded-full object-cover border border-stone-500">
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-100">Claire Beaumont</h4>
+                                <span class="text-[11px] text-stone-400">Maritime Economics Fellow</span>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-base text-red-200 font-serif leading-snug">
+                            "Decarbonizing global shipping starts at the port, not just in the shipyard."
+                        </h3>
+                    </div>
+                    <span class="text-[11px] text-stone-400 mt-4 block">5 min read</span>
+                </div>
+
+                <div class="bg-stone-800/60 p-5 rounded border border-stone-700/60 hover:border-stone-500 transition cursor-pointer flex flex-col justify-between" onclick="openArticle('opinion-1')" data-category="Opinion">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-3">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Henrik Solberg" class="w-10 h-10 rounded-full object-cover border border-stone-500">
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-100">Henrik Solberg</h4>
+                                <span class="text-[11px] text-stone-400">Aviation Policy Analyst</span>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-base text-red-200 font-serif leading-snug">
+                            "Regional hydrogen flights could reconnect rural islands without the carbon penalty."
+                        </h3>
+                    </div>
+                    <span class="text-[11px] text-stone-400 mt-4 block">6 min read</span>
+                </div>
+
+                <div class="bg-stone-800/60 p-5 rounded border border-stone-700/60 hover:border-stone-500 transition cursor-pointer flex flex-col justify-between" onclick="openArticle('opinion-1')" data-category="Opinion">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-3">
+                            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=100&q=80" alt="Dr. Priya Nair" class="w-10 h-10 rounded-full object-cover border border-stone-500">
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-100">Dr. Priya Nair</h4>
+                                <span class="text-[11px] text-stone-400">Industrial Chemistry Editor</span>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-base text-red-200 font-serif leading-snug">
+                            "Biological recycling is finally crossing the cost barrier needed to replace virgin plastic."
+                        </h3>
+                    </div>
+                    <span class="text-[11px] text-stone-400 mt-4 block">4 min read</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- INTERACTIVE FULL ARTICLE MODAL READER -->
+    <div id="articleModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden overflow-y-auto flex justify-center p-2 sm:p-4 md:p-6">
+        <div class="bg-white w-full max-w-4xl rounded-lg shadow-2xl overflow-hidden my-auto flex flex-col max-h-[92vh]">
+            <div class="bg-mwn-red text-white px-6 py-3 flex justify-between items-center shrink-0 border-b border-mwn-darkred">
+                <div class="flex items-center space-x-3">
+                    <span class="bg-white text-mwn-red font-black text-xs px-2 py-0.5 rounded">MWN ARTICLE</span>
+                    <span id="modalCategory" class="text-xs font-bold uppercase tracking-wider text-red-100">GLOBAL TRADE</span>
+                </div>
+                <button onclick="closeModal()" class="text-white hover:text-stone-200 p-1 rounded-full transition focus:outline-none" title="Close Article">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 sm:p-10 overflow-y-auto space-y-6 flex-1 font-sans text-stone-800" id="modalBody"></div>
+            <div class="bg-stone-100 px-6 py-3 border-t border-stone-200 flex justify-between items-center text-xs text-stone-500 shrink-0">
+                <span>Meridian World News Broadcast Feed • Property of MWN Network</span>
+                <button onclick="closeModal()" class="bg-stone-800 hover:bg-stone-900 text-white font-bold px-4 py-1.5 rounded transition">Close Article</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-stone-900 text-stone-300 mt-12 border-t-4 border-mwn-red">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-8 text-xs">
+                <div>
+                    <h4 class="font-bold text-white uppercase tracking-wider mb-3 border-b border-stone-800 pb-2">News Categories</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="filterCategory('World')" class="hover:text-white transition">World News</a></li>
+                        <li><a href="#" onclick="filterCategory('Business')" class="hover:text-white transition">Business & Finance</a></li>
+                        <li><a href="#" onclick="filterCategory('Tech')" class="hover:text-white transition">Technology & AI</a></li>
+                        <li><a href="#" onclick="filterCategory('Science')" class="hover:text-white transition">Science & Space</a></li>
+                        <li><a href="#" onclick="filterCategory('Climate')" class="hover:text-white transition">Climate & Earth</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white uppercase tracking-wider mb-3 border-b border-stone-800 pb-2">Regional Hubs</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Europe Desk</a></li>
+                        <li><a href="#" class="hover:text-white transition">Americas Bureau</a></li>
+                        <li><a href="#" class="hover:text-white transition">Asia-Pacific HQ</a></li>
+                        <li><a href="#" class="hover:text-white transition">Middle East & Africa</a></li>
+                        <li><a href="#" class="hover:text-white transition">Geneva UN Bureau</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white uppercase tracking-wider mb-3 border-b border-stone-800 pb-2">Multimedia & Features</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="filterCategory('Video')" class="hover:text-white transition">MWN Live Video Stream</a></li>
+                        <li><a href="#" class="hover:text-white transition">Audio Bulletins / Podcasts</a></li>
+                        <li><a href="#" onclick="filterCategory('Opinion')" class="hover:text-white transition">Opinion & Editorials</a></li>
+                        <li><a href="#" class="hover:text-white transition">In-Depth Documentaries</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white uppercase tracking-wider mb-3 border-b border-stone-800 pb-2">Broadcast Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">MWN World Service Radio</a></li>
+                        <li><a href="#" class="hover:text-white transition">Satellite Frequency Guide</a></li>
+                        <li><a href="#" class="hover:text-white transition">Syndication & Licensing</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <h4 class="font-bold text-white uppercase tracking-wider mb-3 border-b border-stone-800 pb-2">Network Info</h4>
+                    <p class="text-stone-400 text-[11px] leading-relaxed mb-3">
+                        Meridian World News is an international news organization operating from Europe, Asia, Africa and America.
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-stone-800 pt-6 flex flex-col md:flex-row justify-between items-center text-[11px] text-stone-500 gap-4">
+                <div class="flex items-center space-x-4">
+                    <span class="font-bold text-stone-300">MWN © MERIDIAN WORLD NEWS NETWORK</span>
+                    <span>•</span>
+                    <a href="#" class="hover:underline">Terms of Use</a>
+                    <a href="#" class="hover:underline">Privacy Charter</a>
+                    <a href="#" class="hover:underline">Editorial Guidelines</a>
+                </div>
+                <div class="text-stone-400 font-mono text-[10px]">MWN-ONSET-9942</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const articlesDB = {
+            'hero': {
+                category: 'GLOBAL TRADE',
+                title: "Pacific Maritime Alliance Launches World's First Zero-Emission Automated Shipping Corridor",
+                author: 'By Mei-Ling Tan in Singapore',
+                readTime: '5 min read',
+                image: 'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80',
+                imageCaption: 'Automated container terminals in Singapore preparing for green methanol bunkering.',
+                lead: 'SINGAPORE — Port authorities spanning the Pacific Rim have formally inaugurated a unified zero-emission shipping corridor linking Singapore, Busan, Yokohama, and Los Angeles.',
+                body: `<p class="mb-4">The initiative pairs standardized green methanol refueling terminals with shared autonomous crane scheduling, allowing vessels to cut port idle times while eliminating heavy bunker fuel emissions along one of the world's busiest freight arteries.</p>`
+            },
+            'biz-1': {
+                category: 'BUSINESS',
+                title: 'European and Asian Chipmakers Sign Joint Wafer Supply Resilience Pact',
+                author: 'By Lukas Weber, Industrial Correspondent',
+                readTime: '4 min read',
+                image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
+                imageCaption: 'Cleanroom silicon wafer inspection at a partner fabrication plant.',
+                lead: 'DRESDEN — A consortium of European and East Asian semiconductor manufacturers has agreed to harmonize wafer specifications and maintain shared emergency buffer inventories.',
+                body: `<p class="mb-4">Industry executives say the dual-sourcing agreement will shield automotive and medical device supply chains from regional disruptions.</p>`
+            },
+            'tech-1': {
+                category: 'TECHNOLOGY',
+                title: 'Hydrogen-Electric Regional Airliner Completes Maiden 1,200km Passenger Flight',
+                author: "By Liam O'Connor, Aviation Correspondent",
+                readTime: '5 min read',
+                image: 'https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1200&q=80',
+                imageCaption: 'The 48-seat hydrogen-electric turboprop prior to takeoff.',
+                lead: 'OSLO — A 48-seat regional aircraft powered by liquid hydrogen fuel cells has completed its first commercial-length flight across the North Sea, landing in Edinburgh with zero carbon emissions.',
+                body: `<p class="mb-4">Engineers confirmed that the aircraft operated at noise levels 40% lower than conventional regional jets while meeting standard turnaround refueling windows.</p>`
+            },
+            'climate-1': {
+                category: 'CLIMATE',
+                title: 'Heat-Tolerant Coral Nurseries Report Record Reef Recovery Off Queensland',
+                author: 'By Hannah Brooks, Marine Correspondent',
+                readTime: '4 min read',
+                image: 'https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1200&q=80',
+                imageCaption: 'Newly established coral colonies monitored by marine biologists.',
+                lead: 'CAIRNS — Marine researchers deploying autonomous reef-seeding robots have documented a 60% survival rate among heat-tolerant juvenile corals planted along outer shoals.',
+                body: `<p class="mb-4">The acoustic attraction technique uses recorded healthy reef soundscapes to guide fish larvae back to restored coral beds.</p>`
+            },
+            'science-1': {
+                category: 'SCIENCE',
+                title: 'Enzyme-Based Recycling Plant Breaks Down Mixed Plastics in Under Six Hours',
+                author: 'By Dr. Priya Nair, Science Writer',
+                readTime: '3 min read',
+                image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1200&q=80',
+                imageCaption: 'Bioreactor tanks processing mixed polymer waste in Lyon.',
+                lead: 'LYON — A newly commissioned industrial bioreactor is converting unsorted multi-layer plastic packaging into pure monomers suitable for food-grade reuse.',
+                body: `<p class="mb-4">Unlike mechanical shredding, the enzymatic process preserves polymer strength across unlimited recycling cycles.</p>`
+            },
+            'opinion-1': {
+                category: 'OPINION',
+                title: 'Decarbonizing global shipping starts at the port, not just in the shipyard',
+                author: 'By Claire Beaumont',
+                readTime: '5 min read',
+                image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=1200&q=80',
+                imageCaption: 'Claire Beaumont, Maritime Economics Fellow.',
+                lead: 'SINGAPORE — Building cleaner vessels is only half the equation. Without synchronized shore power and green fuel depots, maritime climate targets will remain out of reach.',
+                body: `<p class="mb-4">The Pacific Maritime Alliance demonstrates that coordinated port investment can unlock private capital across the entire shipping fleet.</p>`
+            }
+        };
+
+        function openArticle(articleId) {
+            const article = articlesDB[articleId] || articlesDB['hero'];
+            document.getElementById('modalCategory').innerText = article.category;
+            document.getElementById('modalBody').innerHTML = `
+                <div class="border-b border-stone-200 pb-4 mb-4">
+                    <h1 class="text-2xl sm:text-3xl font-bold font-sans text-stone-900 leading-tight">${article.title}</h1>
+                    <div class="mt-3 flex flex-wrap items-center justify-between text-xs text-stone-500 gap-2">
+                        <span class="font-semibold text-stone-800">${article.author}</span>
+                        <span>${article.readTime}</span>
+                    </div>
+                </div>
+                <div class="relative rounded-lg overflow-hidden bg-stone-900 aspect-[16/9]">
+                    <img src="${article.image}" alt="${article.title}" class="w-full h-full object-cover">
+                </div>
+                <p class="text-xs text-stone-500 italic border-b border-stone-200 pb-3">${article.imageCaption}</p>
+                <div class="text-base sm:text-lg font-semibold text-stone-800 font-serif leading-relaxed">${article.lead}</div>
+                <div class="text-stone-700 text-sm sm:text-base leading-relaxed space-y-4">${article.body}</div>
+            `;
+            document.getElementById('articleModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            document.getElementById('articleModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+        function filterCategory(category) {
+            const banner = document.getElementById('filterBanner');
+            const bannerName = document.getElementById('filterCategoryName');
+            const tabs = document.querySelectorAll('.nav-tab');
+            const storyCards = document.querySelectorAll('.story-card');
+            tabs.forEach(tab => {
+                if (tab.innerText.toLowerCase() === category.toLowerCase() || (category === 'All' && tab.innerText === 'Home')) {
+                    tab.className = 'nav-tab active-tab text-white bg-mwn-darkred/90 px-3.5 py-2 rounded-t transition whitespace-nowrap font-bold';
+                } else {
+                    tab.className = 'nav-tab text-red-100 hover:text-white hover:bg-mwn-darkred/50 px-3.5 py-2 rounded-t transition whitespace-nowrap';
+                }
+            });
+            if (category === 'All') {
+                banner.classList.add('hidden');
+                storyCards.forEach(card => card.style.display = '');
+            } else {
+                banner.classList.remove('hidden');
+                bannerName.innerText = category;
+                storyCards.forEach(card => {
+                    const cardCat = card.getAttribute('data-category');
+                    card.style.display = (cardCat && cardCat.toLowerCase() === category.toLowerCase()) ? '' : 'none';
+                });
+            }
+        }
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('.story-card').forEach(card => {
+                card.style.display = card.innerText.toLowerCase().includes(query) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
