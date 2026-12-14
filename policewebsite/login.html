@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LÖGREGLAN — Officer Portal Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            portalCard: '#112652',
+            portalInput: '#c4c5c7',
+            portalText: '#d9e0ec',
+          },
+          boxShadow: {
+            portal: '0 14px 32px rgba(4, 10, 28, 0.55)',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen w-full font-sans antialiased text-white overflow-x-hidden flex items-center justify-center p-4 sm:p-6"
+      style="background: linear-gradient(125deg, #27439c 0%, #243b8c 45%, #232878 100%);">
+
+  <!-- Main Login Container -->
+  <main class="w-full max-w-[340px] sm:max-w-[360px] flex flex-col items-center">
+    <!-- Brand Header: Local Police Logo + LÖGREGLAN -->
+    <header class="flex items-center justify-center gap-3.5 mb-6 select-none">
+      <!-- =====================================================================
+           [EDIT LOGO LINK HERE]
+           Change `src="./policelogo.png"` below to update the logo image link
+           (for example: "./policelogo.png", "assets/logo.png", or a URL).
+           ===================================================================== -->
+      <img
+        id="policeLogoImg"
+        src="./policelogo.png"
+        alt="LÖGREGLAN Emblem"
+        class="w-11 h-11 sm:w-12 sm:h-12 object-contain shrink-0"
+        onerror="this.onerror=null; this.src='https://placehold.co/96x96/253d92/f1f4fb?text=LOGO';"
+      />
+      <!-- =====================================================================
+           END [EDIT LOGO LINK HERE]
+           ===================================================================== -->
+
+      <h1 class="text-[23px] sm:text-[25px] font-bold tracking-[0.06em] uppercase text-[#f1f4fb] leading-none">
+        LÖGREGLAN
+      </h1>
+    </header>
+
+    <!-- Dark Navy Login Card -->
+    <section
+      aria-label="Officer Login Form"
+      class="w-full bg-portalCard shadow-portal px-6 pt-5 pb-6 rounded-sm"
+    >
+      <h2 class="text-[13.5px] font-normal text-portalText mb-3.5 tracking-[0.01em]">
+        Log in
+      </h2>
+
+      <form id="loginForm" autocomplete="on" class="space-y-4">
+        <!-- Username Dropdown Field -->
+        <div>
+          <label
+            for="usernameSelect"
+            class="block text-[12px] font-normal text-portalText mb-1.5"
+          >
+            Username
+          </label>
+          <div class="relative flex items-center">
+            <!-- User Icon inside input -->
+            <span class="pointer-events-none absolute left-2.5 flex items-center justify-center text-[#595c63]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                class="w-4 h-4"
+                aria-hidden="true"
+              >
+                <path d="M10 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3.5 16.5a6.5 6.5 0 0 1 13 0 .75.75 0 0 1-.75.75h-11.5a.75.75 0 0 1-.75-.75Z" />
+              </svg>
+            </span>
+
+            <select
+              id="usernameSelect"
+              name="username"
+              required
+              class="w-full h-9 pl-8 pr-8 bg-portalInput text-[#181b22] text-[12.5px] font-medium rounded-[2px] border border-transparent focus:outline-none focus:ring-2 focus:ring-blue-400 appearance-none cursor-pointer transition"
+            >
+              <option value="" selected label=" "></option>
+              <!-- ===============================================================
+                   [EDIT DROPDOWN USERNAMES HERE]
+                   Add, edit, or remove <option value="Name">Name</option>
+                   entries below to customize the officer dropdown menu.
+                   =============================================================== -->
+              <option value="Arnar Víglundsson">Arnar Víglundsson</option>
+              <option value="Birta Bjarnadóttir">Birta Bjarnadóttir</option>
+              <option value="Guðni Halldórsson">Guðni Halldórsson</option>
+              <option value="Henrik Henriksson">Henrik Henriksson</option>
+              <option value="Atli Sigurðsson">Atli Sigurðsson</option>
+              <option value="Esther Jónsdóttir">Esther Jónsdóttir</option>
+              <!-- ===============================================================
+                   END [EDIT DROPDOWN USERNAMES HERE]
+                   =============================================================== -->
+            </select>
+
+            <!-- Dropdown Chevron -->
+            <span class="pointer-events-none absolute right-2.5 flex items-center justify-center text-[#4a4d54]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                class="w-3.5 h-3.5"
+                aria-hidden="true"
+              >
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd" />
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- Password Field (Masked Dots) -->
+        <div>
+          <label
+            for="passwordInput"
+            class="block text-[12px] font-normal text-portalText mb-1.5"
+          >
+            Password
+          </label>
+          <div class="relative flex items-center">
+            <!-- Lock Icon inside input -->
+            <span class="pointer-events-none absolute left-2.5 flex items-center justify-center text-[#595c63]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                class="w-3.5 h-3.5"
+                aria-hidden="true"
+              >
+                <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 0 0-4.5 4.5V9H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-.5V5.5A4.5 4.5 0 0 0 10 1Zm3 8V5.5a3 3 0 1 0-6 0V9h6Z" clip-rule="evenodd" />
+              </svg>
+            </span>
+
+            <input
+              id="passwordInput"
+              name="password"
+              type="password"
+              value=""
+              placeholder=""
+              autocomplete="new-password"
+              aria-label="Password"
+              required
+              class="w-full h-9 pl-8 pr-3 bg-portalInput text-[#181b22] text-[13px] tracking-[0.14em] rounded-[2px] border border-transparent focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
+            />
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-3 flex justify-center">
+          <button
+            id="submitBtn"
+            type="submit"
+            class="w-[104px] h-[30px] bg-portalInput hover:bg-[#d2d3d6] active:bg-[#b2b3b6] text-[#1e2330] text-[11px] font-semibold tracking-[0.04em] uppercase rounded-[2px] shadow-sm transition cursor-pointer"
+          >
+            SUBMIT
+          </button>
+        </div>
+      </form>
+
+      <!-- Fictional Portal Status / Confirmation Banner (Hidden until submitted) -->
+      <div
+        id="statusBanner"
+        role="status"
+        aria-live="polite"
+        class="hidden mt-4 pt-3 border-t border-white/15 text-[11.5px] text-[#dce6ff] leading-relaxed"
+      >
+        <p class="font-semibold text-white" id="statusTitle">Session Authenticated</p>
+        <p id="statusDetail" class="text-[#b8c7eb] mt-0.5"></p>
+        <div class="mt-2.5 flex items-center justify-between gap-2">
+          <span class="text-[10.5px] uppercase tracking-wider text-emerald-300 font-medium">
+            ● Shift Active
+          </span>
+          <button
+            type="button"
+            id="resetSessionBtn"
+            class="text-[11px] underline text-[#d9e0ec] hover:text-white cursor-pointer"
+          >
+            Switch officer
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('loginForm');
+      const usernameSelect = document.getElementById('usernameSelect');
+      const passwordInput = document.getElementById('passwordInput');
+      const submitBtn = document.getElementById('submitBtn');
+      const statusBanner = document.getElementById('statusBanner');
+      const statusTitle = document.getElementById('statusTitle');
+      const statusDetail = document.getElementById('statusDetail');
+      const resetSessionBtn = document.getElementById('resetSessionBtn');
+
+      const STORAGE_KEY = 'logreglan_active_officer';
+      const MASKED_DOTS = '••••••••••••';
+
+      /**
+       * Safely reads or updates URL query parameters for static GitHub Pages sharing.
+       */
+      function syncOfficerToUrl(officerName) {
+        try {
+          const url = new URL(window.location.href);
+          if (officerName) {
+            url.searchParams.set('officer', officerName);
+          } else {
+            url.searchParams.delete('officer');
+          }
+          window.history.replaceState({}, '', url.toString());
+        } catch (err) {
+          // Ignore history API errors in restricted environments
+        }
+      }
+
+      /**
+       * Saves selected officer to sessionStorage and URL parameter.
+       */
+      function persistOfficer(officerName) {
+        try {
+          sessionStorage.setItem(STORAGE_KEY, officerName);
+        } catch (err) {
+          // Fallback if sessionStorage is unavailable
+        }
+        syncOfficerToUrl(officerName);
+      }
+
+      /**
+       * Displays the fictional police portal confirmation state.
+       */
+      function showConfirmation(officerName) {
+        statusTitle.textContent = `Logged in as ${officerName}`;
+        statusDetail.textContent = `Fictional LÖGREGLAN terminal session initialized for ${officerName}.`;
+        statusBanner.classList.remove('hidden');
+        submitBtn.textContent = 'AUTHENTICATED';
+      }
+
+      /**
+       * Resets the form and confirmation banner back to blank initial state.
+       */
+      function resetConfirmation() {
+        statusBanner.classList.add('hidden');
+        submitBtn.textContent = 'SUBMIT';
+        usernameSelect.value = '';
+        passwordInput.value = '';
+        try {
+          sessionStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          // Ignore storage errors
+        }
+        syncOfficerToUrl('');
+      }
+
+      // Populate masked dots only after an officer is chosen from the dropdown
+      usernameSelect.addEventListener('change', function () {
+        if (usernameSelect.value) {
+          passwordInput.value = MASKED_DOTS;
+        } else {
+          passwordInput.value = '';
+        }
+      });
+
+      // Restore preselected officer from URL query (?officer=...) if explicitly passed
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlOfficer = params.get('officer');
+
+        if (urlOfficer) {
+          const matchedOption = Array.from(usernameSelect.options).find(
+            (opt) => opt.value && opt.value === urlOfficer
+          );
+          if (matchedOption) {
+            usernameSelect.value = matchedOption.value;
+            passwordInput.value = MASKED_DOTS;
+          }
+        }
+      } catch (err) {
+        // Ignore initialization errors
+      }
+
+      // Handle form submission
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const selectedOfficer = usernameSelect.value;
+        if (!selectedOfficer) return;
+
+        // Keep password field masked as dots
+        passwordInput.value = MASKED_DOTS;
+
+        persistOfficer(selectedOfficer);
+        showConfirmation(selectedOfficer);
+      });
+
+      // Handle switching officers
+      resetSessionBtn.addEventListener('click', function () {
+        resetConfirmation();
+        usernameSelect.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
