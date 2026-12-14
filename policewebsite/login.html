@@ -438,6 +438,12 @@
       font-size: 13px;
       line-height: 1.35;
       color: #1e2d42;
+      cursor: pointer;
+    }
+
+    .sidebar-section-list li:hover {
+      color: #16338e;
+      text-decoration: underline;
     }
 
     .sidebar-section-list li.active-district {
@@ -530,13 +536,380 @@
       text-decoration: underline;
     }
 
+    /* ================= MAIL VIEW ================= */
+    .mail-workspace {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .mail-workspace.visible {
+      display: flex;
+    }
+
+    .mail-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 18px;
+      background: linear-gradient(90deg, #132569 0%, #1c368f 65%, #152973 100%);
+      color: #ffffff;
+      border: 1px solid #0e1d54;
+    }
+
+    .mail-account-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mail-account-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #c8dafc;
+    }
+
+    .mail-account-user {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+    }
+
+    .mail-toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mail-btn {
+      background: linear-gradient(150deg, #182c78 0%, #1d3996 52%, #12215c 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    .mail-btn:hover {
+      background: linear-gradient(150deg, #223ca0 0%, #284dc4 52%, #182c78 100%);
+    }
+
+    .mail-btn.secondary {
+      background: #e7eaef;
+      color: #182336;
+      border: 1px solid #c2cad6;
+    }
+
+    .mail-btn.secondary:hover {
+      background: #d8dee8;
+    }
+
+    .mail-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .mail-sidebar-card {
+      background-color: #f4f6fa;
+      border: 1px solid #cfd6e0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mail-folder-tabs {
+      display: flex;
+      border-bottom: 1px solid #cfd6e0;
+      background-color: #e7eaef;
+    }
+
+    .mail-folder-tab {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-right: 1px solid #cfd6e0;
+      padding: 10px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #182336;
+      cursor: pointer;
+    }
+
+    .mail-folder-tab:last-child {
+      border-right: none;
+    }
+
+    .mail-folder-tab.active {
+      background: #1c368f;
+      color: #ffffff;
+    }
+
+    .mail-message-list {
+      list-style: none;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    .mail-message-item {
+      padding: 12px 14px;
+      border-bottom: 1px solid #dce2ec;
+      background-color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mail-message-item:hover {
+      background-color: #edf1f7;
+    }
+
+    .mail-message-item.selected {
+      background-color: #e2e9f7;
+      border-left: 4px solid #1c368f;
+      padding-left: 10px;
+    }
+
+    .mail-message-item.unread .mail-msg-subject {
+      font-weight: 700;
+      color: #132569;
+    }
+
+    .mail-msg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: #4a5b7a;
+    }
+
+    .mail-msg-peer {
+      font-weight: 700;
+      color: #1c2838;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mail-msg-time {
+      font-size: 11px;
+      white-space: nowrap;
+      color: #5b6d8c;
+    }
+
+    .mail-msg-subject {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1c2838;
+      line-height: 1.25;
+    }
+
+    .mail-msg-preview {
+      font-size: 12px;
+      color: #52627e;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mail-detail-card {
+      background-color: #ffffff;
+      border: 1px solid #cfd6e0;
+      padding: 20px 22px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mail-reader-header {
+      border-bottom: 1px solid #dce2ec;
+      padding-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mail-reader-subject {
+      font-size: 20px;
+      font-weight: 700;
+      color: #152b5c;
+    }
+
+    .mail-reader-meta {
+      font-size: 12.5px;
+      color: #4a5b7a;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .mail-reader-body {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #1c2838;
+      white-space: pre-line;
+      flex: 1;
+    }
+
+    .mail-compose-box {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mail-compose-box.visible {
+      display: flex;
+    }
+
+    .mail-field-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mail-field-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #182336;
+    }
+
+    .mail-input,
+    .mail-select,
+    .mail-textarea {
+      width: 100%;
+      border: 1px solid #b8c2d1;
+      background-color: #f9fafc;
+      color: #182336;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13.5px;
+      padding: 8px 10px;
+      border-radius: 2px;
+      outline: none;
+    }
+
+    .mail-input:focus,
+    .mail-select:focus,
+    .mail-textarea:focus {
+      border-color: #1c368f;
+      background-color: #ffffff;
+    }
+
+    .mail-textarea {
+      min-height: 165px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .mail-compose-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .mail-status-banner {
+      display: none;
+      padding: 10px 14px;
+      background-color: #e6f0ff;
+      border: 1px solid #9bb8eb;
+      border-left: 4px solid #1c368f;
+      color: #132569;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .mail-status-banner.visible {
+      display: block;
+    }
+
+    @media (max-width: 960px) {
+      .mail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* ================= MAIN TILES AREA ================= */
     .main-content {
       flex: 1;
-      padding: 44px 40px 44px;
+      padding: 36px 40px 44px;
       background-color: #ffffff;
       display: flex;
-      align-items: flex-start;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .subview-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #dce2ec;
+    }
+
+    .subview-header.visible {
+      display: flex;
+    }
+
+    .subview-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .subview-breadcrumb {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #4a5b7a;
+    }
+
+    .subview-heading {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #152b5c;
+    }
+
+    .back-to-home-btn {
+      background: linear-gradient(150deg, #182c78 0%, #1d3996 52%, #12215c 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 9px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .back-to-home-btn:hover {
+      background: linear-gradient(150deg, #223ca0 0%, #284dc4 52%, #182c78 100%);
     }
 
     .tiles-grid {
@@ -555,8 +928,10 @@
       color: #ffffff;
       padding: 18px 16px;
       display: flex;
-      align-items: flex-end;
-      justify-content: flex-start;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      gap: 6px;
       text-decoration: none;
       cursor: pointer;
       user-select: none;
@@ -572,13 +947,79 @@
     }
 
     .tile-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       line-height: 1.15;
       text-transform: uppercase;
       letter-spacing: 0.4px;
       text-align: left;
       word-break: break-word;
+    }
+
+    /* Subcategory filler dossier panel when a subcategory tile/item is selected */
+    .dossier-panel {
+      display: none;
+      margin-top: 28px;
+      padding: 20px 22px;
+      background-color: #f4f6fa;
+      border: 1px solid #cfd6e0;
+      border-left: 4px solid #1c368f;
+      color: #1c2838;
+    }
+
+    .dossier-panel.visible {
+      display: block;
+    }
+
+    .dossier-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .dossier-code {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #1c368f;
+    }
+
+    .dossier-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #152b5c;
+      margin-bottom: 8px;
+    }
+
+    .dossier-summary {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #2c3a4f;
+      margin-bottom: 12px;
+    }
+
+    .dossier-records {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .dossier-records li {
+      background-color: #ffffff;
+      border: 1px solid #d5dce6;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .dossier-records strong {
+      display: block;
+      color: #152b5c;
+      margin-bottom: 2px;
     }
 
     @media (max-width: 1200px) {
@@ -604,7 +1045,7 @@
         border-bottom: 1px solid var(--sidebar-border);
       }
       .main-content {
-        padding: 30px 20px 32px;
+        padding: 28px 20px 32px;
       }
       .tiles-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -753,16 +1194,16 @@
               <span class="sidebar-chevron">&#8964;</span>
             </button>
           </div>
-          <ul class="sidebar-section-list">
-            <li class="active-district">Lögreglan á höfuðborgarsvæðinu</li>
-            <li>Lögreglan á Suðurnesjum</li>
-            <li>Lögreglan í Vestmannaeyjum</li>
-            <li>Lögreglan á Suðurlandi</li>
-            <li>Lögreglan á Austurlandi</li>
-            <li>Lögreglan á Norðurlandi eystra</li>
-            <li>Lögreglan á Norðurlandi vestra</li>
-            <li>Lögreglan á Vestfjörðum</li>
-            <li>Lögreglan á Vesturlandi</li>
+          <ul class="sidebar-section-list" id="districts-list">
+            <li class="active-district" data-sub="Lögreglan á höfuðborgarsvæðinu">Lögreglan á höfuðborgarsvæðinu</li>
+            <li data-sub="Lögreglan á Suðurnesjum">Lögreglan á Suðurnesjum</li>
+            <li data-sub="Lögreglan í Vestmannaeyjum">Lögreglan í Vestmannaeyjum</li>
+            <li data-sub="Lögreglan á Suðurlandi">Lögreglan á Suðurlandi</li>
+            <li data-sub="Lögreglan á Austurlandi">Lögreglan á Austurlandi</li>
+            <li data-sub="Lögreglan á Norðurlandi eystra">Lögreglan á Norðurlandi eystra</li>
+            <li data-sub="Lögreglan á Norðurlandi vestra">Lögreglan á Norðurlandi vestra</li>
+            <li data-sub="Lögreglan á Vestfjörðum">Lögreglan á Vestfjörðum</li>
+            <li data-sub="Lögreglan á Vesturlandi">Lögreglan á Vesturlandi</li>
           </ul>
         </div>
 
@@ -775,17 +1216,17 @@
               <span class="sidebar-chevron">&#8964;</span>
             </button>
           </div>
-          <ul class="sidebar-section-list">
-            <li>Commissioner of State Police</li>
-            <li>Commissioners of Police</li>
-            <li>Assistant Superintendents of Police</li>
-            <li>Senior police officers</li>
-            <li>Chief Wardens</li>
-            <li>Police officers</li>
-            <li>Detectives</li>
-            <li>Wardens</li>
-            <li>Policemen</li>
-            <li>Police trainees</li>
+          <ul class="sidebar-section-list" id="officers-list">
+            <li data-sub="Commissioner of State Police">Commissioner of State Police</li>
+            <li data-sub="Commissioners of Police">Commissioners of Police</li>
+            <li data-sub="Assistant Superintendents of Police">Assistant Superintendents of Police</li>
+            <li data-sub="Senior police officers">Senior police officers</li>
+            <li data-sub="Chief Wardens">Chief Wardens</li>
+            <li data-sub="Police officers">Police officers</li>
+            <li data-sub="Detectives">Detectives</li>
+            <li data-sub="Wardens">Wardens</li>
+            <li data-sub="Policemen">Policemen</li>
+            <li data-sub="Police trainees">Police trainees</li>
           </ul>
         </div>
 
@@ -794,7 +1235,95 @@
       </aside>
 
       <main class="main-content">
+        <div class="mail-workspace" id="mail-workspace" aria-label="Officer Mailbox">
+          <div class="mail-topbar">
+            <div class="mail-account-info">
+              <span class="mail-account-tag">INTERNAL POLICE MAILBOX</span>
+              <span class="mail-account-user" id="mail-user-heading">Officer Inbox</span>
+            </div>
+            <div class="mail-toolbar-actions">
+              <button type="button" class="mail-btn" id="mail-compose-btn">+ Compose Mail</button>
+              <button type="button" class="mail-btn secondary" id="mail-exit-btn">&lsaquo; Back to Dashboard</button>
+            </div>
+          </div>
+
+          <div class="mail-status-banner" id="mail-status-banner"></div>
+
+          <div class="mail-grid">
+            <div class="mail-sidebar-card">
+              <div class="mail-folder-tabs" role="tablist" aria-label="Mail Folders">
+                <button type="button" class="mail-folder-tab active" id="mail-tab-inbox" data-folder="inbox">Inbox</button>
+                <button type="button" class="mail-folder-tab" id="mail-tab-sent" data-folder="sent">Sent</button>
+              </div>
+              <ul class="mail-message-list" id="mail-message-list"></ul>
+            </div>
+
+            <div class="mail-detail-card">
+              <div id="mail-reader-view">
+                <div class="mail-reader-header">
+                  <h3 class="mail-reader-subject" id="mail-reader-subject">Select a message</h3>
+                  <div class="mail-reader-meta">
+                    <span id="mail-reader-from"></span>
+                    <span id="mail-reader-to"></span>
+                    <span id="mail-reader-date"></span>
+                  </div>
+                </div>
+                <div class="mail-reader-body" id="mail-reader-body"></div>
+              </div>
+
+              <form class="mail-compose-box" id="mail-compose-form">
+                <div class="mail-field-row">
+                  <label class="mail-field-label" for="mail-to-select">To (Officer or Desk)</label>
+                  <select id="mail-to-select" class="mail-select" required>
+                    <option value="">-- Select Recipient --</option>
+                    <option value="Arnar Víglundsson">Arnar Víglundsson</option>
+                    <option value="Birta Bjarnadóttir">Birta Bjarnadóttir</option>
+                    <option value="Guðni Halldórsson">Guðni Halldórsson</option>
+                    <option value="Henrik Henriksson">Henrik Henriksson</option>
+                    <option value="Atli Sigurðsson">Atli Sigurðsson</option>
+                    <option value="Esther Jónsdóttir">Esther Jónsdóttir</option>
+                    <option value="District Dispatch Desk">District Dispatch Desk</option>
+                    <option value="Archives & Evidence Desk">Archives &amp; Evidence Desk</option>
+                  </select>
+                </div>
+
+                <div class="mail-field-row">
+                  <label class="mail-field-label" for="mail-subject-input">Subject</label>
+                  <input type="text" id="mail-subject-input" class="mail-input" placeholder="Enter message subject..." required />
+                </div>
+
+                <div class="mail-field-row">
+                  <label class="mail-field-label" for="mail-body-input">Message</label>
+                  <textarea id="mail-body-input" class="mail-textarea" placeholder="Type your message here..." required></textarea>
+                </div>
+
+                <div class="mail-compose-footer">
+                  <button type="submit" class="mail-btn">Send Message</button>
+                  <button type="button" class="mail-btn secondary" id="mail-cancel-compose-btn">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="subview-header" id="subview-header">
+          <div class="subview-title-group">
+            <div class="subview-breadcrumb" id="subview-breadcrumb">MAIN DASHBOARD</div>
+            <h2 class="subview-heading" id="subview-heading">CATEGORY SUBCATEGORIES</h2>
+          </div>
+          <button type="button" class="back-to-home-btn" id="back-to-home-btn">&lsaquo; Back to All Categories</button>
+        </div>
+
         <div class="tiles-grid" id="tiles-grid"></div>
+
+        <div class="dossier-panel" id="dossier-panel">
+          <div class="dossier-top-row">
+            <span class="dossier-code" id="dossier-code">REF-000</span>
+          </div>
+          <div class="dossier-title" id="dossier-title">Subcategory Dossier</div>
+          <p class="dossier-summary" id="dossier-summary"></p>
+          <ul class="dossier-records" id="dossier-records"></ul>
+        </div>
       </main>
     </div>
   </section>
@@ -804,92 +1333,498 @@
       const STORAGE_USER_KEY = "logreglan_active_officer";
       const AUTOFILL_MASK = "••••••••••••";
 
-      const MAIN_CATEGORIES = [
+      // All 10 categories with populated subcategories and realistic fictional police filler material
+      const CATEGORY_DATA = [
+        {
+          title: "DISTRICTS",
+          subcategories: [
+            {
+              name: "Lögreglan á höfuðborgarsvæðinu",
+              code: "DST-01",
+              meta: "Greater Reykjavík • HQ Borgartún",
+              summary: "Primary metropolitan policing command covering Reykjavík, Kópavogur, Hafnarfjörður, Garðabær, Mosfellsbær, and Seltjarnarnes.",
+              records: [
+                { label: "Duty Shift", value: "Day & Night Patrol Units — 24/7 Dispatch" },
+                { label: "Active Brief", value: "Harbor perimeter & downtown traffic coordination" },
+                { label: "Lead Desk", value: "Metropolitan Operations Center" }
+              ]
+            },
+            {
+              name: "Lögreglan á Suðurnesjum",
+              code: "DST-02",
+              meta: "Keflavík • Port & Airport Sector",
+              summary: "Handles coastal security, international airport arrivals, and regional patrol across Reykjanesbær, Grindavík, and Sandgerði.",
+              records: [
+                { label: "Duty Shift", value: "Border & Terminal Rotation — Shift B" },
+                { label: "Active Brief", value: "Customs clearance & maritime safety check" },
+                { label: "Lead Desk", value: "Suðurnes Regional Command" }
+              ]
+            },
+            {
+              name: "Lögreglan í Vestmannaeyjum",
+              code: "DST-03",
+              meta: "Heimaey • Island Precinct",
+              summary: "Island precinct overseeing harbor ferries, search-and-rescue coordination, and community policing in the Westman Islands.",
+              records: [
+                { label: "Duty Shift", value: "Harbor Watch & Ferry Schedule Patrol" },
+                { label: "Active Brief", value: "North Atlantic swell advisory & vessel log" },
+                { label: "Lead Desk", value: "Vestmannaeyjar Station" }
+              ]
+            },
+            {
+              name: "Lögreglan á Suðurlandi",
+              code: "DST-04",
+              meta: "Selfoss • Ring Road South",
+              summary: "Covers southern highway corridors, highland access routes, and rural emergency response from Hveragerði to Höfn.",
+              records: [
+                { label: "Duty Shift", value: "Route 1 Highway & Highland Response" },
+                { label: "Active Brief", value: "Winter road condition & tourist safety bulletin" },
+                { label: "Lead Desk", value: "Selfoss Operations Hub" }
+              ]
+            }
+          ]
+        },
+        {
+          title: "POLICE OFFICERS",
+          subcategories: [
+            {
+              name: "Commissioner of State Police",
+              code: "OFC-01",
+              meta: "National Command • Executive Directorate",
+              summary: "National executive authority coordinating cross-district policy, specialist units, and ministerial briefings.",
+              records: [
+                { label: "Clearance Tier", value: "National Command Directive — Level 4" },
+                { label: "Current Memo", value: "Annual readiness review & inter-district briefing" },
+                { label: "Office", value: "Skógarhlíð National Directorate" }
+              ]
+            },
+            {
+              name: "Commissioners of Police",
+              code: "OFC-02",
+              meta: "District Chiefs • Regional Leadership",
+              summary: "District commissioners responsible for operational budgets, public safety plans, and local station supervision.",
+              records: [
+                { label: "Clearance Tier", value: "District Command — Level 3" },
+                { label: "Current Memo", value: "Weekly district crime & traffic trend summary" },
+                { label: "Office", value: "Regional Command Board" }
+              ]
+            },
+            {
+              name: "Assistant Superintendents of Police",
+              code: "OFC-03",
+              meta: "Operations • Tactical & Shift Oversight",
+              summary: "Supervise patrol divisions, investigative squads, and shift handovers across metropolitan and regional stations.",
+              records: [
+                { label: "Clearance Tier", value: "Operational Supervision — Level 3" },
+                { label: "Current Memo", value: "Shift roster balancing & event staffing" },
+                { label: "Office", value: "Duty Operations Desk" }
+              ]
+            },
+            {
+              name: "Detectives",
+              code: "OFC-04",
+              meta: "Criminal Investigations • Case Units",
+              summary: "Investigate felony cases, financial fraud, cyber incidents, and forensic leads in coordination with prosecution.",
+              records: [
+                { label: "Clearance Tier", value: "Investigative Unit — Level 2" },
+                { label: "Current Memo", value: "Open case review & witness interview queue" },
+                { label: "Office", value: "Criminal Investigation Bureau" }
+              ]
+            }
+          ]
+        },
         {
           title: "ARCHIVES",
           subcategories: [
-            "Case Files & Dossiers",
-            "Incident Logs",
-            "Evidence Index",
-            "Historical Records"
+            {
+              name: "Case Files & Dossiers",
+              code: "ARC-101",
+              meta: "Active & Closed Dossiers • Index 2026",
+              summary: "Structured case folders containing incident summaries, investigative notes, and cross-referenced witness statements.",
+              records: [
+                { label: "Sample File", value: "CASE-2026-0418 — Harbor Cargo Discrepancy (Under Review)" },
+                { label: "Sample File", value: "CASE-2026-0392 — Ring Road Multi-Vehicle Collision (Closed)" },
+                { label: "Retention Policy", value: "Indexed & checksum-verified in Central Vault" }
+              ]
+            },
+            {
+              name: "Incident Logs",
+              code: "ARC-102",
+              meta: "Dispatch Chronology • Daily Blotter",
+              summary: "Chronological patrol and dispatch logs recording callouts, response times, and unit assignments.",
+              records: [
+                { label: "Log Entry", value: "08:14 — Alarm activation at Austurstræti commercial unit; cleared" },
+                { label: "Log Entry", value: "10:42 — Escort request for medical transport; completed" },
+                { label: "Archive Status", value: "Synced with District Shift Blotter" }
+              ]
+            },
+            {
+              name: "Evidence Index",
+              code: "ARC-103",
+              meta: "Chain of Custody • Locker Registry",
+              summary: "Catalogs logged physical items, digital media, and forensic submissions with chain-of-custody timestamps.",
+              records: [
+                { label: "Item Tag", value: "EV-8841 — Encrypted dashcam storage drive (Vault B-12)" },
+                { label: "Item Tag", value: "EV-8859 — Sealed dock access badge log (Forensics Lab)" },
+                { label: "Audit Note", value: "100% custody signatures verified" }
+              ]
+            },
+            {
+              name: "Historical Records",
+              code: "ARC-104",
+              meta: "Legacy Ledgers • Microfilm & Scans",
+              summary: "Digitized historical reports, legacy precinct maps, and archival reference material for long-term research.",
+              records: [
+                { label: "Collection", value: "Reykjavík Precinct Ledgers (1975–1998)" },
+                { label: "Collection", value: "Coastal Patrol & Maritime Safety Compendium" },
+                { label: "Access Mode", value: "Read-Only Archival Reference" }
+              ]
+            }
           ]
         },
         {
           title: "ELECTRONIC NOTICES",
           subcategories: [
-            "Official Bulletins",
-            "Summons & Citations",
-            "Public Advisories",
-            "Dispatch Circulars"
+            {
+              name: "Official Bulletins",
+              code: "NTC-201",
+              meta: "Internal Circulars • Priority Notices",
+              summary: "Official internal circulars distributing operational updates, uniform advisories, and protocol reminders.",
+              records: [
+                { label: "Bulletin #14", value: "Updated winter tire enforcement & visibility guidelines" },
+                { label: "Bulletin #15", value: "Radio channel maintenance window — Sunday 02:00" },
+                { label: "Distribution", value: "All Districts & Patrol Units" }
+              ]
+            },
+            {
+              name: "Summons & Citations",
+              code: "NTC-202",
+              meta: "Administrative Notices • Filing Queue",
+              summary: "Tracks issued citations, administrative notices, and scheduled appearance or review deadlines.",
+              records: [
+                { label: "Notice #509", value: "Speed camera administrative review — Logged" },
+                { label: "Notice #514", value: "Commercial parking zone violation — Pending" },
+                { label: "Registry", value: "Electronic Citation Docket" }
+              ]
+            },
+            {
+              name: "Public Advisories",
+              code: "NTC-203",
+              meta: "Weather & Traffic • Public Safety",
+              summary: "Drafts and published public advisories regarding severe weather, road closures, and crowd management.",
+              records: [
+                { label: "Advisory", value: "Strong crosswinds expected along Kjalarnes & South Coast" },
+                { label: "Advisory", value: "Temporary pedestrian rerouting near harbor festival zone" },
+                { label: "Channel", value: "Public Information & Press Desk" }
+              ]
+            },
+            {
+              name: "Dispatch Circulars",
+              code: "NTC-204",
+              meta: "Tactical & Shift Alerts",
+              summary: "Short-notice operational alerts sent to active patrols and station duty officers.",
+              records: [
+                { label: "Circular", value: "Be-on-the-lookout (BOLO) — Silver utility van, plate FJ-419" },
+                { label: "Circular", value: "Updated emergency contact tree for harbor operations" },
+                { label: "Status", value: "Active on Duty Console" }
+              ]
+            }
           ]
         },
         {
           title: "LAW",
           subcategories: [
-            "Penal Code",
-            "Traffic & Road Acts",
-            "Procedural Regulations",
-            "Statutory Amendments"
+            {
+              name: "Penal Code",
+              code: "LAW-301",
+              meta: "Statutory Reference • Criminal Chapters",
+              summary: "Quick-reference index to criminal offense classifications, investigative thresholds, and statutory notes.",
+              records: [
+                { label: "Chapter XII", value: "Property offenses, theft & unauthorized appropriation" },
+                { label: "Chapter XVI", value: "Public order, obstruction & false reporting provisions" },
+                { label: "Reference", value: "Annotated Officer Field Reference" }
+              ]
+            },
+            {
+              name: "Traffic & Road Acts",
+              code: "LAW-302",
+              meta: "Road Traffic Rules • Speed & Licensing",
+              summary: "Regulations governing speed limits, vehicle inspections, commercial transport, and road safety stops.",
+              records: [
+                { label: "Section 37", value: "Urban & rural speed limits and winter tire rules" },
+                { label: "Section 52", value: "Mandatory roadside inspection & documentation rules" },
+                { label: "Reference", value: "Traffic Enforcement Handbook" }
+              ]
+            },
+            {
+              name: "Procedural Regulations",
+              code: "LAW-303",
+              meta: "Search, Seizure & Reporting Rules",
+              summary: "Standard procedures for documentation, evidence handling, rights advisories, and case handoffs.",
+              records: [
+                { label: "SOP-04", value: "Standardized interview & statement recording checklist" },
+                { label: "SOP-09", value: "Digital media seizure & cryptographic logging" },
+                { label: "Reference", value: "Criminal Procedure Desk" }
+              ]
+            },
+            {
+              name: "Statutory Amendments",
+              code: "LAW-304",
+              meta: "Recent Revisions • Effective 2026",
+              summary: "Summary of recent legislative updates and effective dates relevant to daily policing.",
+              records: [
+                { label: "Amendment 2026-2", value: "Updated administrative fine schedule for traffic breaches" },
+                { label: "Amendment 2026-5", value: "Clarified digital evidence retention timelines" },
+                { label: "Review", value: "Legal & Compliance Division" }
+              ]
+            }
           ]
         },
         {
           title: "EUROPEAN POLICE",
           subcategories: [
-            "Europol Liaison",
-            "Cross-Border Alerts",
-            "Joint Task Forces",
-            "Schengen & SIS Desk"
+            {
+              name: "Europol Liaison",
+              code: "EUR-401",
+              meta: "European Cooperation • Intelligence Desk",
+              summary: "Coordinates information exchange and analytical support with European law enforcement partners.",
+              records: [
+                { label: "Desk Note", value: "Nordic-European cyber & financial crime intelligence sync" },
+                { label: "Channel", value: "SIENA Encrypted Liaison Queue" },
+                { label: "Coordinator", value: "International & European Desk" }
+              ]
+            },
+            {
+              name: "Cross-Border Alerts",
+              code: "EUR-402",
+              meta: "Regional Alerts • Verification Queue",
+              summary: "Tracks cross-border vehicle, document, and subject alerts requiring verification or follow-up.",
+              records: [
+                { label: "Alert #E-902", value: "Stolen commercial trailer chassis — Check port manifests" },
+                { label: "Alert #E-918", value: "Counterfeit travel document advisory — Updated" },
+                { label: "Status", value: "Monitored 24/7" }
+              ]
+            },
+            {
+              name: "Joint Task Forces",
+              code: "EUR-403",
+              meta: "Multi-Agency Operations • Briefings",
+              summary: "Operational coordination notes for joint investigative teams and regional task forces.",
+              records: [
+                { label: "Task Force", value: "North Atlantic Maritime & Cargo Security Working Group" },
+                { label: "Next Sync", value: "Monthly tactical briefing & data review" },
+                { label: "Lead", value: "Special Operations Liaison" }
+              ]
+            },
+            {
+              name: "Schengen & SIS Desk",
+              code: "EUR-404",
+              meta: "Border & Information System Checks",
+              summary: "Reference desk for Schengen information queries, entry/exit checks, and compliance protocols.",
+              records: [
+                { label: "Protocol", value: "Secondary inspection & hit-confirmation workflow" },
+                { label: "Response SLA", value: "Priority verification within 15 minutes" },
+                { label: "Desk", value: "SIS National Bureau" }
+              ]
+            }
           ]
         },
         {
           title: "LICENSE",
           subcategories: [
-            "Firearms Permits",
-            "Security & Guard Licenses",
-            "Driver & Transport Permits",
-            "Special Event Authorizations"
+            {
+              name: "Firearms Permits",
+              code: "LIC-501",
+              meta: "Registry • Sport & Hunting Permits",
+              summary: "Manages firearms permit applications, renewals, safe-storage checks, and registration records.",
+              records: [
+                { label: "Permit Batch", value: "Hunting & target shooting renewals — Q4 processing" },
+                { label: "Inspection", value: "Home safe compliance verification checklist" },
+                { label: "Desk", value: "Licensing & Permits Registry" }
+              ]
+            },
+            {
+              name: "Security & Guard Licenses",
+              code: "LIC-502",
+              meta: "Private Security • Venue & Patrol Vetting",
+              summary: "Tracks vetting and licensing for private security personnel, event stewards, and alarm firms.",
+              records: [
+                { label: "Roster Check", value: "Event security badge verification — Active" },
+                { label: "Requirement", value: "Background & training certificate validation" },
+                { label: "Desk", value: "Commercial Security Licensing" }
+              ]
+            },
+            {
+              name: "Driver & Transport Permits",
+              code: "LIC-503",
+              meta: "Heavy Vehicles • Taxi & Tour Endorsements",
+              summary: "Covers commercial driving endorsements, passenger transport permits, and special load escorts.",
+              records: [
+                { label: "Category D/E", value: "Coach & heavy freight endorsement status lookup" },
+                { label: "Special Load", value: "Oversized transport route clearance log" },
+                { label: "Desk", value: "Transport & Driver Permits" }
+              ]
+            },
+            {
+              name: "Special Event Authorizations",
+              code: "LIC-504",
+              meta: "Public Gatherings • Street Closures",
+              summary: "Coordinates permits for parades, sporting events, filming, and public assemblies.",
+              records: [
+                { label: "Event #77", value: "City marathon traffic & marshal plan — Approved" },
+                { label: "Event #82", value: "Harbor fireworks & crowd safety plan — Pending" },
+                { label: "Desk", value: "Public Events & Permits" }
+              ]
+            }
           ]
         },
         {
           title: "COMPLAINT RECEPTION",
           subcategories: [
-            "Citizen Reports",
-            "Internal Review Intake",
-            "Witness Statements",
-            "Case Status & Follow-up"
+            {
+              name: "Citizen Reports",
+              code: "CMP-601",
+              meta: "Intake Desk • Public Submissions",
+              summary: "Logs non-emergency reports and inquiries submitted by citizens at stations or online.",
+              records: [
+                { label: "Report #1204", value: "Lost property & bicycle theft report — Assigned" },
+                { label: "Report #1211", value: "Neighborhood noise & disturbance log — Reviewed" },
+                { label: "Desk", value: "Front Desk & Intake" }
+              ]
+            },
+            {
+              name: "Internal Review Intake",
+              code: "CMP-602",
+              meta: "Oversight • Conduct & Service Reviews",
+              summary: "Registers formal complaints or review requests concerning service delivery or conduct.",
+              records: [
+                { label: "Intake #88", value: "Service response inquiry — Acknowledged & logged" },
+                { label: "Procedure", value: "Impartial review & documentation protocol" },
+                { label: "Desk", value: "Internal Standards & Review" }
+              ]
+            },
+            {
+              name: "Witness Statements",
+              code: "CMP-603",
+              meta: "Recorded Accounts • Attachments",
+              summary: "Organizes witness contact records, formal statements, and supplemental notes tied to cases.",
+              records: [
+                { label: "Statement #305", value: "Traffic incident witness account — Transcribed" },
+                { label: "Statement #312", value: "Commercial break-in witness follow-up — Scheduled" },
+                { label: "Desk", value: "Case Support & Intake" }
+              ]
+            },
+            {
+              name: "Case Status & Follow-up",
+              code: "CMP-604",
+              meta: "Citizen Updates • Pending Callbacks",
+              summary: "Tracks follow-up callbacks, status letters, and case progression updates for complainants.",
+              records: [
+                { label: "Follow-up", value: "14 pending status updates scheduled for this week" },
+                { label: "SLA", value: "Initial receipt confirmation within 24 hours" },
+                { label: "Desk", value: "Citizen Liaison" }
+              ]
+            }
           ]
         },
         {
           title: "PERSONAL PROTECTION",
           subcategories: [
-            "Threat Assessments",
-            "Protective Details",
-            "Witness Security",
-            "Restraining & Safety Orders"
+            {
+              name: "Threat Assessments",
+              code: "PRT-701",
+              meta: "Risk Evaluation • Protective Analysis",
+              summary: "Structured threat and vulnerability assessments supporting protective measures and patrol awareness.",
+              records: [
+                { label: "Assessment #41", value: "Visiting delegation security briefing — Completed" },
+                { label: "Rating Scale", value: "Low / Moderate / Elevated / High risk matrix" },
+                { label: "Unit", value: "Protective Intelligence" }
+              ]
+            },
+            {
+              name: "Protective Details",
+              code: "PRT-702",
+              meta: "Escort & Dignitary Security",
+              summary: "Schedules and coordinates close protection, route reconnaissance, and venue security.",
+              records: [
+                { label: "Detail #19", value: "State visit motorcade & route check — Active" },
+                { label: "Advance Team", value: "Site ingress/egress check completed" },
+                { label: "Unit", value: "Personal Protection Detail" }
+              ]
+            },
+            {
+              name: "Witness Security",
+              code: "PRT-703",
+              meta: "Confidential Safeguards • Case Support",
+              summary: "Coordinates confidentiality measures and safety plans for protected witnesses.",
+              records: [
+                { label: "Protocol", value: "Restricted identity & contact routing active" },
+                { label: "Check-in", value: "Daily welfare check scheduled" },
+                { label: "Unit", value: "Witness Protection Liaison" }
+              ]
+            },
+            {
+              name: "Restraining & Safety Orders",
+              code: "PRT-704",
+              meta: "Court Orders • Active Monitoring",
+              summary: "Tracks active restraining and safety orders, service confirmations, and patrol notifications.",
+              records: [
+                { label: "Registry", value: "Active safety orders synced with patrol dispatch" },
+                { label: "Alert Rule", value: "Immediate priority dispatch on breach report" },
+                { label: "Unit", value: "Family & Safety Protection" }
+              ]
+            }
           ]
         },
         {
           title: "INTERNATIONAL POLICE",
           subcategories: [
-            "Interpol National Bureau",
-            "Extradition & Warrants",
-            "Foreign Embassy Liaison",
-            "Overseas Investigations"
+            {
+              name: "Interpol National Bureau",
+              code: "INT-801",
+              meta: "NCB Desk • Global Notices & Queries",
+              summary: "National Central Bureau interface for international police notices, queries, and cross-border checks.",
+              records: [
+                { label: "NCB Queue", value: "12 international trace & identity requests processed" },
+                { label: "Comms", value: "24/7 I-24/7 encrypted network link active" },
+                { label: "Bureau", value: "Interpol National Central Bureau" }
+              ]
+            },
+            {
+              name: "Extradition & Warrants",
+              code: "INT-802",
+              meta: "Judicial Coordination • Warrant Docket",
+              summary: "Tracks international arrest warrants, extradition requests, and legal coordination steps.",
+              records: [
+                { label: "Docket #64", value: "Extradition documentation packet — Under legal review" },
+                { label: "Docket #69", value: "International warrant alert — Verified" },
+                { label: "Bureau", value: "Judicial & Warrant Liaison" }
+              ]
+            },
+            {
+              name: "Foreign Embassy Liaison",
+              code: "INT-803",
+              meta: "Diplomatic Missions • Consular Desk",
+              summary: "Maintains communication channels with foreign embassies and consular officers regarding nationals.",
+              records: [
+                { label: "Consular Note", value: "Routine consular notification protocol — Current" },
+                { label: "Directory", value: "Diplomatic mission duty contacts verified" },
+                { label: "Bureau", value: "Diplomatic Liaison" }
+              ]
+            },
+            {
+              name: "Overseas Investigations",
+              code: "INT-804",
+              meta: "Mutual Legal Assistance • Case Support",
+              summary: "Supports investigations with overseas evidence requests, joint inquiries, and case coordination.",
+              records: [
+                { label: "Case #INT-209", value: "Cross-border fraud inquiry — Assistance requested" },
+                { label: "Case #INT-215", value: "Stolen vehicle recovery coordination — Ongoing" },
+                { label: "Bureau", value: "International Investigations" }
+              ]
+            }
           ]
         }
-      ];
-
-      const TILES_LIST = [
-        "DISTRICTS",
-        "POLICE OFFICERS",
-        "ARCHIVES",
-        "ELECTRONIC NOTICES",
-        "LAW",
-        "EUROPEAN POLICE",
-        "LICENSE",
-        "COMPLAINT RECEPTION",
-        "PERSONAL PROTECTION",
-        "INTERNATIONAL POLICE"
       ];
 
       const loginView = document.getElementById("login-view");
@@ -904,25 +1839,503 @@
       const districtsLabel = document.getElementById("districts-label");
       const districtsToggle = document.getElementById("districts-toggle");
       const districtsSection = document.getElementById("districts-section");
+      const districtsListEl = document.getElementById("districts-list");
+
       const officersLabel = document.getElementById("officers-label");
       const officersToggle = document.getElementById("officers-toggle");
       const officersSection = document.getElementById("officers-section");
+      const officersListEl = document.getElementById("officers-list");
+
       const categoriesContainer = document.getElementById("sidebar-categories");
       const tilesGrid = document.getElementById("tiles-grid");
+      const subviewHeader = document.getElementById("subview-header");
+      const subviewBreadcrumb = document.getElementById("subview-breadcrumb");
+      const subviewHeading = document.getElementById("subview-heading");
+      const backToHomeBtn = document.getElementById("back-to-home-btn");
+      const dossierPanel = document.getElementById("dossier-panel");
+      const dossierCode = document.getElementById("dossier-code");
+      const dossierTitle = document.getElementById("dossier-title");
+      const dossierSummary = document.getElementById("dossier-summary");
+      const dossierRecords = document.getElementById("dossier-records");
+
+      const navMail = document.getElementById("nav-mail");
+      const mailWorkspace = document.getElementById("mail-workspace");
+      const mailUserHeading = document.getElementById("mail-user-heading");
+      const mailComposeBtn = document.getElementById("mail-compose-btn");
+      const mailExitBtn = document.getElementById("mail-exit-btn");
+      const mailTabInbox = document.getElementById("mail-tab-inbox");
+      const mailTabSent = document.getElementById("mail-tab-sent");
+      const mailMessageList = document.getElementById("mail-message-list");
+      const mailReaderView = document.getElementById("mail-reader-view");
+      const mailReaderSubject = document.getElementById("mail-reader-subject");
+      const mailReaderFrom = document.getElementById("mail-reader-from");
+      const mailReaderTo = document.getElementById("mail-reader-to");
+      const mailReaderDate = document.getElementById("mail-reader-date");
+      const mailReaderBody = document.getElementById("mail-reader-body");
+      const mailComposeForm = document.getElementById("mail-compose-form");
+      const mailToSelect = document.getElementById("mail-to-select");
+      const mailSubjectInput = document.getElementById("mail-subject-input");
+      const mailBodyInput = document.getElementById("mail-body-input");
+      const mailCancelComposeBtn = document.getElementById("mail-cancel-compose-btn");
+      const mailStatusBanner = document.getElementById("mail-status-banner");
+
+      const ALL_OFFICERS = [
+        "Arnar Víglundsson",
+        "Birta Bjarnadóttir",
+        "Guðni Halldórsson",
+        "Henrik Henriksson",
+        "Atli Sigurðsson",
+        "Esther Jónsdóttir"
+      ];
+
+      let currentOfficerName = "OFFICER";
+      let isMailOpen = false;
+      let currentMailFolder = "inbox"; // "inbox" or "sent"
+      let selectedMailId = null;
+      const officerMailboxes = {};
+
+      function getColleague(officerName, offset) {
+        const idx = ALL_OFFICERS.indexOf(officerName);
+        if (idx === -1) return ALL_OFFICERS[offset % ALL_OFFICERS.length];
+        return ALL_OFFICERS[(idx + offset) % ALL_OFFICERS.length];
+      }
+
+      function createInitialMailboxForOfficer(officerName) {
+        const colleagueA = getColleague(officerName, 1);
+        const colleagueB = getColleague(officerName, 2);
+        const colleagueC = getColleague(officerName, 3);
+
+        return {
+          inbox: [
+            {
+              id: "in-1",
+              from: colleagueA,
+              to: officerName,
+              date: "Today, 09:15",
+              subject: "Shift Handover & Harbor Patrol Briefing",
+              preview: "Morning shift notes from the waterfront sector and traffic control...",
+              body: "Hello " + officerName + ",\n\nHere is the quick handover note for today's rotation:\n- Harbor perimeter and commercial dock gates are clear.\n- Minor traffic congestion reported near Austurstræti during morning delivery hours.\n- Updated patrol notes have been filed under Archives > Incident Logs.\n\nBest,\n" + colleagueA,
+              unread: true
+            },
+            {
+              id: "in-2",
+              from: "District Dispatch Desk",
+              to: officerName,
+              date: "Today, 07:50",
+              subject: "Electronic Notice #NTC-201 — Road & Weather Advisory",
+              preview: "Updated regional advisory posted for southern and coastal routes...",
+              body: "Attn: " + officerName + "\n\nA new public and patrol advisory has been logged under Electronic Notices > Public Advisories regarding gusty coastal winds and road surface checks.\n\nPlease review before heading out on route assignments.\n\n— District Dispatch Desk",
+              unread: true
+            },
+            {
+              id: "in-3",
+              from: colleagueB,
+              to: officerName,
+              date: "Yesterday, 16:40",
+              subject: "Evidence Locker Verification — Case #2026-0418",
+              preview: "Digital media drive logged and sealed in Vault B-12...",
+              body: "Hi " + officerName + ",\n\nThe encrypted dashcam drive for CASE-2026-0418 has been indexed under Evidence Index (tag EV-8841) with custody signatures complete.\n\nLet me know if you need the dossier summary for your review.\n\nRegards,\n" + colleagueB,
+              unread: false
+            },
+            {
+              id: "in-4",
+              from: colleagueC,
+              to: officerName,
+              date: "Dec 12, 14:10",
+              subject: "Community & Complaint Intake Summary",
+              preview: "Two citizen reports logged at front desk for routine follow-up...",
+              body: "Hello " + officerName + ",\n\nTwo non-emergency citizen reports (#1204 and #1211) were received at intake and added to the Complaint Reception queue.\n\nNo urgent dispatch action required at this time.\n\n" + colleagueC,
+              unread: false
+            }
+          ],
+          sent: [
+            {
+              id: "sent-1",
+              from: officerName,
+              to: colleagueA,
+              date: "Yesterday, 11:20",
+              subject: "Re: Routine Patrol Allocation",
+              preview: "Confirmed coverage for afternoon district check-in...",
+              body: "Hi " + colleagueA + ",\n\nConfirmed—I will cover the afternoon check-in and update the shift log before end of watch.\n\n" + officerName,
+              unread: false
+            }
+          ]
+        };
+      }
+
+      function ensureMailbox(officerName) {
+        const key = officerName || "OFFICER";
+        if (!officerMailboxes[key]) {
+          officerMailboxes[key] = createInitialMailboxForOfficer(key);
+        }
+        return officerMailboxes[key];
+      }
+
+      function hideMailStatus() {
+        mailStatusBanner.classList.remove("visible");
+        mailStatusBanner.textContent = "";
+      }
+
+      function showMailStatus(text) {
+        mailStatusBanner.textContent = text;
+        mailStatusBanner.classList.add("visible");
+      }
+
+      function setComposeMode(openCompose) {
+        hideMailStatus();
+        if (openCompose) {
+          mailReaderView.style.display = "none";
+          mailComposeForm.classList.add("visible");
+          mailToSelect.focus();
+        } else {
+          mailComposeForm.classList.remove("visible");
+          mailReaderView.style.display = "block";
+        }
+      }
+
+      function renderSelectedMessage() {
+        const box = ensureMailbox(currentOfficerName);
+        const list = currentMailFolder === "sent" ? box.sent : box.inbox;
+        const msg = list.find((m) => m.id === selectedMailId) || list[0] || null;
+
+        if (!msg) {
+          mailReaderSubject.textContent = currentMailFolder === "sent" ? "No sent messages yet" : "Inbox is empty";
+          mailReaderFrom.textContent = "";
+          mailReaderTo.textContent = "";
+          mailReaderDate.textContent = "";
+          mailReaderBody.textContent = currentMailFolder === "sent"
+            ? "Messages you compose and send will appear here."
+            : "There are no messages in this folder.";
+          return;
+        }
+
+        selectedMailId = msg.id;
+        msg.unread = false;
+        mailReaderSubject.textContent = msg.subject;
+        mailReaderFrom.textContent = "From: " + msg.from;
+        mailReaderTo.textContent = "To: " + msg.to;
+        mailReaderDate.textContent = msg.date;
+        mailReaderBody.textContent = msg.body;
+      }
+
+      function renderMailList() {
+        const box = ensureMailbox(currentOfficerName);
+        const list = currentMailFolder === "sent" ? box.sent : box.inbox;
+
+        mailTabInbox.classList.toggle("active", currentMailFolder === "inbox");
+        mailTabSent.classList.toggle("active", currentMailFolder === "sent");
+
+        if (!list.some((m) => m.id === selectedMailId)) {
+          selectedMailId = list[0] ? list[0].id : null;
+        }
+
+        mailMessageList.innerHTML = "";
+
+        if (list.length === 0) {
+          const emptyLi = document.createElement("li");
+          emptyLi.className = "mail-message-item";
+          emptyLi.textContent = currentMailFolder === "sent" ? "No sent messages." : "No messages in inbox.";
+          mailMessageList.appendChild(emptyLi);
+          renderSelectedMessage();
+          return;
+        }
+
+        list.forEach((msg) => {
+          const li = document.createElement("li");
+          li.className = "mail-message-item" + (msg.id === selectedMailId ? " selected" : "") + (msg.unread ? " unread" : "");
+
+          const topDiv = document.createElement("div");
+          topDiv.className = "mail-msg-top";
+
+          const peerSpan = document.createElement("span");
+          peerSpan.className = "mail-msg-peer";
+          peerSpan.textContent = currentMailFolder === "sent" ? "To: " + msg.to : "From: " + msg.from;
+
+          const timeSpan = document.createElement("span");
+          timeSpan.className = "mail-msg-time";
+          timeSpan.textContent = msg.date;
+
+          topDiv.appendChild(peerSpan);
+          topDiv.appendChild(timeSpan);
+
+          const subjDiv = document.createElement("div");
+          subjDiv.className = "mail-msg-subject";
+          subjDiv.textContent = msg.subject;
+
+          const prevDiv = document.createElement("div");
+          prevDiv.className = "mail-msg-preview";
+          prevDiv.textContent = msg.preview;
+
+          li.appendChild(topDiv);
+          li.appendChild(subjDiv);
+          li.appendChild(prevDiv);
+
+          li.addEventListener("click", function () {
+            selectedMailId = msg.id;
+            msg.unread = false;
+            setComposeMode(false);
+            renderMailList();
+            renderSelectedMessage();
+          });
+
+          mailMessageList.appendChild(li);
+        });
+
+        renderSelectedMessage();
+      }
+
+      function openMailWorkspace() {
+        isMailOpen = true;
+        subviewHeader.classList.remove("visible");
+        tilesGrid.style.display = "none";
+        hideDossierPanel();
+        hideMailStatus();
+        mailWorkspace.classList.add("visible");
+        mailUserHeading.textContent = currentOfficerName + " — Inbox";
+        currentMailFolder = "inbox";
+        const box = ensureMailbox(currentOfficerName);
+        selectedMailId = box.inbox[0] ? box.inbox[0].id : null;
+        setComposeMode(false);
+        renderMailList();
+      }
+
+      function closeMailWorkspace() {
+        isMailOpen = false;
+        mailWorkspace.classList.remove("visible");
+        tilesGrid.style.display = "grid";
+        hideMailStatus();
+      }
+
+      let currentViewMode = "main";
+      let activeCategoryTitle = "";
+
+      function findCategoryByTitle(title) {
+        return CATEGORY_DATA.find((c) => c.title.toUpperCase() === String(title).toUpperCase()) || null;
+      }
+
+      function buildFallbackSubcategory(categoryTitle, subName) {
+        const prefix = categoryTitle.slice(0, 3).toUpperCase();
+        return {
+          name: subName,
+          code: prefix + "-REF",
+          meta: categoryTitle + " • Operational Subcategory",
+          summary: "Operational reference view for \"" + subName + "\" under " + categoryTitle + ". Contains sample status notes and routine log entries for the fictional police portal.",
+          records: [
+            { label: "Unit Assignment", value: categoryTitle + " — Active Duty Queue" },
+            { label: "Status", value: "Standard monitoring and routine documentation" },
+            { label: "Last Updated", value: "Current shift log synced" }
+          ]
+        };
+      }
+
+      function hideDossierPanel() {
+        dossierPanel.classList.remove("visible");
+      }
+
+      function showSubcategoryDossier(categoryTitle, subName) {
+        const catObj = findCategoryByTitle(categoryTitle);
+        let detail = null;
+        if (catObj && Array.isArray(catObj.subcategories)) {
+          detail = catObj.subcategories.find((s) => s.name === subName) || null;
+        }
+        if (!detail) {
+          detail = buildFallbackSubcategory(categoryTitle, subName);
+        }
+
+        dossierCode.textContent = detail.code + " • " + categoryTitle;
+        dossierTitle.textContent = detail.name;
+        dossierSummary.textContent = detail.summary;
+        dossierRecords.innerHTML = "";
+
+        detail.records.forEach((rec) => {
+          const item = document.createElement("li");
+          const strong = document.createElement("strong");
+          strong.textContent = rec.label;
+          item.appendChild(strong);
+          item.appendChild(document.createTextNode(rec.value));
+          dossierRecords.appendChild(item);
+        });
+
+        dossierPanel.classList.add("visible");
+      }
+
+      function renderMainDashboardTiles() {
+        closeMailWorkspace();
+        currentViewMode = "main";
+        activeCategoryTitle = "";
+        subviewHeader.classList.remove("visible");
+        hideDossierPanel();
+        tilesGrid.innerHTML = "";
+
+        CATEGORY_DATA.forEach((cat) => {
+          const tile = document.createElement("div");
+          tile.className = "tile-card";
+          tile.setAttribute("role", "button");
+          tile.setAttribute("tabindex", "0");
+
+          const titleSpan = document.createElement("span");
+          titleSpan.className = "tile-title";
+          titleSpan.textContent = cat.title;
+
+          tile.appendChild(titleSpan);
+
+          function openCat() {
+            renderSubcategoryDashboard(cat.title);
+          }
+
+          tile.addEventListener("click", openCat);
+          tile.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openCat();
+            }
+          });
+
+          tilesGrid.appendChild(tile);
+        });
+      }
+
+      function renderSubcategoryDashboard(categoryTitle, selectedSubName) {
+        const catObj = findCategoryByTitle(categoryTitle);
+        if (!catObj) return;
+
+        closeMailWorkspace();
+        currentViewMode = "category";
+        activeCategoryTitle = catObj.title;
+        subviewHeader.classList.add("visible");
+        subviewBreadcrumb.textContent = "DASHBOARD / " + catObj.title;
+        subviewHeading.textContent = catObj.title + " — SUBCATEGORIES";
+        hideDossierPanel();
+        tilesGrid.innerHTML = "";
+
+        catObj.subcategories.forEach((sub) => {
+          const tile = document.createElement("div");
+          tile.className = "tile-card";
+          tile.setAttribute("role", "button");
+          tile.setAttribute("tabindex", "0");
+
+          const titleSpan = document.createElement("span");
+          titleSpan.className = "tile-title";
+          titleSpan.textContent = sub.name;
+
+          tile.appendChild(titleSpan);
+
+          function selectSub() {
+            showSubcategoryDossier(catObj.title, sub.name);
+          }
+
+          tile.addEventListener("click", selectSub);
+          tile.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectSub();
+            }
+          });
+
+          tilesGrid.appendChild(tile);
+        });
+
+        if (selectedSubName) {
+          showSubcategoryDossier(catObj.title, selectedSubName);
+        }
+      }
 
       function collapseTopSections() {
         districtsSection.classList.add("collapsed");
         officersSection.classList.add("collapsed");
       }
 
-      function renderCategoriesAndTiles() {
-        categoriesContainer.innerHTML = "";
-        tilesGrid.innerHTML = "";
+      navMail.addEventListener("click", function (event) {
+        event.preventDefault();
+        openMailWorkspace();
+      });
 
-        MAIN_CATEGORIES.forEach((cat, idx) => {
+      mailComposeBtn.addEventListener("click", function () {
+        mailToSelect.value = "";
+        mailSubjectInput.value = "";
+        mailBodyInput.value = "";
+        setComposeMode(true);
+      });
+
+      mailCancelComposeBtn.addEventListener("click", function () {
+        setComposeMode(false);
+        renderSelectedMessage();
+      });
+
+      mailExitBtn.addEventListener("click", function () {
+        renderMainDashboardTiles();
+      });
+
+      mailTabInbox.addEventListener("click", function () {
+        currentMailFolder = "inbox";
+        const box = ensureMailbox(currentOfficerName);
+        selectedMailId = box.inbox[0] ? box.inbox[0].id : null;
+        setComposeMode(false);
+        renderMailList();
+      });
+
+      mailTabSent.addEventListener("click", function () {
+        currentMailFolder = "sent";
+        const box = ensureMailbox(currentOfficerName);
+        selectedMailId = box.sent[0] ? box.sent[0].id : null;
+        setComposeMode(false);
+        renderMailList();
+      });
+
+      mailComposeForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const recipient = mailToSelect.value.trim();
+        const subject = mailSubjectInput.value.trim();
+        const bodyText = mailBodyInput.value.trim();
+        if (!recipient || !subject || !bodyText) return;
+
+        const nowLabel = "Just now";
+        const newSentMsg = {
+          id: "sent-" + Date.now(),
+          from: currentOfficerName,
+          to: recipient,
+          date: nowLabel,
+          subject: subject,
+          preview: bodyText.slice(0, 72),
+          body: bodyText,
+          unread: false
+        };
+
+        const senderBox = ensureMailbox(currentOfficerName);
+        senderBox.sent.unshift(newSentMsg);
+
+        // If recipient is another officer in the portal, deliver a copy to their simulated inbox too
+        if (ALL_OFFICERS.includes(recipient)) {
+          const recipientBox = ensureMailbox(recipient);
+          recipientBox.inbox.unshift({
+            id: "in-" + Date.now(),
+            from: currentOfficerName,
+            to: recipient,
+            date: nowLabel,
+            subject: subject,
+            preview: bodyText.slice(0, 72),
+            body: bodyText,
+            unread: true
+          });
+        }
+
+        currentMailFolder = "sent";
+        selectedMailId = newSentMsg.id;
+        mailToSelect.value = "";
+        mailSubjectInput.value = "";
+        mailBodyInput.value = "";
+        setComposeMode(false);
+        renderMailList();
+        showMailStatus("Message sent to " + recipient + " (simulated local delivery).");
+      });
+
+      function renderSidebarCategories() {
+        categoriesContainer.innerHTML = "";
+
+        CATEGORY_DATA.slice(2).forEach((cat, idx) => {
           const li = document.createElement("li");
           li.className = "category-item";
-          li.dataset.categoryIndex = String(idx);
+          li.dataset.categoryIndex = String(idx + 2);
 
           const row = document.createElement("div");
           row.className = "category-row";
@@ -951,15 +2364,19 @@
           });
 
           labelBtn.addEventListener("click", function () {
-            toggleItemOpen();
+            renderSubcategoryDashboard(cat.title);
           });
 
           const subList = document.createElement("ul");
           subList.className = "subcategory-list";
 
-          cat.subcategories.forEach((subName) => {
+          cat.subcategories.forEach((sub) => {
             const subLi = document.createElement("li");
-            subLi.textContent = subName;
+            subLi.textContent = sub.name;
+            subLi.addEventListener("click", function (e) {
+              e.stopPropagation();
+              renderSubcategoryDashboard(cat.title, sub.name);
+            });
             subList.appendChild(subLi);
           });
 
@@ -968,20 +2385,6 @@
           li.appendChild(row);
           li.appendChild(subList);
           categoriesContainer.appendChild(li);
-        });
-
-        TILES_LIST.forEach((tileTitle) => {
-          const tile = document.createElement("div");
-          tile.className = "tile-card";
-          tile.setAttribute("role", "button");
-          tile.setAttribute("tabindex", "0");
-
-          const titleSpan = document.createElement("span");
-          titleSpan.className = "tile-title";
-          titleSpan.textContent = tileTitle;
-
-          tile.appendChild(titleSpan);
-          tilesGrid.appendChild(tile);
         });
       }
 
@@ -1029,10 +2432,13 @@
 
       function showDashboard(officerName) {
         const finalName = officerName && officerName.trim() ? officerName.trim() : "OFFICER";
+        currentOfficerName = finalName;
+        ensureMailbox(finalName);
         loggedInUsernameEl.textContent = finalName;
         loginView.style.display = "none";
         dashboardView.style.display = "flex";
         collapseAllCategories();
+        renderMainDashboardTiles();
         try {
           sessionStorage.setItem(STORAGE_USER_KEY, finalName);
         } catch (e) {}
@@ -1068,10 +2474,15 @@
       navHome.addEventListener("click", function (event) {
         event.preventDefault();
         collapseAllCategories();
+        renderMainDashboardTiles();
+      });
+
+      backToHomeBtn.addEventListener("click", function () {
+        renderMainDashboardTiles();
       });
 
       districtsLabel.addEventListener("click", function () {
-        districtsSection.classList.toggle("collapsed");
+        renderSubcategoryDashboard("DISTRICTS");
       });
 
       districtsToggle.addEventListener("click", function (e) {
@@ -1080,7 +2491,7 @@
       });
 
       officersLabel.addEventListener("click", function () {
-        officersSection.classList.toggle("collapsed");
+        renderSubcategoryDashboard("POLICE OFFICERS");
       });
 
       officersToggle.addEventListener("click", function (e) {
@@ -1088,7 +2499,22 @@
         officersSection.classList.toggle("collapsed");
       });
 
-      renderCategoriesAndTiles();
+      districtsListEl.querySelectorAll("li").forEach((li) => {
+        li.addEventListener("click", function () {
+          const subName = li.dataset.sub || li.textContent.trim();
+          renderSubcategoryDashboard("DISTRICTS", subName);
+        });
+      });
+
+      officersListEl.querySelectorAll("li").forEach((li) => {
+        li.addEventListener("click", function () {
+          const subName = li.dataset.sub || li.textContent.trim();
+          renderSubcategoryDashboard("POLICE OFFICERS", subName);
+        });
+      });
+
+      renderSidebarCategories();
+      renderMainDashboardTiles();
       collapseTopSections();
 
       const urlOfficer = getOfficerFromUrl();
@@ -1111,3 +2537,4 @@
   </script>
 </body>
 </html>
+```[cite: 19]
