@@ -537,10 +537,154 @@
     }
 
     /* ================= MAIL VIEW ================= */
+    .dashboard-body.mail-mode .sidebar-directory-wrap {
+      display: none;
+    }
+
+    .mail-sidebar-nav {
+      display: none;
+      flex-direction: column;
+      height: 100%;
+      padding: 16px 0 24px;
+    }
+
+    .dashboard-body.mail-mode .mail-sidebar-nav {
+      display: flex;
+    }
+
+    .mail-sidebar-compose-wrap {
+      padding: 0 16px 14px;
+      border-bottom: 1px solid var(--sidebar-divider);
+      margin-bottom: 8px;
+    }
+
+    .mail-compose-primary-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(150deg, #182c78 0%, #1d3996 52%, #12215c 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      box-shadow: 0 3px 8px rgba(16, 32, 92, 0.2);
+    }
+
+    .mail-compose-primary-btn:hover {
+      background: linear-gradient(150deg, #223ca0 0%, #284dc4 52%, #182c78 100%);
+    }
+
+    .mail-folder-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mail-folder-item {
+      border-bottom: 1px solid rgba(194, 202, 214, 0.65);
+    }
+
+    .mail-folder-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      padding: 11px 16px 11px 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #182336;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .mail-folder-btn:hover {
+      background-color: var(--sidebar-hover);
+      color: #15318a;
+    }
+
+    .mail-folder-btn.active {
+      background-color: #d4def2;
+      color: #132569;
+      font-weight: 700;
+      border-left: 4px solid #1c368f;
+      padding-left: 14px;
+    }
+
+    .mail-folder-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mail-folder-icon {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      color: #36496b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mail-folder-btn.active .mail-folder-icon {
+      color: #132569;
+    }
+
+    .mail-folder-badge {
+      font-size: 11px;
+      font-weight: 700;
+      background-color: #cfd7e6;
+      color: #182336;
+      padding: 2px 7px;
+      border-radius: 10px;
+      min-width: 22px;
+      text-align: center;
+    }
+
+    .mail-folder-btn.active .mail-folder-badge {
+      background-color: #1c368f;
+      color: #ffffff;
+    }
+
+    .mail-sidebar-footer {
+      margin-top: auto;
+      padding: 16px 16px 0;
+    }
+
+    .mail-back-portal-btn {
+      width: 100%;
+      background: #dce2ec;
+      color: #182336;
+      border: 1px solid #b8c2d1;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    .mail-back-portal-btn:hover {
+      background: #cfd7e3;
+      color: #132569;
+    }
+
     .mail-workspace {
       display: none;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
       width: 100%;
     }
 
@@ -554,7 +698,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 14px;
-      padding: 14px 18px;
+      padding: 13px 18px;
       background: linear-gradient(90deg, #132569 0%, #1c368f 65%, #152973 100%);
       color: #ffffff;
       border: 1px solid #0e1d54;
@@ -599,6 +743,9 @@
       text-transform: uppercase;
       cursor: pointer;
       border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .mail-btn:hover {
@@ -615,52 +762,47 @@
       background: #d8dee8;
     }
 
+    .mail-btn.danger {
+      background: #f5e6e6;
+      color: #7a1c1c;
+      border: 1px solid #d9b0b0;
+    }
+
+    .mail-btn.danger:hover {
+      background: #ecd3d3;
+    }
+
     .mail-grid {
       display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 20px;
+      grid-template-columns: 350px 1fr;
+      gap: 18px;
       align-items: start;
     }
 
-    .mail-sidebar-card {
+    .mail-list-card {
       background-color: #f4f6fa;
       border: 1px solid #cfd6e0;
       display: flex;
       flex-direction: column;
     }
 
-    .mail-folder-tabs {
-      display: flex;
-      border-bottom: 1px solid #cfd6e0;
+    .mail-list-header {
+      padding: 10px 14px;
       background-color: #e7eaef;
-    }
-
-    .mail-folder-tab {
-      flex: 1;
-      background: transparent;
-      border: none;
-      border-right: 1px solid #cfd6e0;
-      padding: 10px 8px;
+      border-bottom: 1px solid #cfd6e0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.4px;
       color: #182336;
-      cursor: pointer;
-    }
-
-    .mail-folder-tab:last-child {
-      border-right: none;
-    }
-
-    .mail-folder-tab.active {
-      background: #1c368f;
-      color: #ffffff;
     }
 
     .mail-message-list {
       list-style: none;
-      max-height: 460px;
+      max-height: 520px;
       overflow-y: auto;
     }
 
@@ -698,6 +840,21 @@
       color: #4a5b7a;
     }
 
+    .mail-msg-peer-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .mail-unread-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #1d3996;
+      flex-shrink: 0;
+    }
+
     .mail-msg-peer {
       font-weight: 700;
       color: #1c2838;
@@ -731,7 +888,7 @@
       background-color: #ffffff;
       border: 1px solid #cfd6e0;
       padding: 20px 22px;
-      min-height: 360px;
+      min-height: 400px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -742,13 +899,27 @@
       padding-bottom: 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
+    }
+
+    .mail-reader-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .mail-reader-subject {
       font-size: 20px;
       font-weight: 700;
       color: #152b5c;
+    }
+
+    .mail-reader-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .mail-reader-meta {
@@ -1183,55 +1354,142 @@
       <a class="logout-link" id="logout-btn">Log out</a>
     </nav>
 
-    <div class="dashboard-body">
+    <div class="dashboard-body" id="dashboard-body">
       <aside class="sidebar" aria-label="Sidebar Directory">
-        <div class="sidebar-section collapsed" id="districts-section">
-          <div class="sidebar-section-row">
-            <div class="sidebar-section-header" id="districts-label">
-              <span>DISTRICTS</span>
+        <div class="sidebar-directory-wrap" id="sidebar-directory-wrap">
+          <div class="sidebar-section collapsed" id="districts-section">
+            <div class="sidebar-section-row">
+              <div class="sidebar-section-header" id="districts-label">
+                <span>DISTRICTS</span>
+              </div>
+              <button type="button" class="sidebar-section-toggle" id="districts-toggle" aria-label="Toggle DISTRICTS">
+                <span class="sidebar-chevron">&#8964;</span>
+              </button>
             </div>
-            <button type="button" class="sidebar-section-toggle" id="districts-toggle" aria-label="Toggle DISTRICTS">
-              <span class="sidebar-chevron">&#8964;</span>
-            </button>
+            <ul class="sidebar-section-list" id="districts-list">
+              <li class="active-district" data-sub="Lögreglan á höfuðborgarsvæðinu">Lögreglan á höfuðborgarsvæðinu</li>
+              <li data-sub="Lögreglan á Suðurnesjum">Lögreglan á Suðurnesjum</li>
+              <li data-sub="Lögreglan í Vestmannaeyjum">Lögreglan í Vestmannaeyjum</li>
+              <li data-sub="Lögreglan á Suðurlandi">Lögreglan á Suðurlandi</li>
+              <li data-sub="Lögreglan á Austurlandi">Lögreglan á Austurlandi</li>
+              <li data-sub="Lögreglan á Norðurlandi eystra">Lögreglan á Norðurlandi eystra</li>
+              <li data-sub="Lögreglan á Norðurlandi vestra">Lögreglan á Norðurlandi vestra</li>
+              <li data-sub="Lögreglan á Vestfjörðum">Lögreglan á Vestfjörðum</li>
+              <li data-sub="Lögreglan á Vesturlandi">Lögreglan á Vesturlandi</li>
+            </ul>
           </div>
-          <ul class="sidebar-section-list" id="districts-list">
-            <li class="active-district" data-sub="Lögreglan á höfuðborgarsvæðinu">Lögreglan á höfuðborgarsvæðinu</li>
-            <li data-sub="Lögreglan á Suðurnesjum">Lögreglan á Suðurnesjum</li>
-            <li data-sub="Lögreglan í Vestmannaeyjum">Lögreglan í Vestmannaeyjum</li>
-            <li data-sub="Lögreglan á Suðurlandi">Lögreglan á Suðurlandi</li>
-            <li data-sub="Lögreglan á Austurlandi">Lögreglan á Austurlandi</li>
-            <li data-sub="Lögreglan á Norðurlandi eystra">Lögreglan á Norðurlandi eystra</li>
-            <li data-sub="Lögreglan á Norðurlandi vestra">Lögreglan á Norðurlandi vestra</li>
-            <li data-sub="Lögreglan á Vestfjörðum">Lögreglan á Vestfjörðum</li>
-            <li data-sub="Lögreglan á Vesturlandi">Lögreglan á Vesturlandi</li>
-          </ul>
+
+          <div class="sidebar-section collapsed" id="officers-section">
+            <div class="sidebar-section-row">
+              <div class="sidebar-section-header" id="officers-label">
+                <span>POLICE OFFICERS</span>
+              </div>
+              <button type="button" class="sidebar-section-toggle" id="officers-toggle" aria-label="Toggle POLICE OFFICERS">
+                <span class="sidebar-chevron">&#8964;</span>
+              </button>
+            </div>
+            <ul class="sidebar-section-list" id="officers-list">
+              <li data-sub="Commissioner of State Police">Commissioner of State Police</li>
+              <li data-sub="Commissioners of Police">Commissioners of Police</li>
+              <li data-sub="Assistant Superintendents of Police">Assistant Superintendents of Police</li>
+              <li data-sub="Senior police officers">Senior police officers</li>
+              <li data-sub="Chief Wardens">Chief Wardens</li>
+              <li data-sub="Police officers">Police officers</li>
+              <li data-sub="Detectives">Detectives</li>
+              <li data-sub="Wardens">Wardens</li>
+              <li data-sub="Policemen">Policemen</li>
+              <li data-sub="Police trainees">Police trainees</li>
+            </ul>
+          </div>
+
+          <!-- Main Categories (All closed initially; click right toggle to expand subcategories) -->
+          <ul class="category-list" id="sidebar-categories"></ul>
         </div>
 
-        <div class="sidebar-section collapsed" id="officers-section">
-          <div class="sidebar-section-row">
-            <div class="sidebar-section-header" id="officers-label">
-              <span>POLICE OFFICERS</span>
-            </div>
-            <button type="button" class="sidebar-section-toggle" id="officers-toggle" aria-label="Toggle POLICE OFFICERS">
-              <span class="sidebar-chevron">&#8964;</span>
+        <!-- Mail Folders Sidebar (replaces categories list when Mail is active) -->
+        <nav class="mail-sidebar-nav" id="mail-sidebar-nav" aria-label="Mailbox Folders">
+          <div class="mail-sidebar-compose-wrap">
+            <button type="button" class="mail-compose-primary-btn" id="mail-compose-btn">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+                <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5z"/>
+              </svg>
+              <span>New Message</span>
             </button>
           </div>
-          <ul class="sidebar-section-list" id="officers-list">
-            <li data-sub="Commissioner of State Police">Commissioner of State Police</li>
-            <li data-sub="Commissioners of Police">Commissioners of Police</li>
-            <li data-sub="Assistant Superintendents of Police">Assistant Superintendents of Police</li>
-            <li data-sub="Senior police officers">Senior police officers</li>
-            <li data-sub="Chief Wardens">Chief Wardens</li>
-            <li data-sub="Police officers">Police officers</li>
-            <li data-sub="Detectives">Detectives</li>
-            <li data-sub="Wardens">Wardens</li>
-            <li data-sub="Policemen">Policemen</li>
-            <li data-sub="Police trainees">Police trainees</li>
-          </ul>
-        </div>
 
-        <!-- Main Categories (All closed initially; click right toggle to expand subcategories) -->
-        <ul class="category-list" id="sidebar-categories"></ul>
+          <ul class="mail-folder-list" id="mail-folder-list">
+            <li class="mail-folder-item">
+              <button type="button" class="mail-folder-btn active" data-folder="inbox">
+                <span class="mail-folder-left">
+                  <span class="mail-folder-icon" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M4.98 4a.5.5 0 0 0-.39.188L1.54 8H6a.5.5 0 0 1 .5.5 1.5 1.5 0 1 0 3 0A.5.5 0 0 1 10 8h4.46l-3.05-3.812A.5.5 0 0 0 11.02 4H4.98zm9.954 5H10.45a2.5 2.5 0 0 1-4.9 0H1.066l.32 2.562a.5.5 0 0 0 .497.438h12.234a.5.5 0 0 0 .496-.438L14.933 9zM3.809 3.563A1.5 1.5 0 0 1 4.981 3h6.038a1.5 1.5 0 0 1 1.172.563l3.7 4.625a.5.5 0 0 1 .105.374l-.39 3.124A1.5 1.5 0 0 1 14.117 13H1.883a1.5 1.5 0 0 1-1.489-1.314l-.39-3.124a.5.5 0 0 1 .106-.374l3.7-4.625z"/></svg>
+                  </span>
+                  <span>Inbox</span>
+                </span>
+                <span class="mail-folder-badge" id="badge-inbox">0</span>
+              </button>
+            </li>
+            <li class="mail-folder-item">
+              <button type="button" class="mail-folder-btn" data-folder="sent">
+                <span class="mail-folder-left">
+                  <span class="mail-folder-icon" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576 6.636 10.07Zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z"/></svg>
+                  </span>
+                  <span>Sent</span>
+                </span>
+                <span class="mail-folder-badge" id="badge-sent">0</span>
+              </button>
+            </li>
+            <li class="mail-folder-item">
+              <button type="button" class="mail-folder-btn" data-folder="drafts">
+                <span class="mail-folder-left">
+                  <span class="mail-folder-icon" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5h-2z"/></svg>
+                  </span>
+                  <span>Drafts</span>
+                </span>
+                <span class="mail-folder-badge" id="badge-drafts">0</span>
+              </button>
+            </li>
+            <li class="mail-folder-item">
+              <button type="button" class="mail-folder-btn" data-folder="junk">
+                <span class="mail-folder-left">
+                  <span class="mail-folder-icon" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+                  </span>
+                  <span>Junk</span>
+                </span>
+                <span class="mail-folder-badge" id="badge-junk">0</span>
+              </button>
+            </li>
+            <li class="mail-folder-item">
+              <button type="button" class="mail-folder-btn" data-folder="spam">
+                <span class="mail-folder-left">
+                  <span class="mail-folder-icon" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="M11.354 4.646a.5.5 0 0 0-.708 0l-6 6a.5.5 0 0 0 .708.708l6-6a.5.5 0 0 0 0-.708z"/></svg>
+                  </span>
+                  <span>Spam</span>
+                </span>
+                <span class="mail-folder-badge" id="badge-spam">0</span>
+              </button>
+            </li>
+            <li class="mail-folder-item">
+              <button type="button" class="mail-folder-btn" data-folder="deleted">
+                <span class="mail-folder-left">
+                  <span class="mail-folder-icon" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/><path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/></svg>
+                  </span>
+                  <span>Deleted Messages</span>
+                </span>
+                <span class="mail-folder-badge" id="badge-deleted">0</span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="mail-sidebar-footer">
+            <button type="button" class="mail-back-portal-btn" id="mail-exit-btn">&lsaquo; Back to Portal</button>
+          </div>
+        </nav>
       </aside>
 
       <main class="main-content">
@@ -1242,18 +1500,18 @@
               <span class="mail-account-user" id="mail-user-heading">Officer Inbox</span>
             </div>
             <div class="mail-toolbar-actions">
-              <button type="button" class="mail-btn" id="mail-compose-btn">+ Compose Mail</button>
-              <button type="button" class="mail-btn secondary" id="mail-exit-btn">&lsaquo; Back to Dashboard</button>
+              <button type="button" class="mail-btn" id="mail-topbar-compose-btn">+ Compose</button>
+              <button type="button" class="mail-btn secondary" id="mail-topbar-exit-btn">&lsaquo; Back to Dashboard</button>
             </div>
           </div>
 
           <div class="mail-status-banner" id="mail-status-banner"></div>
 
           <div class="mail-grid">
-            <div class="mail-sidebar-card">
-              <div class="mail-folder-tabs" role="tablist" aria-label="Mail Folders">
-                <button type="button" class="mail-folder-tab active" id="mail-tab-inbox" data-folder="inbox">Inbox</button>
-                <button type="button" class="mail-folder-tab" id="mail-tab-sent" data-folder="sent">Sent</button>
+            <div class="mail-list-card">
+              <div class="mail-list-header">
+                <span id="mail-folder-title">INBOX</span>
+                <span id="mail-folder-count">0 messages</span>
               </div>
               <ul class="mail-message-list" id="mail-message-list"></ul>
             </div>
@@ -1261,7 +1519,13 @@
             <div class="mail-detail-card">
               <div id="mail-reader-view">
                 <div class="mail-reader-header">
-                  <h3 class="mail-reader-subject" id="mail-reader-subject">Select a message</h3>
+                  <div class="mail-reader-top-row">
+                    <h3 class="mail-reader-subject" id="mail-reader-subject">Select a message</h3>
+                    <div class="mail-reader-actions" id="mail-reader-actions">
+                      <button type="button" class="mail-btn secondary" id="mail-reply-btn">Reply</button>
+                      <button type="button" class="mail-btn danger" id="mail-delete-btn">Delete</button>
+                    </div>
+                  </div>
                   <div class="mail-reader-meta">
                     <span id="mail-reader-from"></span>
                     <span id="mail-reader-to"></span>
@@ -1333,7 +1597,6 @@
       const STORAGE_USER_KEY = "logreglan_active_officer";
       const AUTOFILL_MASK = "••••••••••••";
 
-      // All 10 categories with populated subcategories and realistic fictional police filler material
       const CATEGORY_DATA = [
         {
           title: "DISTRICTS",
@@ -1858,15 +2121,22 @@
       const dossierSummary = document.getElementById("dossier-summary");
       const dossierRecords = document.getElementById("dossier-records");
 
+      const dashboardBody = document.getElementById("dashboard-body");
       const navMail = document.getElementById("nav-mail");
       const mailWorkspace = document.getElementById("mail-workspace");
       const mailUserHeading = document.getElementById("mail-user-heading");
       const mailComposeBtn = document.getElementById("mail-compose-btn");
+      const mailTopbarComposeBtn = document.getElementById("mail-topbar-compose-btn");
       const mailExitBtn = document.getElementById("mail-exit-btn");
-      const mailTabInbox = document.getElementById("mail-tab-inbox");
-      const mailTabSent = document.getElementById("mail-tab-sent");
+      const mailTopbarExitBtn = document.getElementById("mail-topbar-exit-btn");
+      const mailFolderList = document.getElementById("mail-folder-list");
+      const mailFolderTitle = document.getElementById("mail-folder-title");
+      const mailFolderCount = document.getElementById("mail-folder-count");
       const mailMessageList = document.getElementById("mail-message-list");
       const mailReaderView = document.getElementById("mail-reader-view");
+      const mailReaderActions = document.getElementById("mail-reader-actions");
+      const mailReplyBtn = document.getElementById("mail-reply-btn");
+      const mailDeleteBtn = document.getElementById("mail-delete-btn");
       const mailReaderSubject = document.getElementById("mail-reader-subject");
       const mailReaderFrom = document.getElementById("mail-reader-from");
       const mailReaderTo = document.getElementById("mail-reader-to");
@@ -1879,6 +2149,15 @@
       const mailCancelComposeBtn = document.getElementById("mail-cancel-compose-btn");
       const mailStatusBanner = document.getElementById("mail-status-banner");
 
+      const FOLDER_LABELS = {
+        inbox: "Inbox",
+        sent: "Sent",
+        drafts: "Drafts",
+        junk: "Junk",
+        spam: "Spam",
+        deleted: "Deleted Messages"
+      };
+
       const ALL_OFFICERS = [
         "Arnar Víglundsson",
         "Birta Bjarnadóttir",
@@ -1890,7 +2169,7 @@
 
       let currentOfficerName = "OFFICER";
       let isMailOpen = false;
-      let currentMailFolder = "inbox"; // "inbox" or "sent"
+      let currentMailFolder = "inbox";
       let selectedMailId = null;
       const officerMailboxes = {};
 
@@ -1911,7 +2190,7 @@
               id: "in-1",
               from: colleagueA,
               to: officerName,
-              date: "Today, 09:15",
+              date: "Today 12:37",
               subject: "Shift Handover & Harbor Patrol Briefing",
               preview: "Morning shift notes from the waterfront sector and traffic control...",
               body: "Hello " + officerName + ",\n\nHere is the quick handover note for today's rotation:\n- Harbor perimeter and commercial dock gates are clear.\n- Minor traffic congestion reported near Austurstræti during morning delivery hours.\n- Updated patrol notes have been filed under Archives > Incident Logs.\n\nBest,\n" + colleagueA,
@@ -1921,7 +2200,7 @@
               id: "in-2",
               from: "District Dispatch Desk",
               to: officerName,
-              date: "Today, 07:50",
+              date: "Today 09:15",
               subject: "Electronic Notice #NTC-201 — Road & Weather Advisory",
               preview: "Updated regional advisory posted for southern and coastal routes...",
               body: "Attn: " + officerName + "\n\nA new public and patrol advisory has been logged under Electronic Notices > Public Advisories regarding gusty coastal winds and road surface checks.\n\nPlease review before heading out on route assignments.\n\n— District Dispatch Desk",
@@ -1931,20 +2210,30 @@
               id: "in-3",
               from: colleagueB,
               to: officerName,
-              date: "Yesterday, 16:40",
-              subject: "Evidence Locker Verification — Case #2026-0418",
+              date: "Yesterday",
+              subject: "Evidence Locker Verification — Case #0418",
               preview: "Digital media drive logged and sealed in Vault B-12...",
-              body: "Hi " + officerName + ",\n\nThe encrypted dashcam drive for CASE-2026-0418 has been indexed under Evidence Index (tag EV-8841) with custody signatures complete.\n\nLet me know if you need the dossier summary for your review.\n\nRegards,\n" + colleagueB,
+              body: "Hi " + officerName + ",\n\nThe encrypted dashcam drive for CASE-0418 has been indexed under Evidence Index (tag EV-8841) with custody signatures complete.\n\nLet me know if you need the dossier summary for your review.\n\nRegards,\n" + colleagueB,
               unread: false
             },
             {
               id: "in-4",
               from: colleagueC,
               to: officerName,
-              date: "Dec 12, 14:10",
+              date: "Friday",
               subject: "Community & Complaint Intake Summary",
               preview: "Two citizen reports logged at front desk for routine follow-up...",
               body: "Hello " + officerName + ",\n\nTwo non-emergency citizen reports (#1204 and #1211) were received at intake and added to the Complaint Reception queue.\n\nNo urgent dispatch action required at this time.\n\n" + colleagueC,
+              unread: false
+            },
+            {
+              id: "in-5",
+              from: "Archives & Evidence Desk",
+              to: officerName,
+              date: "Tuesday",
+              subject: "Quarterly Vault Audit Reminder",
+              preview: "Routine sign-off requested for locker B-12 custody sheets...",
+              body: "Hello " + officerName + ",\n\nPlease confirm your initials on the locker B-12 custody sheet before the end of the week.\n\n— Archives & Evidence Desk",
               unread: false
             }
           ],
@@ -1953,10 +2242,98 @@
               id: "sent-1",
               from: officerName,
               to: colleagueA,
-              date: "Yesterday, 11:20",
+              date: "Yesterday",
               subject: "Re: Routine Patrol Allocation",
               preview: "Confirmed coverage for afternoon district check-in...",
               body: "Hi " + colleagueA + ",\n\nConfirmed—I will cover the afternoon check-in and update the shift log before end of watch.\n\n" + officerName,
+              unread: false
+            },
+            {
+              id: "sent-2",
+              from: officerName,
+              to: "District Dispatch Desk",
+              date: "Wednesday",
+              subject: "Vehicle 14 Radio Check Confirmation",
+              preview: "Confirmed encrypted channel sync on patrol unit 14...",
+              body: "Dispatch,\n\nPatrol Unit 14 radio check completed. Signal clear on primary and backup channels.\n\n" + officerName,
+              unread: false
+            }
+          ],
+          drafts: [
+            {
+              id: "dr-1",
+              from: officerName,
+              to: colleagueB,
+              date: "Today 11:04",
+              subject: "Draft: Follow-up Notes on Harbor Camera Review",
+              preview: "Still verifying timestamp offset on dock gate 3 footage...",
+              body: "Hi " + colleagueB + ",\n\nStill checking the timestamp offset on dock gate 3 footage before attaching it to the dossier. Will send once confirmed.\n\n" + officerName,
+              unread: false
+            }
+          ],
+          junk: [
+            {
+              id: "jnk-1",
+              from: "Nordic Fleet Supplies",
+              to: officerName,
+              date: "Thursday",
+              subject: "Winter Tire & Beacon Clearance Catalog",
+              preview: "Bulk pricing on LED lightbars and studded winter sets...",
+              body: "Automated vendor catalog: Seasonal discounts on fleet lighting, winter tires, and high-visibility vests. Unsubscribe at any time.",
+              unread: false
+            },
+            {
+              id: "jnk-2",
+              from: "Station Cafeteria Bot",
+              to: officerName,
+              date: "Tuesday",
+              subject: "Weekly Menu & Coffee Machine Maintenance",
+              preview: "Espresso machine on Floor 2 will be descaled at 14:00...",
+              body: "Reminder: Floor 2 coffee machine will be offline for 20 minutes for routine descaling. Fresh soup of the day is available in the canteen.",
+              unread: false
+            }
+          ],
+          spam: [
+            {
+              id: "spm-1",
+              from: "prize-desk@north-lottery-claim.invalid",
+              to: officerName,
+              date: "Yesterday",
+              subject: "URGENT: Unclaimed Maritime Grant Voucher",
+              preview: "Click to verify your account details immediately...",
+              body: "[Flagged as Spam by Portal Filter]\n\nCongratulations! You have been selected for an unclaimed voucher. Do not click external links or share credentials.",
+              unread: true
+            },
+            {
+              id: "spm-2",
+              from: "billing-alert@parcel-express-fake.invalid",
+              to: officerName,
+              date: "Monday",
+              subject: "Delivery Hold Notice #88219",
+              preview: "Your package requires a customs handling fee...",
+              body: "[Flagged as Spam by Portal Filter]\n\nA parcel is awaiting customs fee confirmation. This message was automatically quarantined.",
+              unread: false
+            }
+          ],
+          deleted: [
+            {
+              id: "del-1",
+              from: "IT Helpdesk",
+              to: officerName,
+              date: "Thursday",
+              subject: "Completed: Printer Queue Reset (3rd Floor)",
+              preview: "Ticket #4412 has been marked resolved...",
+              body: "Your support ticket #4412 regarding the 3rd floor printer spooler has been resolved and closed.",
+              unread: false
+            },
+            {
+              id: "del-2",
+              from: colleagueC,
+              to: officerName,
+              date: "Monday",
+              subject: "Parking Gate Keycard Reminder",
+              preview: "Old guest keycard #09 was returned to reception...",
+              body: "Just letting you know guest keycard #09 was returned to front reception this morning.",
               unread: false
             }
           ]
@@ -1969,6 +2346,16 @@
           officerMailboxes[key] = createInitialMailboxForOfficer(key);
         }
         return officerMailboxes[key];
+      }
+
+      function updateFolderBadges() {
+        const box = ensureMailbox(currentOfficerName);
+        Object.keys(FOLDER_LABELS).forEach((folderKey) => {
+          const badge = document.getElementById("badge-" + folderKey);
+          if (!badge) return;
+          const items = box[folderKey] || [];
+          badge.textContent = String(items.length);
+        });
       }
 
       function hideMailStatus() {
@@ -1993,24 +2380,29 @@
         }
       }
 
-      function renderSelectedMessage() {
+      function getCurrentFolderMessages() {
         const box = ensureMailbox(currentOfficerName);
-        const list = currentMailFolder === "sent" ? box.sent : box.inbox;
+        return box[currentMailFolder] || [];
+      }
+
+      function renderSelectedMessage() {
+        const list = getCurrentFolderMessages();
         const msg = list.find((m) => m.id === selectedMailId) || list[0] || null;
 
         if (!msg) {
-          mailReaderSubject.textContent = currentMailFolder === "sent" ? "No sent messages yet" : "Inbox is empty";
+          mailReaderSubject.textContent = "No messages in " + (FOLDER_LABELS[currentMailFolder] || currentMailFolder);
           mailReaderFrom.textContent = "";
           mailReaderTo.textContent = "";
           mailReaderDate.textContent = "";
-          mailReaderBody.textContent = currentMailFolder === "sent"
-            ? "Messages you compose and send will appear here."
-            : "There are no messages in this folder.";
+          mailReaderBody.textContent = "This folder is currently empty.";
+          mailReaderActions.style.display = "none";
           return;
         }
 
         selectedMailId = msg.id;
         msg.unread = false;
+        mailReaderActions.style.display = "flex";
+        mailDeleteBtn.textContent = currentMailFolder === "deleted" ? "Remove Permanently" : "Delete";
         mailReaderSubject.textContent = msg.subject;
         mailReaderFrom.textContent = "From: " + msg.from;
         mailReaderTo.textContent = "To: " + msg.to;
@@ -2019,11 +2411,17 @@
       }
 
       function renderMailList() {
-        const box = ensureMailbox(currentOfficerName);
-        const list = currentMailFolder === "sent" ? box.sent : box.inbox;
+        const list = getCurrentFolderMessages();
+        const folderLabel = FOLDER_LABELS[currentMailFolder] || currentMailFolder;
 
-        mailTabInbox.classList.toggle("active", currentMailFolder === "inbox");
-        mailTabSent.classList.toggle("active", currentMailFolder === "sent");
+        mailFolderList.querySelectorAll(".mail-folder-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.folder === currentMailFolder);
+        });
+
+        mailFolderTitle.textContent = folderLabel.toUpperCase();
+        mailFolderCount.textContent = list.length + (list.length === 1 ? " message" : " messages");
+        mailUserHeading.textContent = currentOfficerName + " — " + folderLabel;
+        updateFolderBadges();
 
         if (!list.some((m) => m.id === selectedMailId)) {
           selectedMailId = list[0] ? list[0].id : null;
@@ -2034,7 +2432,7 @@
         if (list.length === 0) {
           const emptyLi = document.createElement("li");
           emptyLi.className = "mail-message-item";
-          emptyLi.textContent = currentMailFolder === "sent" ? "No sent messages." : "No messages in inbox.";
+          emptyLi.textContent = "No messages in " + folderLabel + ".";
           mailMessageList.appendChild(emptyLi);
           renderSelectedMessage();
           return;
@@ -2047,15 +2445,28 @@
           const topDiv = document.createElement("div");
           topDiv.className = "mail-msg-top";
 
+          const peerWrap = document.createElement("span");
+          peerWrap.className = "mail-msg-peer-wrap";
+
+          if (msg.unread) {
+            const dot = document.createElement("span");
+            dot.className = "mail-unread-dot";
+            peerWrap.appendChild(dot);
+          }
+
           const peerSpan = document.createElement("span");
           peerSpan.className = "mail-msg-peer";
-          peerSpan.textContent = currentMailFolder === "sent" ? "To: " + msg.to : "From: " + msg.from;
+          peerSpan.textContent = (currentMailFolder === "sent" || currentMailFolder === "drafts")
+            ? "To: " + msg.to
+            : msg.from;
+
+          peerWrap.appendChild(peerSpan);
 
           const timeSpan = document.createElement("span");
           timeSpan.className = "mail-msg-time";
           timeSpan.textContent = msg.date;
 
-          topDiv.appendChild(peerSpan);
+          topDiv.appendChild(peerWrap);
           topDiv.appendChild(timeSpan);
 
           const subjDiv = document.createElement("div");
@@ -2086,12 +2497,12 @@
 
       function openMailWorkspace() {
         isMailOpen = true;
+        dashboardBody.classList.add("mail-mode");
         subviewHeader.classList.remove("visible");
         tilesGrid.style.display = "none";
         hideDossierPanel();
         hideMailStatus();
         mailWorkspace.classList.add("visible");
-        mailUserHeading.textContent = currentOfficerName + " — Inbox";
         currentMailFolder = "inbox";
         const box = ensureMailbox(currentOfficerName);
         selectedMailId = box.inbox[0] ? box.inbox[0].id : null;
@@ -2101,6 +2512,7 @@
 
       function closeMailWorkspace() {
         isMailOpen = false;
+        dashboardBody.classList.remove("mail-mode");
         mailWorkspace.classList.remove("visible");
         tilesGrid.style.display = "grid";
         hideMailStatus();
@@ -2244,90 +2656,6 @@
         districtsSection.classList.add("collapsed");
         officersSection.classList.add("collapsed");
       }
-
-      navMail.addEventListener("click", function (event) {
-        event.preventDefault();
-        openMailWorkspace();
-      });
-
-      mailComposeBtn.addEventListener("click", function () {
-        mailToSelect.value = "";
-        mailSubjectInput.value = "";
-        mailBodyInput.value = "";
-        setComposeMode(true);
-      });
-
-      mailCancelComposeBtn.addEventListener("click", function () {
-        setComposeMode(false);
-        renderSelectedMessage();
-      });
-
-      mailExitBtn.addEventListener("click", function () {
-        renderMainDashboardTiles();
-      });
-
-      mailTabInbox.addEventListener("click", function () {
-        currentMailFolder = "inbox";
-        const box = ensureMailbox(currentOfficerName);
-        selectedMailId = box.inbox[0] ? box.inbox[0].id : null;
-        setComposeMode(false);
-        renderMailList();
-      });
-
-      mailTabSent.addEventListener("click", function () {
-        currentMailFolder = "sent";
-        const box = ensureMailbox(currentOfficerName);
-        selectedMailId = box.sent[0] ? box.sent[0].id : null;
-        setComposeMode(false);
-        renderMailList();
-      });
-
-      mailComposeForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-        const recipient = mailToSelect.value.trim();
-        const subject = mailSubjectInput.value.trim();
-        const bodyText = mailBodyInput.value.trim();
-        if (!recipient || !subject || !bodyText) return;
-
-        const nowLabel = "Just now";
-        const newSentMsg = {
-          id: "sent-" + Date.now(),
-          from: currentOfficerName,
-          to: recipient,
-          date: nowLabel,
-          subject: subject,
-          preview: bodyText.slice(0, 72),
-          body: bodyText,
-          unread: false
-        };
-
-        const senderBox = ensureMailbox(currentOfficerName);
-        senderBox.sent.unshift(newSentMsg);
-
-        // If recipient is another officer in the portal, deliver a copy to their simulated inbox too
-        if (ALL_OFFICERS.includes(recipient)) {
-          const recipientBox = ensureMailbox(recipient);
-          recipientBox.inbox.unshift({
-            id: "in-" + Date.now(),
-            from: currentOfficerName,
-            to: recipient,
-            date: nowLabel,
-            subject: subject,
-            preview: bodyText.slice(0, 72),
-            body: bodyText,
-            unread: true
-          });
-        }
-
-        currentMailFolder = "sent";
-        selectedMailId = newSentMsg.id;
-        mailToSelect.value = "";
-        mailSubjectInput.value = "";
-        mailBodyInput.value = "";
-        setComposeMode(false);
-        renderMailList();
-        showMailStatus("Message sent to " + recipient + " (simulated local delivery).");
-      });
 
       function renderSidebarCategories() {
         categoriesContainer.innerHTML = "";
@@ -2513,6 +2841,124 @@
         });
       });
 
+      function openComposeForm(prefillTo, prefillSubject) {
+        mailToSelect.value = prefillTo || "";
+        mailSubjectInput.value = prefillSubject || "";
+        mailBodyInput.value = "";
+        setComposeMode(true);
+      }
+
+      navMail.addEventListener("click", function (event) {
+        event.preventDefault();
+        openMailWorkspace();
+      });
+
+      mailComposeBtn.addEventListener("click", function () {
+        openComposeForm("", "");
+      });
+
+      mailTopbarComposeBtn.addEventListener("click", function () {
+        openComposeForm("", "");
+      });
+
+      mailCancelComposeBtn.addEventListener("click", function () {
+        setComposeMode(false);
+        renderSelectedMessage();
+      });
+
+      mailExitBtn.addEventListener("click", function () {
+        renderMainDashboardTiles();
+      });
+
+      mailTopbarExitBtn.addEventListener("click", function () {
+        renderMainDashboardTiles();
+      });
+
+      mailFolderList.querySelectorAll(".mail-folder-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          currentMailFolder = btn.dataset.folder || "inbox";
+          const list = getCurrentFolderMessages();
+          selectedMailId = list[0] ? list[0].id : null;
+          setComposeMode(false);
+          renderMailList();
+        });
+      });
+
+      mailReplyBtn.addEventListener("click", function () {
+        const list = getCurrentFolderMessages();
+        const msg = list.find((m) => m.id === selectedMailId);
+        if (!msg) return;
+        const replyTo = msg.from === currentOfficerName ? msg.to : msg.from;
+        const subj = msg.subject.startsWith("Re:") ? msg.subject : "Re: " + msg.subject;
+        openComposeForm(replyTo, subj);
+      });
+
+      mailDeleteBtn.addEventListener("click", function () {
+        const box = ensureMailbox(currentOfficerName);
+        const list = box[currentMailFolder] || [];
+        const idx = list.findIndex((m) => m.id === selectedMailId);
+        if (idx === -1) return;
+        const [removed] = list.splice(idx, 1);
+        if (currentMailFolder !== "deleted") {
+          box.deleted.unshift(removed);
+          showMailStatus("Message moved to Deleted Messages.");
+        } else {
+          showMailStatus("Message permanently removed.");
+        }
+        selectedMailId = list[0] ? list[0].id : null;
+        renderMailList();
+      });
+
+      mailComposeForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const recipient = mailToSelect.value.trim();
+        const subject = mailSubjectInput.value.trim();
+        const bodyText = mailBodyInput.value.trim();
+        if (!recipient || !subject || !bodyText) return;
+
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        const nowLabel = "Today " + hh + ":" + mm;
+
+        const newSentMsg = {
+          id: "sent-" + Date.now(),
+          from: currentOfficerName,
+          to: recipient,
+          date: nowLabel,
+          subject: subject,
+          preview: bodyText.slice(0, 72),
+          body: bodyText,
+          unread: false
+        };
+
+        const senderBox = ensureMailbox(currentOfficerName);
+        senderBox.sent.unshift(newSentMsg);
+
+        if (ALL_OFFICERS.includes(recipient)) {
+          const recipientBox = ensureMailbox(recipient);
+          recipientBox.inbox.unshift({
+            id: "in-" + Date.now(),
+            from: currentOfficerName,
+            to: recipient,
+            date: nowLabel,
+            subject: subject,
+            preview: bodyText.slice(0, 72),
+            body: bodyText,
+            unread: true
+          });
+        }
+
+        currentMailFolder = "sent";
+        selectedMailId = newSentMsg.id;
+        mailToSelect.value = "";
+        mailSubjectInput.value = "";
+        mailBodyInput.value = "";
+        setComposeMode(false);
+        renderMailList();
+        showMailStatus("Message sent to " + recipient + " (" + nowLabel + ").");
+      });
+
       renderSidebarCategories();
       renderMainDashboardTiles();
       collapseTopSections();
@@ -2537,4 +2983,3 @@
   </script>
 </body>
 </html>
-```[cite: 19]
